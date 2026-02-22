@@ -1,5 +1,6 @@
 'use client';
 
+import { SvgOverlay } from '@/components/ui/SvgOverlay';
 import { motion, Variants } from 'framer-motion';
 
 const headingContainerVars: Variants = {
@@ -43,6 +44,12 @@ const contentItemVars: Variants = {
   },
 };
 
+const heroSvg = `<svg viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'>
+  <path d='M0,500 C200,400 300,600 500,500 S800,300 1000,500' stroke='#ff5733' fill='none' stroke-width='0.5' stroke-dasharray='4 12'/>
+  <path d='M0,550 C250,450 350,650 550,550 S850,350 1050,550' stroke='#525252' fill='none' stroke-width='0.5'/>
+  <path d='M0,450 C150,350 250,550 450,450 S750,250 950,450' stroke='#525252' fill='none' stroke-width='0.5'/>
+</svg>`;
+
 export function HeroSection() {
   const title = 'deedz';
 
@@ -51,6 +58,14 @@ export function HeroSection() {
       id='hero'
       className='relative min-h-dvh w-full flex flex-col items-center justify-center bg-bg overflow-hidden text-center pt-32 pb-20 md:pt-40'
     >
+      <SvgOverlay
+        svg={heroSvg}
+        position='fixed'
+        animation='organic-float 30s ease-in-out infinite alternate'
+        opacity={0.4}
+        zIndex={999}
+      />
+
       <h1 className='sr-only'>DEEDZ. Product Architecture & Venture Lab</h1>
       <div className='container relative z-20 mx-auto px-6 flex flex-col items-center mt-auto mb-auto'>
         {/* THE HEADING */}
@@ -154,7 +169,6 @@ export function HeroSection() {
           </motion.div>
         </motion.div>
       </div>
-      <div className='noise-overlay' />
     </section>
   );
 }
