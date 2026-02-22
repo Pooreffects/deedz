@@ -14,39 +14,34 @@ export function useScrollChapters(
   ref: RefObject<HTMLElement | null>,
   totalChapters: number,
 ): ScrollChaptersReturn {
-  /* ----------------------------
-     Scroll Tracking
-  ---------------------------- */
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start start', 'end start'],
   });
 
-  /* ----------------------------
-     Cinematic smoothing
-  ---------------------------- */
+  // Faster, critically damped spring for smoother yet responsive follow
   const smooth = useSpring(scrollYProgress, {
-    stiffness: 60,
-    damping: 25,
-    restDelta: 0.001,
+    mass: 0.5,
+    stiffness: 200,
+    damping: 20,
   });
 
-  /* ----------------------------
-     Entrance pacing (staggered)
-  ---------------------------- */
-  const canvasEntrance = useTransform(smooth, [0, 0.06], [0, 1]);
-  const narrativeEntrance = useTransform(smooth, [0.03, 0.1], [0, 1]);
+  // Entrances – now driven by the more responsive smooth value
+  const canvasEntrance = useTransform(smooth, [0, 0.12], [0, 1]);
+  const narrativeEntrance = useTransform(smooth, [0.06, 0.18], [0, 1]);
 
-  /* ----------------------------
-     Chapter Timeline
-  ---------------------------- */
-  const chapterTimeline = useTransform(smooth, [0.1, 0.9], [0, totalChapters]);
-  const chapterIndex = useTransform(chapterTimeline, (v) => Math.floor(v));
-  /* ----------------------------
-     Active Chapter State
-  ---------------------------- */
+  // Chapter changes derived from raw scroll for instant updates
+  const rawChapterTimeline = useTransform(
+    scrollYProgress,
+    [0.1, 0.9],
+    [0, totalChapters],
+  );
+  const rawChapterIndex = useTransform(rawChapterTimeline, (v) =>
+    Math.floor(v),
+  );
+
   const [activeChapter, setActiveChapter] = useState(0);
-  useMotionValueEvent(chapterIndex, 'change', setActiveChapter);
+  useMotionValueEvent(rawChapterIndex, 'change', setActiveChapter);
 
   const entrances = useMemo(
     () => ({
@@ -56,8 +51,5 @@ export function useScrollChapters(
     [canvasEntrance, narrativeEntrance],
   );
 
-  /* ----------------------------
-     Return Scroll Contract
-  ---------------------------- */
   return { entrances, activeChapter };
 }

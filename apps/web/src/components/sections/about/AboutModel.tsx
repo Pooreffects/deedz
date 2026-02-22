@@ -8,15 +8,14 @@ import * as THREE from 'three';
 export function AboutModel({ activeChapter }: { activeChapter: number }) {
   const { scene } = useGLTF('/models/model.glb');
   const ref = useRef<THREE.Group>(null);
-
   const frameCallback = useCallback(
     (state: { clock: THREE.Clock }) => {
       if (!ref.current) return;
-      const targetRotY = activeChapter * 0.6;
+      const targetRotY = -activeChapter * 0.4;
       ref.current.rotation.y = THREE.MathUtils.lerp(
         ref.current.rotation.y,
         targetRotY,
-        0.08,
+        0.12,
       );
       ref.current.position.y = Math.sin(state.clock.elapsedTime * 0.6) * 0.15;
     },
