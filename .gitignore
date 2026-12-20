@@ -17,6 +17,9 @@ out/
 
 # --- SECRETS (CRITICAL) ---
 .env*
+!.env.example
+!.env.sample
+!.env.*.example
 *.pem
 *.key
 
@@ -40,4 +43,3 @@ coverage/
 
 # --- LOCAL TOOLING ---
 .eslintcache
-.agents/
