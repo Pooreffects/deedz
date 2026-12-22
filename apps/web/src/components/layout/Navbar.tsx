@@ -4,15 +4,28 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 const navLinks = [
-  { name: 'Services', href: '#services' },
-  { name: 'Process', href: '#process' },
-  { name: 'Playground', href: '#playground' },
-  { name: 'About', href: '#about' },
+  { name: 'Services', href: '/services' },
+  { name: 'Process', href: '/#process' },
+  { name: 'Playground', href: '/#playground' },
+  { name: 'About', href: '/#about' },
 ];
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Transparent at the top of the page; glass surface after scrolling past
+  // a small threshold. State only changes when crossing the threshold.
+  useEffect(() => {
+    const onScroll = () => {
+      const next = window.scrollY > 24;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -38,7 +51,11 @@ export function Navbar() {
 
   return (
     <nav className='pointer-events-none fixed inset-x-0 top-0 z-50 flex flex-col items-center px-4 pt-4 md:px-6 md:pt-6'>
-      <div className='glass-panel pointer-events-auto flex w-full max-w-5xl items-center justify-between rounded-full px-5 py-2.5 will-change-transform'>
+      <div
+        className={`pointer-events-auto flex w-full max-w-5xl items-center justify-between rounded-full px-5 py-2.5 will-change-transform transition-all duration-300 ${
+          scrolled || menuOpen ? 'glass-panel' : 'border border-transparent'
+        }`}
+      >
         {/* Logo */}
         <Link href='/' className='group flex items-center gap-2.5' aria-label='DEEDZ home'>
           <span className='h-5 w-5 rotate-45 rounded-sm bg-accent transition-transform duration-500 ease-fluid group-hover:rotate-90' />
@@ -60,7 +77,7 @@ export function Navbar() {
 
         <div className='flex items-center gap-2'>
           <Link
-            href='#contact'
+            href='/#contact'
             className='inline-flex min-h-11 items-center rounded-full bg-accent px-5 font-mono text-[10px] font-bold tracking-widest text-accent-fg uppercase transition-colors hover:bg-fg active:scale-95'
           >
             Contact
@@ -101,7 +118,7 @@ export function Navbar() {
             ))}
             <li>
               <Link
-                href='#contact'
+                href='/#contact'
                 onClick={() => setMenuOpen(false)}
                 className='flex min-h-12 items-center rounded-card px-4 font-mono text-xs tracking-[0.2em] text-fg uppercase transition-colors hover:bg-surface hover:text-accent'
               >

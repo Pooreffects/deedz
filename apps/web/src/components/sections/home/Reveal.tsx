@@ -1,7 +1,23 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
-import type { ReactNode } from 'react';
+import { motion } from 'framer-motion';
+import { useSyncExternalStore, type ReactNode } from 'react';
+
+function subscribeToReducedMotion(onChange: () => void) {
+  const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+// Server snapshot is false, so hydration matches SSR; the client snapshot
+// then takes over without a hydration mismatch for reduced-motion visitors.
+export function usePrefersReducedMotion() {
+  return useSyncExternalStore(
+    subscribeToReducedMotion,
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    () => false,
+  );
+}
 
 export function Reveal({
   children,
@@ -14,7 +30,7 @@ export function Reveal({
   as?: 'div' | 'li';
   className?: string;
 }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
 
   if (reduceMotion) {
     return as === 'li' ? (

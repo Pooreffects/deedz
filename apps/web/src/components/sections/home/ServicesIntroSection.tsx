@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { PROJECT_ENQUIRY_MAILTO } from '@/content/contact';
 import { Reveal } from './Reveal';
 import { SectionHeading } from './SectionHeading';
@@ -50,7 +51,7 @@ export function ServicesIntroSection() {
         </div>
 
         <Reveal delay={0.08}>
-          <p className='mt-10'>
+          <p className='mt-10 flex flex-wrap items-center gap-x-8 gap-y-3'>
             <a
               href={PROJECT_ENQUIRY_MAILTO}
               className='group inline-flex items-center gap-2 font-semibold text-accent'
@@ -60,6 +61,15 @@ export function ServicesIntroSection() {
                 →
               </span>
             </a>
+            <Link
+              href='/services'
+              className='group inline-flex items-center gap-2 font-semibold text-fg-secondary transition-colors hover:text-fg'
+            >
+              Explore services
+              <span aria-hidden='true' className='transition-transform duration-200 group-hover:translate-x-1'>
+                →
+              </span>
+            </Link>
           </p>
         </Reveal>
       </div>

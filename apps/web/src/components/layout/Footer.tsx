@@ -1,66 +1,132 @@
 import Link from 'next/link';
+import { PROJECT_ENQUIRY_EMAIL, PROJECT_ENQUIRY_MAILTO } from '@/content/contact';
+
+const GITHUB_URL = 'https://github.com/Pooreffects/deedz';
 
 const footerLinks = [
-  { name: 'Services', href: '#services' },
-  { name: 'Process', href: '#process' },
-  { name: 'Playground', href: '#playground' },
-  { name: 'About', href: '#about' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Services', href: '/services' },
+  { name: 'Process', href: '/#process' },
+  { name: 'Playground', href: '/#playground' },
+  { name: 'About', href: '/#about' },
+  { name: 'Contact', href: '/#contact' },
 ];
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className='mt-24 w-full px-4 pb-10 md:px-6'>
-      <div className='page-shell'>
-        <div className='surface relative overflow-hidden rounded-panel p-8 md:p-16'>
-          {/* Subtle branding — static for performance */}
-          <div
-            aria-hidden='true'
-            className='pointer-events-none absolute -right-6 -bottom-6 hidden opacity-[0.03] select-none lg:block'
-          >
-            <span className='font-heading text-[14rem] leading-none font-bold tracking-tighter'>DEEDZ</span>
-          </div>
+    <footer className='border-t border-border bg-bg'>
+      <div className='page-shell pt-20 pb-10 md:pt-28'>
+        {/* Closing invitation */}
+        <div className='max-w-3xl'>
+          <p className='flex items-center gap-3 font-mono text-label tracking-[0.18em] text-accent uppercase'>
+            <span className='inline-block h-px w-10 bg-accent' aria-hidden='true' />
+            Start a project
+          </p>
+          <h2 className='mt-6 text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.02] font-bold tracking-[-0.02em] text-fg'>
+            <a
+              href={PROJECT_ENQUIRY_MAILTO}
+              className='group inline-flex flex-wrap items-baseline gap-x-4 transition-colors duration-200 hover:text-accent'
+            >
+              Discuss a project.
+              <span
+                aria-hidden='true'
+                className='text-accent transition-transform duration-200 group-hover:translate-x-1.5'
+              >
+                →
+              </span>
+            </a>
+          </h2>
+          <p className='measure-reading mt-6 leading-copy text-fg-secondary'>
+            Tell DEEDZ what you are building and where you have reached. You will
+            deal directly with the founder — no handoffs, no sales funnel.
+          </p>
+        </div>
 
-          <div className='relative grid gap-14 md:grid-cols-2'>
-            <div className='space-y-6'>
-              <Link href='/' className='flex items-center gap-2' aria-label='DEEDZ home'>
-                <span className='h-4 w-4 rotate-45 rounded-sm bg-accent' />
-                <span className='font-heading text-xl font-bold tracking-tighter uppercase'>DEEDZ</span>
-              </Link>
-              <p className='max-w-xs text-sm leading-relaxed text-fg-secondary'>
-                Product engineering, built with intent. An independent,
-                founder-led practice for designing, building and improving
-                reliable software products.
-              </p>
-            </div>
-
-            <nav aria-label='Footer' className='md:justify-items-end'>
-              <h2 className='font-mono text-[10px] tracking-[0.3em] text-accent uppercase'>Index</h2>
-              <ul className='mt-6 space-y-3'>
-                {footerLinks.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      href={link.href}
-                      className='text-sm text-fg-secondary transition-colors hover:text-accent'
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <p className='mt-10 font-mono text-[10px] leading-relaxed tracking-[0.18em] text-fg-tertiary uppercase'>
-                One engineer · Direct accountability
-              </p>
-            </nav>
-          </div>
-
-          <div className='relative mt-16 flex flex-col items-start justify-between gap-4 border-t border-border pt-8 md:flex-row md:items-center'>
-            <p className='font-mono text-[10px] tracking-[0.2em] text-fg-secondary uppercase'>
-              © {currentYear} DEEDZ — Product engineering, built with intent
+        {/* Brand, navigation, contact */}
+        <div className='mt-16 grid gap-12 border-t border-border pt-12 md:mt-20 md:grid-cols-12'>
+          <div className='md:col-span-5'>
+            <Link href='/' className='flex items-center gap-2.5' aria-label='DEEDZ home'>
+              <span className='h-5 w-5 rotate-45 rounded-sm bg-accent' />
+              <span className='font-heading text-2xl font-bold tracking-tighter uppercase'>DEEDZ</span>
+            </Link>
+            <p className='mt-5 max-w-sm leading-copy text-fg-secondary'>
+              Product engineering, built with intent. An independent, founder-led
+              practice for designing, building and improving reliable software
+              products.
+            </p>
+            <p className='mt-8 font-mono text-[11px] leading-relaxed tracking-[0.18em] text-fg-tertiary uppercase'>
+              One engineer · Direct accountability
             </p>
           </div>
+
+          <nav aria-label='Footer' className='md:col-span-3'>
+            <h3 className='font-mono text-[11px] tracking-[0.24em] text-fg-tertiary uppercase'>
+              Navigate
+            </h3>
+            <ul className='mt-5 space-y-1'>
+              {footerLinks.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    href={link.href}
+                    className='inline-block py-1.5 text-base text-fg-secondary transition-colors hover:text-accent'
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className='md:col-span-4'>
+            <h3 className='font-mono text-[11px] tracking-[0.24em] text-fg-tertiary uppercase'>
+              Contact
+            </h3>
+            <ul className='mt-5 space-y-1'>
+              <li>
+                <a
+                  href={PROJECT_ENQUIRY_MAILTO}
+                  className='inline-block py-1.5 text-base break-all text-fg-secondary transition-colors hover:text-accent'
+                >
+                  {PROJECT_ENQUIRY_EMAIL}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={GITHUB_URL}
+                  target='_blank'
+                  rel='noreferrer'
+                  className='group inline-flex items-center gap-2 py-1.5 text-base text-fg-secondary transition-colors hover:text-accent'
+                >
+                  DEEDZ on GitHub
+                  <span aria-hidden='true' className='text-sm transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5'>
+                    ↗
+                  </span>
+                </a>
+              </li>
+            </ul>
+            <p className='mt-5 max-w-xs text-sm leading-relaxed text-fg-tertiary'>
+              Temporary contact address while DEEDZ’s branded domain email is
+              being set up.
+            </p>
+          </div>
+        </div>
+
+        {/* Signature wordmark */}
+        <div aria-hidden='true' className='mt-16 overflow-hidden select-none md:mt-20'>
+          <p className='text-center text-[clamp(4.5rem,18vw,16rem)] leading-[0.82] font-bold tracking-[-0.04em] text-fg'>
+            DEEDZ<span className='text-accent'>.</span>
+          </p>
+        </div>
+
+        {/* Legal line */}
+        <div className='mt-10 flex flex-col gap-3 border-t border-border pt-6 md:flex-row md:items-center md:justify-between'>
+          <p className='font-mono text-[11px] tracking-[0.16em] text-fg-secondary uppercase'>
+            © {currentYear} DEEDZ — Product engineering, built with intent
+          </p>
+          <p className='font-mono text-[11px] tracking-[0.16em] text-fg-tertiary uppercase'>
+            Independent practice · Founder-led
+          </p>
         </div>
       </div>
     </footer>

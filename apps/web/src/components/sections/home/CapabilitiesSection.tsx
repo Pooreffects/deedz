@@ -48,7 +48,7 @@ export function CapabilitiesSection() {
           {rows.map((row, i) => (
             <Reveal key={row.problem} delay={i * 0.05}>
               <article className='grid gap-4 border-t border-border py-8 md:grid-cols-12 md:gap-8 md:py-10'>
-                <p className='font-mono text-tech text-accent md:col-span-1'>0{i + 1}</p>
+                <p className='font-mono text-tech font-bold text-accent md:col-span-1'>0{i + 1}</p>
                 <h3 className='text-xl leading-snug font-semibold text-fg md:col-span-4 md:text-2xl'>
                   {row.problem}
                 </h3>

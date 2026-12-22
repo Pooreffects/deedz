@@ -172,6 +172,7 @@
     background: color-mix(in srgb, var(--accent) 30%, transparent);
     color: var(--fg);
   }
+
 }
 
 @layer components {
@@ -222,6 +223,12 @@
 }
 
 @layer utilities {
+  /* IBM Plex Mono default weight: 500 (medium) for labels/annotations.
+     font-bold/font-medium utilities still override where emphasis is wanted. */
+  .font-mono {
+    font-weight: 500;
+  }
+
   .glass-panel {
     background: color-mix(in srgb, var(--surface), transparent 40%);
     backdrop-filter: blur(12px) saturate(150%);
@@ -249,6 +256,25 @@
       transform: translateY(0) skewY(0deg);
     }
   }
+
+  /* Technology ribbon marquee (Services hero): duplicated track, translate -50% loops seamlessly */
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+
+  .marquee-hover:hover .animate-marquee,
+  .marquee-hover:focus-within .animate-marquee {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 /* Reduced motion (DESIGN.md §6): CSS-driven motion stops; content stays visible */
@@ -273,5 +299,9 @@
   .animate-lcp-fade {
     animation: none;
     opacity: 1;
+  }
+
+  .animate-marquee {
+    animation: none;
   }
 }

@@ -16,7 +16,7 @@ export function SectionHeading({
         <span className='inline-block h-px w-10 bg-accent' aria-hidden='true' />
         {eyebrow}
       </p>
-      <h2 className='text-h2 leading-heading font-bold tracking-[-0.02em] text-fg'>{title}</h2>
+      <h2 className='text-h2 leading-heading font-bold tracking-[-0.02em] text-balance text-fg'>{title}</h2>
       {intro ? (
         <p className='measure-reading mt-6 text-lead leading-copy text-fg-secondary'>{intro}</p>
       ) : null}
