@@ -12,7 +12,7 @@ export function Footer() {
             Removed relative z-10 and backdrop-blur. 
             Used a solid surface background for zero-lag scrolling.
         */}
-        <div className='surface rounded-[40px] p-8 md:p-16 relative overflow-hidden'>
+        <div className='surface rounded-panel p-8 md:p-16 relative overflow-hidden'>
           {/* Subtle Branding - Static is better for performance */}
           <div className='absolute -bottom-6 -right-6 opacity-[0.03] select-none pointer-events-none hidden lg:block'>
             <span className='text-[14rem] font-heading font-bold tracking-tighter leading-none'>
@@ -28,7 +28,7 @@ export function Footer() {
                   DEEDZ
                 </span>
               </Link>
-              <p className='max-w-xs text-brand-muted text-sm leading-relaxed'>
+              <p className='max-w-xs text-fg-secondary text-sm leading-relaxed'>
                 Engineering high-fidelity frontend systems and productized asset
                 foundries for high-impact startups.
               </p>
@@ -44,7 +44,7 @@ export function Footer() {
                     <li key={item}>
                       <Link
                         href={`#${item.toLowerCase()}`}
-                        className='text-xs text-brand-muted hover:text-brand-primary transition-colors'
+                        className='text-xs text-fg-secondary hover:text-accent transition-colors'
                       >
                         {item}
                       </Link>
@@ -58,11 +58,11 @@ export function Footer() {
                   Status
                 </h4>
                 <div className='space-y-3'>
-                  <div className='flex items-center gap-2 text-[9px] font-mono text-emerald-500'>
-                    <span className='h-1 w-1 rounded-full bg-emerald-500 animate-pulse' />
+                  <div className='flex items-center gap-2 text-[9px] font-mono text-success'>
+                    <span className='h-1 w-1 rounded-full bg-success animate-pulse' />
                     LIVE_RELIABILITY_100%
                   </div>
-                  <div className='text-[9px] font-mono text-brand-muted uppercase tracking-tighter'>
+                  <div className='text-[9px] font-mono text-fg-secondary uppercase tracking-tighter'>
                     Build_v1.0.42_Stable
                   </div>
                 </div>
@@ -70,20 +70,20 @@ export function Footer() {
             </div>
           </div>
 
-          <div className='mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6'>
-            <p className='text-[9px] font-mono text-brand-muted tracking-[0.2em]'>
+          <div className='mt-20 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-6'>
+            <p className='text-[9px] font-mono text-fg-secondary tracking-[0.2em]'>
               © {currentYear} DEEDZ FOUNDRY // ARCHITECTING THE FUTURE.
             </p>
-            <div className='flex gap-8 text-[9px] font-mono text-brand-muted tracking-[0.2em]'>
+            <div className='flex gap-8 text-[9px] font-mono text-fg-secondary tracking-[0.2em]'>
               <Link
                 href='/privacy'
-                className='hover:text-brand-primary transition-colors'
+                className='hover:text-accent transition-colors'
               >
                 Privacy
               </Link>
               <Link
                 href='/terms'
-                className='hover:text-brand-primary transition-colors'
+                className='hover:text-accent transition-colors'
               >
                 Terms
               </Link>

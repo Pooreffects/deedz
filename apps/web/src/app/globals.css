@@ -1,37 +1,135 @@
 @import 'tailwindcss';
 
-@theme {
-  /* --- Functional Tokens --- */
+/*
+ * DEEDZ design tokens — see docs/design/DESIGN.md §3–§6.
+ * Colour values are WEFLASH CSS-verified unless marked Derived/pending.
+ * --warning / --info intentionally have no value yet (pending in DESIGN.md §11).
+ */
+@theme inline {
   --color-bg: var(--bg);
-  --color-fg: var(--fg);
   --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-tertiary: var(--fg-tertiary);
   --color-muted: var(--muted);
-  /* The Foundry Accent: Burnt Orange for high-end industrial vibes */
+
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-fg: var(--accent-fg);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-success: var(--success);
+  --color-error: var(--error);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, sans-serif;
+  --font-heading: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, 'Cascadia Mono',
+    Consolas, monospace;
+}
+
+/* Literal-valued tokens (not aliases): emitted as variables on :root. */
+@theme {
+  --text-display: clamp(3rem, 9vw, 8rem);
+  --text-h2: clamp(2.25rem, 5vw, 4rem);
+  --text-h3: clamp(1.5rem, 3vw, 2.5rem);
+  --text-lead: 1.25rem;
+  --text-body: 1rem;
+  --text-ui: 0.9375rem;
+  --text-label: 0.75rem;
+  --text-tech: 0.8125rem;
+
+  --leading-display: 1.02;
+  --leading-heading: 1.12;
+  --leading-copy: 1.55;
+
+  --radius-card: 0.25rem;
+  --radius-panel: 1rem;
+  --radius-pill: 999px;
 
   --ease-fluid: cubic-bezier(0.3, 0, 0, 1);
+  --ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   :root {
-    /* DARK MODE (The Foundry Obsidian) */
-    --bg: #0a0a0b; /* Deep charcoal, almost black */
-    --fg: #f5f5f3; /* Off-white "Bone" paper color */
-    --surface: #161617; /* Subtle elevation */
-    --muted: #525252; /* Gunmetal gray for HUD */
-    --accent: #ff5733; /* Industrial Burnt Orange */
+    color-scheme: dark;
+
+    /* Dark theme (default) — WEFLASH CSS-verified values (DESIGN.md §3.3) */
+    --bg: #0b0f10;
+    --surface: #191919;
+    /* Derived (DEEDZ): anthrazit step above --surface for elevation */
+    --elevated: #232e30;
+    --fg: #f3f4f1;
+    --fg-secondary: #ffffffb3;
+    --fg-tertiary: #ffffff8c;
+    --muted: #ffffffb3;
+    --accent: #4caf78;
+    --accent-strong: #4caf78;
+    --accent-fg: #0b0f10;
+    --border: #ffffff1f;
+    --border-strong: #ffffff59;
+    /* Derived (DEEDZ): success reuses accent; pair with icon/text, never colour alone */
+    --success: #4caf78;
+    --error: #ef7b7b;
+    --focus: var(--accent);
+
+    /* Layout (DESIGN.md §5) */
+    --layout-max: 1728px;
+    --page-gutter: clamp(1.25rem, 4vw, 4rem);
+    --header-h: 4.5rem;
+    --measure-reading: 68ch;
+
+    /* Spacing scale (WEFLASH cf rhythm, DESIGN.md §5) */
+    --space-tiny: 0.125rem;
+    --space-xxsmall: 0.25rem;
+    --space-xsmall: 0.5rem;
+    --space-small: 1rem;
+    --space-xsmall-2: 1.5rem;
+    --space-medium: 2rem;
+    --space-xsmall-3: 2.5rem;
+    --space-large: 3rem;
+    --space-xsmall-4: 3.5rem;
+    --space-xlarge: 4rem;
+    --space-xxlarge: 5rem;
+    --space-huge: 6rem;
+    --space-xhuge: 8rem;
+    --space-xxhuge: 12rem;
+
+    /* Motion durations (DESIGN.md §6) */
+    --duration-micro: 200ms;
+    --duration-standard: 400ms;
+    --duration-entrance: 800ms;
 
     background-color: var(--bg);
     color: var(--fg);
   }
 
   .light {
-    /* LIGHT MODE (The Blueprint Paper) */
-    --bg: #f5f5f3; /* Warm architectural paper */
-    --fg: #0a0a0b; /* High-contrast ink black */
-    --surface: #ebebe9; /* Concrete/Stone elevation */
-    --muted: #a3a3a3; /* Soft graphite */
-    --accent: #e64a2e; /* Slightly deeper orange for contrast on white */
+    color-scheme: light;
+
+    /* Light theme — WEFLASH CSS-verified values (DESIGN.md §3.3) */
+    --bg: #f1f0eb;
+    --surface: #e5e3de;
+    --elevated: #fcfcfc;
+    --fg: #232e30;
+    --fg-secondary: #5b6262;
+    --fg-tertiary: #232e309e;
+    --muted: #5b6262;
+    --accent: #1a8750;
+    --accent-strong: #1a7244;
+    --accent-fg: #ffffff;
+    --border: #232e3029;
+    --border-strong: #232e3094;
+    /* Derived (DEEDZ): success reuses accent; pair with icon/text, never colour alone */
+    --success: #1a8750;
+    --error: #c22e2e;
+    --focus: var(--accent-strong);
   }
 
   html {
@@ -41,35 +139,57 @@
 
   body {
     min-height: 100dvh;
+    /* --font-sans is @theme inline (not emitted), so reference the Next.js variable directly */
+    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+      'Segoe UI', Roboto, sans-serif;
+    font-synthesis-weight: none;
     color: var(--fg);
-    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
-  section {
-    contain: paint;
-  }
-
-  /* Typography Logic */
+  /* Typography logic (DESIGN.md §4): Inter carries display + headings */
   h1,
   h2,
   h3,
   h4,
   h5,
   h6 {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
     font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1.1;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+
+  /* Visible keyboard focus on both themes (DESIGN.md §3.3, Derived rules) */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
+    color: var(--fg);
   }
 }
 
 @layer components {
+  .page-shell {
+    width: 100%;
+    max-width: var(--layout-max);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+  }
+
+  .measure-reading {
+    max-width: var(--measure-reading);
+  }
+
   .noise-overlay {
     position: fixed;
     inset: 0;
-    z-index: 999;
+    z-index: 40; /* below the fixed navbar (z-50); decorative only, pointer-events: none */
     pointer-events: none;
     display: flex;
     align-items: center;
@@ -82,7 +202,7 @@
     position: absolute;
     width: 150%;
     height: 150%;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,500 C200,400 300,600 500,500 S800,300 1000,500' stroke='%23ff5733' fill='none' stroke-width='0.5' stroke-dasharray='4 12'/%3E%3Cpath d='M0,550 C250,450 350,650 550,550 S850,350 1050,550' stroke='%23525252' fill='none' stroke-width='0.5'/%3E%3Cpath d='M0,450 C150,350 250,550 450,450 S750,250 950,450' stroke='%23525252' fill='none' stroke-width='0.5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,500 C200,400 300,600 500,500 S800,300 1000,500' stroke='%234caf78' fill='none' stroke-width='0.5' stroke-dasharray='4 12'/%3E%3Cpath d='M0,550 C250,450 350,650 550,550 S850,350 1050,550' stroke='%23ffffff' stroke-opacity='0.35' fill='none' stroke-width='0.5'/%3E%3Cpath d='M0,450 C150,350 250,550 450,450 S750,250 950,450' stroke='%23ffffff' stroke-opacity='0.2' fill='none' stroke-width='0.5'/%3E%3C/svg%3E");
     background-repeat: repeat;
     background-size: 800px 800px;
     animation: organic-float 30s ease-in-out infinite alternate;
@@ -103,14 +223,13 @@
   .glass-panel {
     background: color-mix(in srgb, var(--surface), transparent 40%);
     backdrop-filter: blur(12px) saturate(150%);
-    border: 1px solid color-mix(in srgb, var(--fg), transparent 92%);
-    box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
   }
 
-  /*  Solid, heavy lifting containers */
+  /* Solid, heavy lifting containers */
   .surface {
     background: var(--surface);
-    border: 1px solid color-mix(in srgb, var(--fg), transparent 95%);
+    border: 1px solid var(--border);
   }
 
   .animate-lcp-fade {
@@ -127,5 +246,30 @@
       opacity: 1;
       transform: translateY(0) skewY(0deg);
     }
+  }
+}
+
+/* Reduced motion (DESIGN.md §6): CSS-driven motion stops; content stays visible */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .noise-overlay::before {
+    animation: none;
+  }
+
+  .animate-lcp-fade {
+    animation: none;
+    opacity: 1;
   }
 }
