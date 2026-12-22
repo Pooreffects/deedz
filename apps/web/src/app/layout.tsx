@@ -22,9 +22,10 @@ const fontMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'DEEDZ | Product Architect',
-  description: 'High-performance digital systems and productized assets.',
-  metadataBase: new URL('https://deedz.tech'),
+  title: 'DEEDZ — Product engineering, built with intent',
+  description:
+    'DEEDZ helps founders and teams design, build and improve digital products — combining product thinking, full-stack engineering and practical AI integration, delivered against clear specifications.',
+  // No metadataBase/canonical until the owner purchases a domain.
 };
 
 export const viewport: Viewport = {

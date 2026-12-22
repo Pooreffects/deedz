@@ -1,16 +1,21 @@
-'use client';
-
-import { AboutSection } from '@/components/sections/about';
+import { CapabilitiesSection } from '@/components/sections/home/CapabilitiesSection';
+import { ContactSection } from '@/components/sections/home/ContactSection';
+import { FounderSection } from '@/components/sections/home/FounderSection';
+import { ProcessSection } from '@/components/sections/home/ProcessSection';
+import { ProofSection } from '@/components/sections/home/ProofSection';
+import { ServicesIntroSection } from '@/components/sections/home/ServicesIntroSection';
 import { HeroSection } from '@/components/sections/hero';
 
 export default function Home() {
   return (
-    <div className='relative flex flex-col w-full '>
-      <main className='flex flex-col w-full'>
-        {/* Sequential UX Curtain Effect */}
-        <HeroSection />
-        <AboutSection />
-      </main>
-    </div>
+    <>
+      <HeroSection />
+      <CapabilitiesSection />
+      <ProcessSection />
+      <ProofSection />
+      <ServicesIntroSection />
+      <FounderSection />
+      <ContactSection />
+    </>
   );
 }

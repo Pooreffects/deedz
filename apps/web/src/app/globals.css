@@ -187,9 +187,11 @@
   }
 
   .noise-overlay {
-    position: fixed;
+    /* Scoped to the hero: absolutely positioned within its relative hero section,
+       behind hero content (z-10). Decorative only, pointer-events: none. */
+    position: absolute;
     inset: 0;
-    z-index: 40; /* below the fixed navbar (z-50); decorative only, pointer-events: none */
+    z-index: 0;
     pointer-events: none;
     display: flex;
     align-items: center;

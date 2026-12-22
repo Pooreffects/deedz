@@ -1,93 +1,65 @@
-'use client';
-
 import Link from 'next/link';
+
+const footerLinks = [
+  { name: 'Services', href: '#services' },
+  { name: 'Process', href: '#process' },
+  { name: 'Playground', href: '#playground' },
+  { name: 'About', href: '#about' },
+  { name: 'Contact', href: '#contact' },
+];
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className='w-full px-6 pb-12 mt-32'>
-      <div className='max-w-7xl mx-auto'>
-        {/* REFINEMENT: 
-            Removed relative z-10 and backdrop-blur. 
-            Used a solid surface background for zero-lag scrolling.
-        */}
-        <div className='surface rounded-panel p-8 md:p-16 relative overflow-hidden'>
-          {/* Subtle Branding - Static is better for performance */}
-          <div className='absolute -bottom-6 -right-6 opacity-[0.03] select-none pointer-events-none hidden lg:block'>
-            <span className='text-[14rem] font-heading font-bold tracking-tighter leading-none'>
-              DEEDZ
-            </span>
+    <footer className='mt-24 w-full px-4 pb-10 md:px-6'>
+      <div className='page-shell'>
+        <div className='surface relative overflow-hidden rounded-panel p-8 md:p-16'>
+          {/* Subtle branding — static for performance */}
+          <div
+            aria-hidden='true'
+            className='pointer-events-none absolute -right-6 -bottom-6 hidden opacity-[0.03] select-none lg:block'
+          >
+            <span className='font-heading text-[14rem] leading-none font-bold tracking-tighter'>DEEDZ</span>
           </div>
 
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-16'>
-            <div className='space-y-8'>
-              <Link href='/' className='flex items-center gap-2'>
-                <div className='h-4 w-4 bg-accent rounded-sm rotate-45' />
-                <span className='font-heading font-bold tracking-tighter text-xl uppercase'>
-                  DEEDZ
-                </span>
+          <div className='relative grid gap-14 md:grid-cols-2'>
+            <div className='space-y-6'>
+              <Link href='/' className='flex items-center gap-2' aria-label='DEEDZ home'>
+                <span className='h-4 w-4 rotate-45 rounded-sm bg-accent' />
+                <span className='font-heading text-xl font-bold tracking-tighter uppercase'>DEEDZ</span>
               </Link>
-              <p className='max-w-xs text-fg-secondary text-sm leading-relaxed'>
-                Engineering high-fidelity frontend systems and productized asset
-                foundries for high-impact startups.
+              <p className='max-w-xs text-sm leading-relaxed text-fg-secondary'>
+                Product engineering, built with intent. An independent,
+                founder-led practice for designing, building and improving
+                reliable software products.
               </p>
             </div>
 
-            <div className='grid grid-cols-2 gap-8 md:justify-items-end'>
-              <div className='space-y-6'>
-                <h4 className='text-[10px] font-mono uppercase tracking-[0.3em] text-accent/80'>
-                  Index
-                </h4>
-                <ul className='space-y-3'>
-                  {['Services', 'Products', 'About', 'Contact'].map((item) => (
-                    <li key={item}>
-                      <Link
-                        href={`#${item.toLowerCase()}`}
-                        className='text-xs text-fg-secondary hover:text-accent transition-colors'
-                      >
-                        {item}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className='space-y-6'>
-                <h4 className='text-[10px] font-mono uppercase tracking-[0.3em] text-accent/80'>
-                  Status
-                </h4>
-                <div className='space-y-3'>
-                  <div className='flex items-center gap-2 text-[9px] font-mono text-success'>
-                    <span className='h-1 w-1 rounded-full bg-success animate-pulse' />
-                    LIVE_RELIABILITY_100%
-                  </div>
-                  <div className='text-[9px] font-mono text-fg-secondary uppercase tracking-tighter'>
-                    Build_v1.0.42_Stable
-                  </div>
-                </div>
-              </div>
-            </div>
+            <nav aria-label='Footer' className='md:justify-items-end'>
+              <h2 className='font-mono text-[10px] tracking-[0.3em] text-accent uppercase'>Index</h2>
+              <ul className='mt-6 space-y-3'>
+                {footerLinks.map((link) => (
+                  <li key={link.name}>
+                    <Link
+                      href={link.href}
+                      className='text-sm text-fg-secondary transition-colors hover:text-accent'
+                    >
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className='mt-10 font-mono text-[10px] leading-relaxed tracking-[0.18em] text-fg-tertiary uppercase'>
+                One engineer · Direct accountability
+              </p>
+            </nav>
           </div>
 
-          <div className='mt-20 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-6'>
-            <p className='text-[9px] font-mono text-fg-secondary tracking-[0.2em]'>
-              © {currentYear} DEEDZ FOUNDRY // ARCHITECTING THE FUTURE.
+          <div className='relative mt-16 flex flex-col items-start justify-between gap-4 border-t border-border pt-8 md:flex-row md:items-center'>
+            <p className='font-mono text-[10px] tracking-[0.2em] text-fg-secondary uppercase'>
+              © {currentYear} DEEDZ — Product engineering, built with intent
             </p>
-            <div className='flex gap-8 text-[9px] font-mono text-fg-secondary tracking-[0.2em]'>
-              <Link
-                href='/privacy'
-                className='hover:text-accent transition-colors'
-              >
-                Privacy
-              </Link>
-              <Link
-                href='/terms'
-                className='hover:text-accent transition-colors'
-              >
-                Terms
-              </Link>
-            </div>
           </div>
         </div>
       </div>
