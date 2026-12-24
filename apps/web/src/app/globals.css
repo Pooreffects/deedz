@@ -29,7 +29,7 @@
     'Segoe UI', Roboto, sans-serif;
   --font-heading: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     'Segoe UI', Roboto, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), ui-monospace, 'Cascadia Mono',
+  --font-mono: var(--font-geist-mono), ui-monospace, 'Cascadia Mono',
     Consolas, monospace;
 }
 
@@ -223,7 +223,7 @@
 }
 
 @layer utilities {
-  /* IBM Plex Mono default weight: 500 (medium) for labels/annotations.
+  /* Geist Mono default weight: 500 (medium) for labels/annotations.
      font-bold/font-medium utilities still override where emphasis is wanted. */
   .font-mono {
     font-weight: 500;

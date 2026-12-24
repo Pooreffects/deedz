@@ -12,7 +12,7 @@
 |---|---|---|
 | 1 | Identity | Editorial Product Engineering × Technical Craft × Intelligent Software. |
 | 2 | Palette | WEFLASH Studio's palette is the colour source of truth (see §3 for verified values). Shortscut is a secondary reference for composition only; its palette is excluded. |
-| 3 | Typography | **Inter + IBM Plex Mono only.** No Instrument Serif, no third typeface. |
+| 3 | Typography | **Inter + Geist Mono.** No Instrument Serif, no third typeface. (Amended by owner decision, M4.1–M4.2: IBM Plex Mono replaced by Geist Mono after rendered comparisons; Red Hat Mono tested in M4.2 and not adopted — wider/heavier at DEEDZ's 10–13px label sizes.) |
 | 4 | Craftsmanship | WEFLASH-level visual quality with original DEEDZ graphics and purposeful motion. Borrow sophistication, not layout, wordmark, illustrations or proprietary assets. |
 | 5 | Design system | Compact semantic tokens via CSS variables; application-local reusable components; no separate UI package or Storybook until reuse justifies extraction. |
 | 6 | Storytelling | Expressive proposition, founder accountability, engineering narrative, tangible proof. |
@@ -151,7 +151,7 @@ Rule: all body/UI text pairs must meet WCAG 2.2 AA (≥4.5:1 normal, ≥3:1 larg
 
 ## 4. Typography
 
-**Current state (verified in `apps/web/src/app/layout.tsx`):** Inter via `next/font/google` (`--font-inter`) — compliant, keep. JetBrains Mono (`--font-mono`) and local GeistVF (`--font-geist`, currently aliased as heading font) — **non-compliant with decision 3**; foundations milestone replaces JetBrains Mono with IBM Plex Mono via `next/font/google` and removes Geist, repointing display/heading usage to Inter. No font files are added by this document; implementation must confirm IBM Plex Mono weights/subsets (latin) and loading (`display: swap`, preload only critical faces) before removing Geist-dependent classes.
+**Implemented state (verified in `apps/web/src/app/layout.tsx`, M4.2):** Inter via `next/font/google` (`--font-inter`, preloaded) for all display/UI text; Geist Mono via `next/font/google` (`--font-geist-mono`, weights 400/500/700, latin, `display: swap`, not preloaded) for technical/metadata text, exposed to Tailwind as `--font-mono` in `globals.css`. Weight hierarchy: 500 is the default mono label weight (`.font-mono` rule), 700 only for meaningful emphasis (bold numerals, primary mono CTA), 400 retained where a lighter technical note is appropriate. The local `GeistVF.woff2` asset is the Geist *sans* variable font, not Geist Mono, and is unused by the mono stack. JetBrains Mono and IBM Plex Mono are no longer loaded.
 
 | Role | Family | Weight | Antecedent in WEFLASH CSS (for scale reference) | DEEDZ specification |
 |---|---|---|---|---|
@@ -160,8 +160,8 @@ Rule: all body/UI text pairs must meet WCAG 2.2 AA (≥4.5:1 normal, ≥3:1 larg
 | Lead | Inter | 400–500 | `--ui-t-lead: max(1.25rem, 17.5px)` | 1.125–1.25rem, lh 1.5 |
 | Body | Inter | 400 | `max(1rem, 14px)`, lh 1.55 | 1rem (16px min), lh 1.55–1.65, measure ≤ 68ch |
 | UI / nav / buttons | Inter | 500–600 | button 15px/600 | 0.875–0.9375rem; buttons min-height 48px |
-| Labels / eyebrow | Inter or IBM Plex Mono | 500–600 | — | 0.6875–0.75rem uppercase, tracking 0.12–0.18em |
-| Technical / trace | IBM Plex Mono | 400–500 | — | 0.75–0.875rem; timestamps, IDs, durations, inspector values, code-related text only — never body copy |
+| Labels / eyebrow | Inter or Geist Mono | 500 (mono default), 700 selective | — | 0.6875–0.75rem uppercase, tracking 0.12–0.18em |
+| Technical / trace | Geist Mono | 400–500, 700 selective | — | 0.75–0.875rem; timestamps, IDs, durations, inspector values, code-related text only — never body copy |
 
 WEFLASH sets its type in Poppins; DEEDZ does **not** adopt Poppins (decision 3). Scale/leading values above are adapted from the verified WEFLASH rhythm, not copied wholesale.
 
@@ -268,7 +268,7 @@ Hover-only affordances are prohibited: every hover state needs a focus/tap equiv
 **Foundations milestone changes (planned, not made by this document):**
 
 1. Replace `:root`/`.light` raw values with §3.3 tokens; extend `@theme` with `--color-surface`, `--color-elevated`, `--color-accent-strong`, `--color-border*`, `--color-success`, `--color-error`; delete orange accent references.
-2. `layout.tsx`: swap JetBrains Mono → IBM Plex Mono; remove Geist local font and `--font-geist` usage (repoint headings to Inter/`--font-inter`); update `themeColor` from `#020617` to `#0b0f10`.
+2. `layout.tsx`: Inter via `next/font/google`; mono = Geist Mono via `next/font/google` (`--font-geist-mono`, 400/500/700 — owner decision M4.1, confirmed M4.2; the unused local `GeistVF.woff2` sans asset may be deleted by a later cleanup); headings use Inter/`--font-inter`; `themeColor` `#0b0f10`.
 3. Repair/replace undefined utility classes currently used in `Navbar.tsx`/`Footer.tsx` (`bg-brand-primary`, `text-brand-muted`, `glass`, etc.) with semantic tokens.
 4. Keep components application-local (`apps/web/src/components/...`). Extract a shared UI package or Storybook only when a second consumer or repeated cross-page duplication concretely justifies it.
 5. Update this document's §3/§10 whenever a Derived value is introduced during implementation.
@@ -282,8 +282,8 @@ Hover-only affordances are prohibited: every hover state needs a focus/tap equiv
 | `--warning`, `--info` semantic colours | **Unresolved** — absent from WEFLASH CSS; no values invented here | Playground build |
 | Exact WEFLASH hover/focus/active state colours beyond secondary-button rule | Unresolved | Foundations polish; use Derived rules meanwhile |
 | Footer haze/gradient treatment (source of lifted `#111516` cluster) | Unresolved mechanism; token decision made (use `#0b0f10`) | Footer implementation |
-| IBM Plex Mono weight/subset licensing & loading via `next/font/google` | Assumption: available as Google Font like current Inter/JetBrains setup; verify at foundations milestone | Foundations |
-| Removing Geist: all `font-heading` usages repointed without layout regression | Assumption to verify by search at foundations milestone | Foundations |
+| Mono family (Geist Mono vs Red Hat Mono) | **Resolved (M4.2): Geist Mono retained** — Red Hat Mono tested at DEEDZ's actual sizes and not adopted (wider/heavier at 10–13px; no clear refinement gain). IBM Plex Mono superseded (M4.1 owner decision) | — |
+| Heading font usages repointed to Inter without layout regression | Verified at foundations milestone (`--font-heading` aliases Inter); local `GeistVF.woff2` sans asset unused | Foundations |
 | About R3F keep/remove | Open — gated by §8.3 criteria | About implementation |
 | Hero supporting copy wording | Proposed refinement (§8.1); final copy owner-editable | Home implementation |
 | Success semantics | Derived reuse of accent green/error tokens; icon+text mandatory | Playground build |
@@ -292,7 +292,7 @@ Hover-only affordances are prohibited: every hover state needs a focus/tap equiv
 
 - [ ] §3.3 tokens present in `globals.css` for both themes; `--warning`/`--info` still explicitly pending.
 - [ ] Orange accent and undefined `brand-*` utilities removed from components.
-- [ ] Fonts: Inter + IBM Plex Mono only; Geist and JetBrains Mono gone; no layout shift on heading swap.
+- [ ] Fonts: Inter + Geist Mono only (Geist Mono 400/500/700 via `next/font/google`); IBM Plex Mono and JetBrains Mono gone; no layout shift on heading swap.
 - [ ] Contrast rules (§3.4) applied; accent-on-light small-text restriction respected.
 - [ ] Home hero uses §8.1 copy direction with founder accountability + real proof artefact.
 - [ ] Services follow problem → capability → deliverables → engagement structure.

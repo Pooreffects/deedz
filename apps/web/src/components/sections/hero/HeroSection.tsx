@@ -83,9 +83,10 @@ export function HeroSection() {
           className='mt-10 max-w-2xl'
         >
           <p className='text-lead leading-copy text-fg-secondary'>
-            DEEDZ helps founders and teams design, build and improve digital
-            products — combining product thinking, full-stack engineering and
-            practical AI integration, delivered against clear specifications.
+            I’m Mohamed Benabdellah, a full-stack product engineer. I design,
+            build and improve digital products for founders and teams — product
+            thinking and full-stack engineering, with practical AI where it
+            earns its place, delivered against clear specifications.
           </p>
 
           <div className='mt-9 flex flex-wrap items-center gap-4'>

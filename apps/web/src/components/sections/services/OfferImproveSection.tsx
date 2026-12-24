@@ -227,8 +227,8 @@ export function OfferImproveSection() {
                 Better software, without the rewrite gamble.
               </h2>
               <p className='measure-reading mt-6 leading-copy text-fg-secondary'>
-                Your product works — but every change feels risky, slow, or both.
-                DEEDZ first assesses how the system actually fits together, then
+                Your product works - but every change feels risky, slow, or both.
+                I first assess how the system actually fits together, then
                 improves it in verified steps: no big-bang rewrites, no surprises.
               </p>
               <p className='mt-5 leading-copy text-fg-secondary'>

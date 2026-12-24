@@ -2,7 +2,7 @@ import { Reveal } from './Reveal';
 import { SectionHeading } from './SectionHeading';
 
 const monoText = {
-  fontFamily: 'var(--font-ibm-plex-mono), ui-monospace, monospace',
+  fontFamily: 'var(--font-geist-mono), ui-monospace, monospace',
 } as const;
 
 function TracePreview() {
@@ -92,13 +92,13 @@ export function ProofSection() {
             <SectionHeading
               eyebrow='The Playground — in development'
               title='Proof, not promises.'
-              intro='DEEDZ is building an Agent Trace Explorer: a deterministic, viewer-only instrument for exploring recorded agent execution — timelines, lanes, failures and retries, with an inspector for every event.'
+              intro='I’m building an Agent Trace Explorer: a deterministic, viewer-only instrument for exploring recorded agent execution — timelines, lanes, failures and retries, with an inspector for every event.'
             />
             <Reveal delay={0.1}>
               <p className='measure-reading mt-6 leading-copy text-fg-secondary'>
                 No backend, no live runs, no invented telemetry. Recorded fixtures
-                you can step through frame by frame — the same discipline DEEDZ
-                brings to client work, made inspectable.
+                you can step through frame by frame — the same discipline I bring
+                to client work, made inspectable.
               </p>
               <p className='mt-8 inline-flex items-center gap-2 rounded-pill border border-accent px-4 py-2 font-mono text-[11px] tracking-[0.16em] text-accent uppercase'>
                 <span className='h-1.5 w-1.5 rounded-full bg-accent' aria-hidden='true' />

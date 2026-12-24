@@ -62,65 +62,6 @@ function SpecMotif() {
     </svg>
   );
 }
-
-// Technologies actually used across this codebase (see package manifests).
-// Logo marks: Simple Icons (CC0 set; individual marks remain their owners' trademarks),
-// downloaded to /public/tech and normalized to currentColor. See Simple Icons DISCLAIMER.
-const TECHNOLOGIES = [
-  { name: 'Next.js', src: '/tech/nextdotjs.svg' },
-  { name: 'React', src: '/tech/react.svg' },
-  { name: 'TypeScript', src: '/tech/typescript.svg' },
-  { name: 'Tailwind CSS', src: '/tech/tailwindcss.svg' },
-  { name: 'Framer Motion', src: '/tech/framer.svg' },
-  { name: 'Three.js', src: '/tech/threedotjs.svg' },
-];
-
-function TechMarquee() {
-  const logos = (ariaHidden: boolean) => (
-    <div aria-hidden={ariaHidden || undefined} className='flex items-center gap-12 pr-12'>
-      {TECHNOLOGIES.map((tech) => (
-        <img
-          key={tech.src}
-          src={tech.src}
-          alt=''
-          width={24}
-          height={24}
-          className='h-6 w-auto shrink-0 text-fg-secondary transition-colors duration-200 hover:text-fg'
-          loading='lazy'
-        />
-      ))}
-    </div>
-  );
-
-  return (
-    <div className='mt-12 border-t border-border pt-8'>
-      <p className='font-mono text-[11px] tracking-[0.18em] text-fg-tertiary uppercase'>
-        Built across the stack
-      </p>
-      <div className='marquee-hover mt-5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]'>
-        <div className='animate-marquee flex w-max items-center'>
-          <ul aria-label='Technologies used by DEEDZ' className='flex items-center gap-12 pr-12'>
-            {TECHNOLOGIES.map((tech) => (
-              <li key={tech.src}>
-                <img
-                  src={tech.src}
-                  alt=''
-                  width={24}
-                  height={24}
-                  className='h-6 w-auto shrink-0 text-fg-secondary transition-colors duration-200 hover:text-fg'
-                  loading='lazy'
-                />
-                <span className='sr-only'>{tech.name}</span>
-              </li>
-            ))}
-          </ul>
-          {logos(true)}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function ServicesHero() {
   return (
     <section className='relative overflow-hidden bg-bg'>
@@ -135,9 +76,9 @@ export function ServicesHero() {
               Product engineering, from specification to verified software.
             </h1>
             <p className='measure-reading mt-8 text-lead leading-copy text-fg-secondary'>
-              DEEDZ designs, builds and improves digital products. Three ways to
-              engage — each grounded in a clear specification, so you know what
-              will be built, what it depends on, and how it will be checked.
+              I design, build and improve digital products. Three ways to engage
+              me — each grounded in a clear specification, so you know what will
+              be built, what it depends on, and how it will be checked.
             </p>
             <div className='mt-10 flex flex-wrap items-center gap-4'>
               <a
@@ -154,7 +95,6 @@ export function ServicesHero() {
               </a>
             </div>
 
-            <TechMarquee />
           </div>
 
           <figure className='min-w-0 rounded-panel border border-border bg-surface p-6 md:p-8 lg:col-span-5'>

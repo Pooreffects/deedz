@@ -41,7 +41,7 @@ export function CapabilitiesSection() {
               between idea and product.
             </>
           }
-          intro='DEEDZ is an independent product-engineering practice for founders and teams. Each engagement connects a concrete problem to the engineering capability that solves it.'
+          intro='I’m an independent product engineer working with founders and teams. Each engagement starts from a concrete problem — and the engineering capability it actually needs.'
         />
 
         <div className='mt-16 md:mt-20'>

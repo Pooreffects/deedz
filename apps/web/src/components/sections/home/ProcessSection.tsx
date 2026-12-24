@@ -34,8 +34,8 @@ export function ProcessSection() {
             Verified at every step.
           </h2>
           <p className='measure-reading mt-6 text-lead leading-copy text-fg-secondary'>
-            Specification-driven development is how DEEDZ delivers: the spec is the
-            contract, and implementation is accountable to it. AI-assisted and
+            Specification-driven development is how I deliver: the specification is
+            the contract, and my implementation is accountable to it. AI-assisted and
             agentic engineering follow the same rule — outputs are reviewed and
             verified like any other engineering work.
           </p>

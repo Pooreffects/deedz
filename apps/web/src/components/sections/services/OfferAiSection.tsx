@@ -337,7 +337,7 @@ export function OfferAiSection() {
             <SectionHeading
               eyebrow='03 — Practical AI capabilities'
               title='AI, integrated like engineering.'
-              intro='AI features often shine in demos and stall in products. DEEDZ integrates models and tools into real workflows with defined inputs, failure handling and a validation step — the same discipline as any other system.'
+              intro='AI features often shine in demos and stall in products. I integrate models and tools into real workflows with defined inputs, failure handling and a validation step - the same discipline as any other system.'
             />
           </div>
           <div className='lg:col-span-5'>

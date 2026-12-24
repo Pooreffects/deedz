@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { PROJECT_ENQUIRY_EMAIL, PROJECT_ENQUIRY_MAILTO } from '@/content/contact';
+import { PROJECT_ENQUIRY_MAILTO } from '@/content/contact';
 
 const GITHUB_URL = 'https://github.com/Pooreffects/deedz';
 
@@ -7,7 +7,7 @@ const footerLinks = [
   { name: 'Services', href: '/services' },
   { name: 'Process', href: '/#process' },
   { name: 'Playground', href: '/#playground' },
-  { name: 'About', href: '/#about' },
+  { name: 'About', href: '/about' },
   { name: 'Contact', href: '/#contact' },
 ];
 
@@ -38,8 +38,8 @@ export function Footer() {
             </a>
           </h2>
           <p className='measure-reading mt-6 leading-copy text-fg-secondary'>
-            Tell DEEDZ what you are building and where you have reached. You will
-            deal directly with the founder — no handoffs, no sales funnel.
+            Tell me what you are building and where you have reached. You will
+            deal directly with me — no hand-offs, no sales funnel.
           </p>
         </div>
 
@@ -51,9 +51,9 @@ export function Footer() {
               <span className='font-heading text-2xl font-bold tracking-tighter uppercase'>DEEDZ</span>
             </Link>
             <p className='mt-5 max-w-sm leading-copy text-fg-secondary'>
-              Product engineering, built with intent. An independent, founder-led
-              practice for designing, building and improving reliable software
-              products.
+              Product engineering, built with intent. I’m Mohamed Benabdellah, a
+              full-stack product engineer — DEEDZ is how I design, build and
+              improve reliable software products, independently and end to end.
             </p>
             <p className='mt-8 font-mono text-[11px] leading-relaxed tracking-[0.18em] text-fg-tertiary uppercase'>
               One engineer · Direct accountability
@@ -86,9 +86,15 @@ export function Footer() {
               <li>
                 <a
                   href={PROJECT_ENQUIRY_MAILTO}
-                  className='inline-block py-1.5 text-base break-all text-fg-secondary transition-colors hover:text-accent'
+                  className='group inline-flex items-center gap-2 py-1.5 text-base font-medium text-fg-secondary transition-colors hover:text-accent'
                 >
-                  {PROJECT_ENQUIRY_EMAIL}
+                  Discuss a project
+                  <span
+                    aria-hidden='true'
+                    className='text-sm transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5'
+                  >
+                    ↗
+                  </span>
                 </a>
               </li>
               <li>

@@ -5,11 +5,11 @@ import { SectionHeading } from '../home/SectionHeading';
 const phases = [
   {
     title: 'Start the conversation',
-    body: 'A short message about what you are building, the problem it needs to solve, and where you have reached. You deal directly with the founder — no sales funnel.',
+    body: 'A short message about what you are building, the problem it needs to solve, and where you have reached. You deal directly with me - no sales funnel.',
   },
   {
     title: 'Understand and scope',
-    body: 'DEEDZ works through the problem, constraints and options with you. The result is a specification: scope, deliverables and acceptance criteria agreed before build begins.',
+    body: 'I work through the problem, constraints and options with you. The result is a specification: scope, deliverables and acceptance criteria agreed before build begins.',
   },
   {
     title: 'Build against the specification',
@@ -28,7 +28,7 @@ export function EngagementSection() {
         <SectionHeading
           eyebrow='Engagement'
           title='Working with a founder-led practice.'
-          intro='DEEDZ is intentionally small: one accountable engineer, no hand-offs between sales and delivery. Here is what starting actually looks like.'
+          intro='DEEDZ is intentionally small: one accountable engineer — me — and no hand-offs between sales and delivery. Here is what starting actually looks like.'
         />
 
         <ol className='mt-16 md:mt-20'>

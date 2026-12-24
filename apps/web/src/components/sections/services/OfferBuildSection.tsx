@@ -243,8 +243,8 @@ export function OfferBuildSection() {
                 From first specification to software people rely on.
               </h2>
               <p className='measure-reading mt-6 leading-copy text-fg-secondary'>
-                You have a product to bring into the world — and no team to build
-                it. DEEDZ takes the idea through definition, architecture and
+                You have a product to bring into the world - and no team to build
+                it. I take the idea through definition, architecture and
                 full-stack build, so what ships matches what was agreed, checked
                 against the specification at every step.
               </p>

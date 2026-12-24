@@ -8,7 +8,7 @@ const facts = [
   },
   {
     label: 'Direct accountability',
-    body: 'No account managers and no hand-offs between sales and delivery. Decisions, trade-offs and results are owned by the founder.',
+    body: 'No account managers and no hand-offs between sales and delivery. Decisions, trade-offs and results are owned by me.',
   },
   {
     label: 'Built on a modern, explicit stack',
