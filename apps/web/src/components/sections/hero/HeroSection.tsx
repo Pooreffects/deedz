@@ -97,7 +97,7 @@ export function HeroSection() {
               Discuss a project
             </a>
             <Link
-              href='#playground'
+              href='/playground'
               className='inline-flex min-h-12 items-center rounded-pill border border-border-strong px-7 font-semibold text-fg transition-colors duration-200 hover:border-fg'
             >
               Explore the Playground

@@ -8,7 +8,7 @@ import { PROJECT_ENQUIRY_MAILTO } from '@/content/contact';
 const navLinks = [
   { name: 'Services', href: '/services' },
   { name: 'Process', href: '/#process' },
-  { name: 'Playground', href: '/#playground' },
+  { name: 'Playground', href: '/playground' },
   { name: 'About', href: '/about' },
 ];
 

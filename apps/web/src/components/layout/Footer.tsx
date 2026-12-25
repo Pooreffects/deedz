@@ -6,7 +6,7 @@ const GITHUB_URL = 'https://github.com/Pooreffects/deedz';
 const footerLinks = [
   { name: 'Services', href: '/services' },
   { name: 'Process', href: '/#process' },
-  { name: 'Playground', href: '/#playground' },
+  { name: 'Playground', href: '/playground' },
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/#contact' },
 ];

@@ -168,6 +168,21 @@
     outline-offset: 2px;
   }
 
+  /* Pointer affordance for genuinely interactive elements only (M5 fix).
+     Covers links, enabled buttons/controls and custom role="button"
+     surfaces (e.g. SVG timeline markers). Disabled controls and plain
+     text keep their default cursors. */
+  a[href],
+  button:not(:disabled),
+  [role='button'],
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled) {
+    cursor: pointer;
+  }
+
   ::selection {
     background: color-mix(in srgb, var(--accent) 30%, transparent);
     color: var(--fg);
