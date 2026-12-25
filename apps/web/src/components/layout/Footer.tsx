@@ -47,7 +47,7 @@ export function Footer() {
         <div className='mt-16 grid gap-12 border-t border-border pt-12 md:mt-20 md:grid-cols-12'>
           <div className='md:col-span-5'>
             <Link href='/' className='flex items-center gap-2.5' aria-label='DEEDZ home'>
-              <span className='h-5 w-5 rotate-45 rounded-sm bg-accent' />
+              <span className='h-5 w-5 rotate-45 rounded-sm bg-brand' />
               <span className='font-heading text-2xl font-bold tracking-tighter uppercase'>DEEDZ</span>
             </Link>
             <p className='mt-5 max-w-sm leading-copy text-fg-secondary'>
@@ -121,7 +121,7 @@ export function Footer() {
         {/* Signature wordmark */}
         <div aria-hidden='true' className='mt-16 overflow-hidden select-none md:mt-20'>
           <p className='text-center text-[clamp(4.5rem,18vw,16rem)] leading-[0.82] font-bold tracking-[-0.04em] text-fg'>
-            DEEDZ<span className='text-accent'>.</span>
+            DEEDZ<span className='text-brand'>.</span>
           </p>
         </div>
 

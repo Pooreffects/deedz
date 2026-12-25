@@ -54,8 +54,8 @@ function SpecMotif() {
       ))}
 
       {/* verified */}
-      <circle cx='300' cy='228' r='15' fill='none' stroke='var(--accent)' strokeWidth='1.5' />
-      <path d='M293 228 L298 233 L308 222' stroke='var(--accent)' strokeWidth='2' fill='none' strokeLinecap='round' strokeLinejoin='round' />
+      <circle cx='300' cy='228' r='15' fill='none' stroke='var(--success)' strokeWidth='1.5' />
+      <path d='M293 228 L298 233 L308 222' stroke='var(--success)' strokeWidth='2' fill='none' strokeLinecap='round' strokeLinejoin='round' />
       <text x='326' y='233' fontSize='12' letterSpacing='2' fill='var(--fg-secondary)' className='font-mono'>
         VERIFIED
       </text>

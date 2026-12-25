@@ -35,7 +35,7 @@ function TracePreview() {
       <path d='M470 142 V202' stroke='var(--border-strong)' strokeDasharray='3 4' fill='none' />
 
       {/* agent span */}
-      <rect x='180' y='58' width='500' height='14' rx='2' fill='var(--accent)' opacity='0.85' />
+      <rect x='180' y='58' width='500' height='14' rx='2' fill='var(--success)' opacity='0.85' />
       <rect x='176' y='62' width='8' height='8' transform='rotate(45 180 66)' fill='var(--fg)' />
 
       {/* model spans */}
@@ -43,7 +43,7 @@ function TracePreview() {
       <rect x='470' y='128' width='150' height='14' rx='2' fill='var(--fg-secondary)' />
 
       {/* tool span (success) */}
-      <rect x='300' y='198' width='120' height='14' rx='2' fill='var(--accent)' />
+      <rect x='300' y='198' width='120' height='14' rx='2' fill='var(--success)' />
 
       {/* tool span (failure) */}
       <rect x='500' y='198' width='100' height='14' rx='2' fill='var(--error)' />

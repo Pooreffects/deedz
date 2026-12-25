@@ -99,11 +99,13 @@ Existing convention in `apps/web/src/app/globals.css` is retained: raw variables
 | `--fg` | `#f3f4f1` | CSS-verified |
 | `--fg-secondary` | `#ffffffb3` | CSS-verified (composite over `--bg` wherever used) |
 | `--fg-tertiary` | `#ffffff8c` | CSS-verified |
-| `--accent` | `#4caf78` | CSS-verified (dark-scheme accent) |
-| `--accent-fg` | `#0b0f10` | CSS-verified (`#0b0f10` on `#4caf78` = 7.07:1) |
+| `--accent` | `#e08a68` | Derived (DEEDZ, 2026-12 brand migration): dark-theme terracotta clay. 7.34:1 on `--bg` (AA normal) |
+| `--accent-strong` | `#e08a68` | Derived (DEEDZ): same value on dark |
+| `--accent-fg` | `#0b0f10` | Derived (`#0b0f10` on `#e08a68` = 7.34:1) |
 | `--border` | `#ffffff1f` | CSS-verified |
 | `--border-strong` | `#ffffff59` | CSS-verified |
-| `--success` | `#4caf78` | Derived (DEEDZ): reuses accent-bright; status must also use icon/text, never colour alone |
+| `--success` | `#4caf78` | CSS-verified (`--wf-green-bright`); **semantic only** — successful operations/completion, distinct from brand accent. Icon/text required, never colour alone |
+| `--success-fg` | `#4caf78` | Derived (DEEDZ): success *text* foreground. Same value on dark (5.58:1 on a `bg-success/10` chip over `--surface`) |
 | `--error` | `#ef7b7b` | CSS-verified (`--wf-error-dark`) |
 | `--warning`, `--info` | **PENDING** | Not present in WEFLASH CSS. Do not invent; resolve before Playground build (see §10). |
 
@@ -117,16 +119,33 @@ Existing convention in `apps/web/src/app/globals.css` is retained: raw variables
 | `--fg` | `#232e30` | CSS-verified |
 | `--fg-secondary` / `--muted` | `#5b6262` | CSS-verified |
 | `--fg-tertiary` | `#232e309e` | CSS-verified |
-| `--accent` | `#1a8750` | CSS-verified |
-| `--accent-strong` | `#1a7244` | CSS-verified (`--wf-green-deep`) |
-| `--accent-fg` | `#ffffff` | CSS-verified pairing |
+| `--accent` | `#9e472c` | Derived (DEEDZ, 2026-12 brand migration): light-theme terracotta. 5.43:1 on `--bg` (AA normal text) |
+| `--accent-strong` | `#9e472c` | Derived (DEEDZ): same value; small accent text permitted on light |
+| `--accent-fg` | `#ffffff` | Derived (`#ffffff` on `#9e472c` = 6.19:1) |
 | `--border` | `#232e3029` | CSS-verified |
 | `--border-strong` | `#232e3094` | CSS-verified |
-| `--success` | `#1a8750` | Derived (DEEDZ): reuses accent; icon/text required |
+| `--success` | `#1a8750` | CSS-verified (`--wf-green`); **semantic only** (see dark row). 3.98:1 on light bg — fills/graphics + large/UI only, never normal-sized text |
+| `--success-fg` | `#105c3a` | Derived (DEEDZ, a11y correction): light-theme success *text* foreground. 5.60:1 on a `bg-success/10` chip over `--surface`, 6.27:1 over `--bg` composite, 7.04:1 on plain `--bg` (all AA normal text). Use `--success-fg` for any success-coloured text on light; keep `--success` for fills/markers |
 | `--error` | `#c22e2e` | CSS-verified |
 | `--warning`, `--info` | **PENDING** | As above. |
 
 **Interactive states (Derived rules using verified colours):** primary button = `#ffffff` bg / `#0b0f10` text on dark, `#0b0f10` bg / `#f3f4f1` text on light; hover raises border to `--border-strong` or swaps to accent as in WEFLASH `.button.is-secondary:hover`; focus = 2px solid `--accent-strong` (light) / `--accent` (dark), 2px offset, always visible. Exact WEFLASH hover/focus values beyond the secondary-button rule were not verified — treat any additional state styling as Derived and record it when implemented.
+
+**Brand accent migration — burnt terracotta (owner direction, 2026-12; supersedes the green accent rows above).** DEEDZ’s brand/interactive accent is burnt terracotta; the WEFLASH green family now serves *only* as the semantic success colour. Theme-independent brand palette (raw `--brand*` variables in `:root`, mapped to `--color-brand*` in `globals.css`):
+
+| Token | Value | Intended use |
+|---|---|---|
+| `--brand` | `#c65d35` | Brand marks and large fills only (logo diamond, wordmark full stop). 4.60:1 on dark bg, 3.67:1 on light bg — **never small text**; white on `--brand` is 4.18:1 |
+| `--brand-deep` | `#943f28` | Deep rust supporting tone (6.13:1 on light bg if ever used for large text) |
+| `--brand-clay` | `#d57954` | Lighter terracotta supporting accent (6.14:1 on dark bg) |
+| `--brand-apricot` | `#ebc7b4` | Soft light supporting accent / highlights on dark (12.26:1 on dark bg) |
+| `--brand-pale` | `#f5e5dc` | Subtle accent surface on light (dark text on it: 11.38:1) |
+| `--brand-sand` | `#d9bdaa` | Warm neutral accent |
+| `--brand-umber` | `#4b241c` | Dark supporting tone |
+
+**Semantic colour rules (binding):** terracotta (`--accent`/`--accent-strong`/`--brand*`) = brand identity, navigation, interactive emphasis, selected states, active indicators. Green (`--success` only) = successful operations, completion, positive execution states — e.g. successful spans and the verified check in diagrams; a successful span must never be coloured with the brand accent. Red (`--error` only) = errors/failures. Everything else stays neutral (bg/fg/border/surface tokens unchanged by this migration). Status is never conveyed by colour alone (icon/glyph + text label required). Filled accent buttons use the theme `--accent` + `--accent-fg` pairing above — never white text on `--brand` at small sizes.
+
+**Dark-background creature scene:** the R3F accent (`ACCENT` in `CreatureScene.tsx`) is `#e08a68`, matching dark `--accent`; the GLB and its embedded colours are untouched.
 
 ### 3.4 Contrast requirements (computed)
 
@@ -137,15 +156,18 @@ Existing convention in `apps/web/src/app/globals.css` is retained: raw variables
 | `#ffffff` 55% on `#0b0f10` | 6.24:1 | AA normal text |
 | `#232e30` on `#f1f0eb` | 12.23:1 | AAA |
 | `#5b6262` on `#f1f0eb` | 5.46:1 | AA normal text |
-| `#1a8750` on `#f1f0eb` | 3.98:1 | **Large text / UI only — not body text** |
-| `#1a7244` on `#f1f0eb` | 5.21:1 | AA normal text (use for small accent text on light) |
-| `#ffffff` on `#1a8750` | 4.54:1 | AA normal text |
-| `#4caf78` on `#0b0f10` | 7.07:1 | AAA |
+| `#1a8750` on `#f1f0eb` | 3.98:1 | **Large text / UI only — not body text** (now `--success` light; superseded as accent by terracotta rows below) |
+| `#9e472c` on `#f1f0eb` | 5.43:1 | AA normal text (light `--accent`/`--accent-strong`, terracotta migration) |
+| `#ffffff` on `#9e472c` | 6.19:1 | AA normal text (light `--accent-fg` on filled accent) |
+| `#e08a68` on `#0b0f10` | 7.34:1 | AA normal text (dark `--accent`, terracotta migration) |
+| `#0b0f10` on `#e08a68` | 7.34:1 | AA normal text (dark `--accent-fg` on filled accent) |
+| `#c65d35` on `#f1f0eb` | 3.67:1 | **Large/graphics only** (`--brand` marks; never small text) |
+| `#4caf78` on `#0b0f10` | 7.07:1 | AAA (now `--success` dark, semantic only) |
 | `#0b0f10` on `#4caf78` | 7.07:1 | AAA |
 | `#c22e2e` on `#f1f0eb` | 4.94:1 | AA normal text |
 | `#ef7b7b` on `#0b0f10` | 7.15:1 | AAA |
 
-Rule: all body/UI text pairs must meet WCAG 2.2 AA (≥4.5:1 normal, ≥3:1 large/UI). `--accent` on light is restricted to large display, icons and non-text UI; small accent text on light uses `--accent-strong`.
+Rule: all body/UI text pairs must meet WCAG 2.2 AA (≥4.5:1 normal, ≥3:1 large/UI). Since the terracotta migration, light `--accent` (`#9e472c`, 5.43:1) meets AA for normal text on light backgrounds, so the previous “large only” restriction no longer applies to it; `--brand` (`#c65d35`) remains large/graphics only. `--success` fills on light (`#1a8750`, 3.98:1) stay large/UI + icon/text only; normal-sized success *text* on light uses `--success-fg` (`#105c3a`, ≥5.60:1 measured on tinted chip composites).
 
 ---
 

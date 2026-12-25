@@ -69,7 +69,7 @@ export function Navbar() {
         <div className='mx-auto flex h-[4.5rem] w-full max-w-[1728px] items-center justify-between gap-6 px-[var(--page-gutter)]'>
           {/* Brand lockup: wordmark + professional descriptor */}
           <Link href='/' className='group flex min-w-0 items-center gap-3' aria-label='DEEDZ home'>
-            <span className='h-5 w-5 shrink-0 rotate-45 rounded-sm bg-accent transition-transform duration-500 ease-fluid group-hover:rotate-90' />
+            <span className='h-5 w-5 shrink-0 rotate-45 rounded-sm bg-brand transition-transform duration-500 ease-fluid group-hover:rotate-90' />
             <span className='font-heading text-lg font-bold tracking-tight text-fg'>DEEDZ</span>
             <span className='ml-2 hidden border-l border-border pl-4 lg:block'>
               <span className='block font-mono text-[10px] leading-tight tracking-[0.18em] text-fg-secondary uppercase'>

@@ -19,10 +19,21 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-fg: var(--accent-fg);
 
+  /* Burnt-terracotta brand palette (owner direction, Dec 2026). Theme-independent;
+     terracotta is brand/interactive emphasis only — success stays green, errors red. */
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-clay: var(--brand-clay);
+  --color-brand-apricot: var(--brand-apricot);
+  --color-brand-pale: var(--brand-pale);
+  --color-brand-sand: var(--brand-sand);
+  --color-brand-umber: var(--brand-umber);
+
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
 
   --color-success: var(--success);
+  --color-success-fg: var(--success-fg);
   --color-error: var(--error);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
@@ -69,15 +80,32 @@
     --fg-secondary: #ffffffb3;
     --fg-tertiary: #ffffff8c;
     --muted: #ffffffb3;
-    --accent: #4caf78;
-    --accent-strong: #4caf78;
+    /* Brand accent (M4.3-M5 migration): warm clay lightened for dark surfaces.
+       Measured 7.34:1 on --bg and with --accent-fg text (AA normal). */
+    --accent: #e08a68;
+    --accent-strong: #e08a68;
     --accent-fg: #0b0f10;
     --border: #ffffff1f;
     --border-strong: #ffffff59;
-    /* Derived (DEEDZ): success reuses accent; pair with icon/text, never colour alone */
+    /* Semantic success stays green (WEFLASH --wf-green-bright), distinct from
+       the terracotta brand accent; pair with icon/text, never colour alone. */
     --success: #4caf78;
+    /* Success text foreground: same green on dark (7.07:1 on --bg, 5.58:1 on a
+       bg-success/10 chip over --surface). Light theme darkens this token. */
+    --success-fg: #4caf78;
     --error: #ef7b7b;
     --focus: var(--accent);
+
+    /* Burnt-terracotta brand palette (theme-independent). --brand is for marks
+       and large fills only (3.67:1 on light bg — never small text); interactive
+       emphasis uses the theme accents above. */
+    --brand: #c65d35;
+    --brand-deep: #943f28;
+    --brand-clay: #d57954;
+    --brand-apricot: #ebc7b4;
+    --brand-pale: #f5e5dc;
+    --brand-sand: #d9bdaa;
+    --brand-umber: #4b241c;
 
     /* Layout (DESIGN.md §5) */
     --layout-max: 1728px;
@@ -121,13 +149,22 @@
     --fg-secondary: #5b6262;
     --fg-tertiary: #232e309e;
     --muted: #5b6262;
-    --accent: #1a8750;
-    --accent-strong: #1a7244;
+    /* Brand accent (light theme): deep terracotta. Measured 5.43:1 on --bg
+       (AA normal text) and 6.19:1 under white --accent-fg button text. */
+    --accent: #9e472c;
+    --accent-strong: #9e472c;
     --accent-fg: #ffffff;
     --border: #232e3029;
     --border-strong: #232e3094;
-    /* Derived (DEEDZ): success reuses accent; pair with icon/text, never colour alone */
+    /* Semantic success stays green (WEFLASH --wf-green), distinct from the
+       terracotta brand accent; pair with icon/text, never colour alone.
+       --success itself (3.98:1 on light --bg) is fills/graphics only. */
     --success: #1a8750;
+    /* Success TEXT foreground (a11y correction): #1a8750 fails AA on light
+       chip composites (3.54:1 over --bg, 3.17:1 over --surface at 10% tint).
+       #105c3a measures 5.60:1 worst-case (tinted chip over --surface),
+       6.27:1 over --bg composite, 7.04:1 on plain --bg. */
+    --success-fg: #105c3a;
     --error: #c22e2e;
     --focus: var(--accent-strong);
   }
@@ -220,7 +257,7 @@
     position: absolute;
     width: 150%;
     height: 150%;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,500 C200,400 300,600 500,500 S800,300 1000,500' stroke='%234caf78' fill='none' stroke-width='0.5' stroke-dasharray='4 12'/%3E%3Cpath d='M0,550 C250,450 350,650 550,550 S850,350 1050,550' stroke='%23ffffff' stroke-opacity='0.35' fill='none' stroke-width='0.5'/%3E%3Cpath d='M0,450 C150,350 250,550 450,450 S750,250 950,450' stroke='%23ffffff' stroke-opacity='0.2' fill='none' stroke-width='0.5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,500 C200,400 300,600 500,500 S800,300 1000,500' stroke='%23E08A68' fill='none' stroke-width='0.5' stroke-dasharray='4 12'/%3E%3Cpath d='M0,550 C250,450 350,650 550,550 S850,350 1050,550' stroke='%23ffffff' stroke-opacity='0.35' fill='none' stroke-width='0.5'/%3E%3Cpath d='M0,450 C150,350 250,550 450,450 S750,250 950,450' stroke='%23ffffff' stroke-opacity='0.2' fill='none' stroke-width='0.5'/%3E%3C/svg%3E");
     background-repeat: repeat;
     background-size: 800px 800px;
     animation: organic-float 30s ease-in-out infinite alternate;

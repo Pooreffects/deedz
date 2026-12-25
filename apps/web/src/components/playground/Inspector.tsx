@@ -4,7 +4,7 @@ import { SPAN_STATE_LABEL, spanState, type TraceEvent, type TraceRun, type Trace
 import type { Selection } from './Timeline';
 
 const STATE_META = {
-  success: { glyph: '✓', classes: 'border-accent/40 bg-accent/10 text-accent' },
+  success: { glyph: '✓', classes: 'border-success/40 bg-success/10 text-success-fg' },
   failure: { glyph: '×', classes: 'border-error/40 bg-error/10 text-error' },
   retry: { glyph: '↻', classes: 'border-dashed border-accent/50 bg-accent/10 text-accent' },
 } as const;

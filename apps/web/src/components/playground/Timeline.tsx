@@ -57,8 +57,9 @@ export function Timeline({ run, currentOffset, dimFuture, selection, onSelectSpa
   const spanFill = (span: TraceSpan) => {
     const st = spanState(span);
     if (st === 'failure') return 'var(--error)';
-    if (st === 'retry') return 'var(--accent)';
-    return 'color-mix(in srgb, var(--accent) 72%, var(--fg))';
+    // Success (including a successful retry) stays semantic green; the retry
+    // is distinguished by its terracotta dashed stroke + ↻ label, not colour.
+    return 'color-mix(in srgb, var(--success) 72%, var(--fg))';
   };
 
   const selectOnKey = (fn: () => void) => (e: React.KeyboardEvent) => {
