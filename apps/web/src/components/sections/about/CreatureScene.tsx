@@ -14,7 +14,7 @@ import { AboutModel } from './AboutModel';
 // Rendering is on-demand (frameloop="demand"): frames are requested only while
 // scroll progress is changing and the rig is still converging.
 
-const ACCENT = '#E08A68'; // dark-theme clay accent (matches --accent dark)
+const ACCENT = '#F18B6E'; // signal coral (matches dark --accent)
 
 function segment(p: number, start: number, end: number) {
   return THREE.MathUtils.clamp((p - start) / (end - start), 0, 1);

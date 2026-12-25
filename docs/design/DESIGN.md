@@ -99,9 +99,9 @@ Existing convention in `apps/web/src/app/globals.css` is retained: raw variables
 | `--fg` | `#f3f4f1` | CSS-verified |
 | `--fg-secondary` | `#ffffffb3` | CSS-verified (composite over `--bg` wherever used) |
 | `--fg-tertiary` | `#ffffff8c` | CSS-verified |
-| `--accent` | `#e08a68` | Derived (DEEDZ, 2026-12 brand migration): dark-theme terracotta clay. 7.34:1 on `--bg` (AA normal) |
-| `--accent-strong` | `#e08a68` | Derived (DEEDZ): same value on dark |
-| `--accent-fg` | `#0b0f10` | Derived (`#0b0f10` on `#e08a68` = 7.34:1) |
+| `--accent` | `#f18b6e` | Derived (DEEDZ, 2026-12 Signal/Vermilion direction): dark-theme signal coral. 7.94:1 on `--bg` (AA normal) |
+| `--accent-strong` | `#f18b6e` | Derived (DEEDZ): same value on dark |
+| `--accent-fg` | `#0b0f10` | Derived (`#0b0f10` on `#f18b6e` = 7.94:1) |
 | `--border` | `#ffffff1f` | CSS-verified |
 | `--border-strong` | `#ffffff59` | CSS-verified |
 | `--success` | `#4caf78` | CSS-verified (`--wf-green-bright`); **semantic only** — successful operations/completion, distinct from brand accent. Icon/text required, never colour alone |
@@ -119,9 +119,9 @@ Existing convention in `apps/web/src/app/globals.css` is retained: raw variables
 | `--fg` | `#232e30` | CSS-verified |
 | `--fg-secondary` / `--muted` | `#5b6262` | CSS-verified |
 | `--fg-tertiary` | `#232e309e` | CSS-verified |
-| `--accent` | `#9e472c` | Derived (DEEDZ, 2026-12 brand migration): light-theme terracotta. 5.43:1 on `--bg` (AA normal text) |
-| `--accent-strong` | `#9e472c` | Derived (DEEDZ): same value; small accent text permitted on light |
-| `--accent-fg` | `#ffffff` | Derived (`#ffffff` on `#9e472c` = 6.19:1) |
+| `--accent` | `#ad3f29` | Derived (DEEDZ, 2026-12 Signal/Vermilion direction): light-theme deep signal. 5.23:1 on `--bg` (AA normal text) |
+| `--accent-strong` | `#ad3f29` | Derived (DEEDZ): same value; small accent text permitted on light |
+| `--accent-fg` | `#ffffff` | Derived (`#ffffff` on `#ad3f29` = 5.97:1) |
 | `--border` | `#232e3029` | CSS-verified |
 | `--border-strong` | `#232e3094` | CSS-verified |
 | `--success` | `#1a8750` | CSS-verified (`--wf-green`); **semantic only** (see dark row). 3.98:1 on light bg — fills/graphics + large/UI only, never normal-sized text |
@@ -131,21 +131,19 @@ Existing convention in `apps/web/src/app/globals.css` is retained: raw variables
 
 **Interactive states (Derived rules using verified colours):** primary button = `#ffffff` bg / `#0b0f10` text on dark, `#0b0f10` bg / `#f3f4f1` text on light; hover raises border to `--border-strong` or swaps to accent as in WEFLASH `.button.is-secondary:hover`; focus = 2px solid `--accent-strong` (light) / `--accent` (dark), 2px offset, always visible. Exact WEFLASH hover/focus values beyond the secondary-button rule were not verified — treat any additional state styling as Derived and record it when implemented.
 
-**Brand accent migration — burnt terracotta (owner direction, 2026-12; supersedes the green accent rows above).** DEEDZ’s brand/interactive accent is burnt terracotta; the WEFLASH green family now serves *only* as the semantic success colour. Theme-independent brand palette (raw `--brand*` variables in `:root`, mapped to `--color-brand*` in `globals.css`):
+**Brand accent — Signal / Vermilion (owner direction, 2026-12-26; final direction, supersedes the burnt-terracotta migration of the same month, which remains in Git history at `a925774`).** DEEDZ’s brand/interactive accent is vermilion; the WEFLASH green family serves *only* as the semantic success colour. Theme-independent brand palette (raw `--brand*` variables in `:root`, mapped to `--color-brand*` in `globals.css`):
 
 | Token | Value | Intended use |
 |---|---|---|
-| `--brand` | `#c65d35` | Brand marks and large fills only (logo diamond, wordmark full stop). 4.60:1 on dark bg, 3.67:1 on light bg — **never small text**; white on `--brand` is 4.18:1 |
-| `--brand-deep` | `#943f28` | Deep rust supporting tone (6.13:1 on light bg if ever used for large text) |
-| `--brand-clay` | `#d57954` | Lighter terracotta supporting accent (6.14:1 on dark bg) |
-| `--brand-apricot` | `#ebc7b4` | Soft light supporting accent / highlights on dark (12.26:1 on dark bg) |
-| `--brand-pale` | `#f5e5dc` | Subtle accent surface on light (dark text on it: 11.38:1) |
-| `--brand-sand` | `#d9bdaa` | Warm neutral accent |
-| `--brand-umber` | `#4b241c` | Dark supporting tone |
+| `--brand-deep` | `#ad3f29` | Deep signal — dark supporting tone; also the light-theme interactive accent (5.23:1 on light `--bg`, 5.97:1 under white text) |
+| `--brand` | `#d85c3f` | Vermilion — primary brand colour. Brand marks and large fills only (logo diamond, wordmark full stop): 5.07:1 on dark bg, 3.33:1 on light bg — **never small text on light**; white on `--brand` is 3.80:1, also avoid for small text (dark text on `--brand` is 5.07:1) |
+| `--brand-coral` | `#f18b6e` | Signal coral — dark-theme interactive accent (7.94:1 on dark `--bg`) |
+| `--brand-soft` | `#f4b69f` | Soft coral supporting tone (11.04:1 on dark bg) |
+| `--brand-pale` | `#f6e7e0` | Pale blush — subtle light supporting surface |
 
-**Semantic colour rules (binding):** terracotta (`--accent`/`--accent-strong`/`--brand*`) = brand identity, navigation, interactive emphasis, selected states, active indicators. Green (`--success` only) = successful operations, completion, positive execution states — e.g. successful spans and the verified check in diagrams; a successful span must never be coloured with the brand accent. Red (`--error` only) = errors/failures. Everything else stays neutral (bg/fg/border/surface tokens unchanged by this migration). Status is never conveyed by colour alone (icon/glyph + text label required). Filled accent buttons use the theme `--accent` + `--accent-fg` pairing above — never white text on `--brand` at small sizes.
+**Semantic colour rules (binding):** vermilion/signal (`--accent`/`--accent-strong`/`--brand*`) = brand identity, navigation, interactive emphasis, selected states, active indicators. Green (`--success` fills; `--success-fg` for success *text*, see token rows) = successful operations, completion, positive execution states — e.g. successful spans and the verified check in diagrams; a successful span must never be coloured with the brand accent. Red (`--error` only) = errors/failures. Everything else stays neutral (bg/fg/border/surface tokens unchanged by this migration). Status is never conveyed by colour alone (icon/glyph + text label required). Filled accent buttons use the theme `--accent` + `--accent-fg` pairing above — never white text on `--brand` at small sizes. The `--success-fg` accessibility correction (light `#105c3a`, dark `#4caf78`) is preserved unchanged by this migration.
 
-**Dark-background creature scene:** the R3F accent (`ACCENT` in `CreatureScene.tsx`) is `#e08a68`, matching dark `--accent`; the GLB and its embedded colours are untouched.
+**Dark-background creature scene:** the R3F accent (`ACCENT` in `CreatureScene.tsx`) is `#f18b6e`, matching dark `--accent`; the GLB and its embedded colours are untouched. Technology logos keep their own brand colours.
 
 ### 3.4 Contrast requirements (computed)
 
@@ -157,17 +155,18 @@ Existing convention in `apps/web/src/app/globals.css` is retained: raw variables
 | `#232e30` on `#f1f0eb` | 12.23:1 | AAA |
 | `#5b6262` on `#f1f0eb` | 5.46:1 | AA normal text |
 | `#1a8750` on `#f1f0eb` | 3.98:1 | **Large text / UI only — not body text** (now `--success` light; superseded as accent by terracotta rows below) |
-| `#9e472c` on `#f1f0eb` | 5.43:1 | AA normal text (light `--accent`/`--accent-strong`, terracotta migration) |
-| `#ffffff` on `#9e472c` | 6.19:1 | AA normal text (light `--accent-fg` on filled accent) |
-| `#e08a68` on `#0b0f10` | 7.34:1 | AA normal text (dark `--accent`, terracotta migration) |
-| `#0b0f10` on `#e08a68` | 7.34:1 | AA normal text (dark `--accent-fg` on filled accent) |
-| `#c65d35` on `#f1f0eb` | 3.67:1 | **Large/graphics only** (`--brand` marks; never small text) |
+| `#ad3f29` on `#f1f0eb` | 5.23:1 | AA normal text (light `--accent`/`--accent-strong`, Signal/Vermilion) |
+| `#ffffff` on `#ad3f29` | 5.97:1 | AA normal text (light `--accent-fg` on filled accent) |
+| `#f18b6e` on `#0b0f10` | 7.94:1 | AA normal text (dark `--accent`, Signal/Vermilion) |
+| `#0b0f10` on `#f18b6e` | 7.94:1 | AA normal text (dark `--accent-fg` on filled accent) |
+| `#d85c3f` on `#f1f0eb` | 3.33:1 | **Large/graphics only** (`--brand` vermilion marks on light; never small text) |
+| `#d85c3f` on `#0b0f10` | 5.07:1 | AA normal text (vermilion on dark) |
 | `#4caf78` on `#0b0f10` | 7.07:1 | AAA (now `--success` dark, semantic only) |
 | `#0b0f10` on `#4caf78` | 7.07:1 | AAA |
 | `#c22e2e` on `#f1f0eb` | 4.94:1 | AA normal text |
 | `#ef7b7b` on `#0b0f10` | 7.15:1 | AAA |
 
-Rule: all body/UI text pairs must meet WCAG 2.2 AA (≥4.5:1 normal, ≥3:1 large/UI). Since the terracotta migration, light `--accent` (`#9e472c`, 5.43:1) meets AA for normal text on light backgrounds, so the previous “large only” restriction no longer applies to it; `--brand` (`#c65d35`) remains large/graphics only. `--success` fills on light (`#1a8750`, 3.98:1) stay large/UI + icon/text only; normal-sized success *text* on light uses `--success-fg` (`#105c3a`, ≥5.60:1 measured on tinted chip composites).
+Rule: all body/UI text pairs must meet WCAG 2.2 AA (≥4.5:1 normal, ≥3:1 large/UI). Since the Signal/Vermilion migration, light `--accent` (`#ad3f29`, 5.23:1) meets AA for normal text on light backgrounds, so the previous “large only” restriction no longer applies to it; `--brand` (`#d85c3f`) remains large/graphics only on light (3.33:1) though it reaches AA (5.07:1) on dark. `--success` fills on light (`#1a8750`, 3.98:1) stay large/UI + icon/text only; normal-sized success *text* on light uses `--success-fg` (`#105c3a`, ≥5.60:1 measured on tinted chip composites).
 
 ---
 
