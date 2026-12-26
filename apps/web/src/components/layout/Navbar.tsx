@@ -1,48 +1,173 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { PROJECT_ENQUIRY_MAILTO } from '@/content/contact';
 
 const navLinks = [
-  { name: 'Services', href: '#services' },
-  { name: 'Products', href: '#products' },
-  { name: 'About', href: '#about' },
+  { name: 'Services', href: '/services' },
+  { name: 'Process', href: '/#process' },
+  { name: 'Playground', href: '/playground' },
+  { name: 'About', href: '/about' },
 ];
 
+// Editorial masthead (M4.3): full-width bar, wordmark + professional descriptor
+// lockup, hairline instead of a boxed pill. Behaviour unchanged — transparent
+// at top, restrained glass + hairline after scrolling, same mobile menu.
 export function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+
+  const isActive = (href: string) => href.startsWith('/') && !href.includes('#') && pathname === href;
+
+  // Transparent at the top of the page; glass surface after scrolling past
+  // a small threshold. State only changes when crossing the threshold.
+  useEffect(() => {
+    const onScroll = () => {
+      const next = window.scrollY > 24;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const desktopQuery = window.matchMedia('(min-width: 768px)');
+    const onDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setMenuOpen(false);
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    desktopQuery.addEventListener('change', onDesktop);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      desktopQuery.removeEventListener('change', onDesktop);
+    };
+  }, [menuOpen]);
+
+  const solid = scrolled || menuOpen;
+
   return (
-    <nav className='fixed top-0 left-0 right-0 z-50 flex justify-center p-4 md:p-6 pointer-events-none'>
-      {/* OPTIMIZATION: 
-          1. Removed high-radius blur. 
-          2. Added 'will-change' for GPU optimization.
-          3. Added 'pointer-events-auto' to the inner bar so it doesn't block the screen.
-      */}
-      <div className='glass pointer-events-auto flex items-center justify-between w-full max-w-5xl px-5 py-2.5 rounded-full will-change-transform'>
-        {/* Logo */}
-        <Link href='/' className='group flex items-center gap-2.5'>
-          <div className='h-5 w-5 bg-brand-primary rounded-sm rotate-45 group-hover:rotate-90 transition-transform duration-500 ease-fluid' />
-          <span className='font-heading font-bold tracking-tighter text-lg'>
-            DEEDZ
-          </span>
-        </Link>
+    <nav className='pointer-events-none fixed inset-x-0 top-0 z-50'>
+      <div
+        className={`pointer-events-auto border-b transition-all duration-300 ${
+          solid ? 'border-border bg-bg/70 backdrop-blur-xl' : 'border-transparent bg-transparent'
+        }`}
+      >
+        <div className='mx-auto flex h-[4.5rem] w-full max-w-[1728px] items-center justify-between gap-6 px-[var(--page-gutter)]'>
+          {/* Brand lockup: wordmark + professional descriptor */}
+          <Link href='/' className='group flex min-w-0 items-center gap-3' aria-label='DEEDZ home'>
+            <span className='h-5 w-5 shrink-0 rotate-45 rounded-sm bg-brand transition-transform duration-500 ease-fluid group-hover:rotate-90' />
+            <span className='font-heading text-lg font-bold tracking-tight text-fg'>DEEDZ</span>
+            <span className='ml-2 hidden border-l border-border pl-4 lg:block'>
+              <span className='block font-mono text-[10px] leading-tight tracking-[0.18em] text-fg-secondary uppercase'>
+                Mohamed Benabdellah
+              </span>
+              <span className='mt-0.5 block font-mono text-[9px] leading-tight tracking-[0.18em] text-fg-tertiary uppercase'>
+                Full-stack Product Engineer
+              </span>
+            </span>
+          </Link>
 
-        {/* Links */}
-        <div className='hidden md:flex items-center gap-8'>
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className='text-[10px] font-mono uppercase tracking-[0.2em] text-brand-muted hover:text-brand-primary transition-colors'
+          {/* Desktop links with active-page hairline */}
+          <div className='hidden items-center gap-9 md:flex'>
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative py-2 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors ${
+                    active ? 'text-fg' : 'text-fg-secondary hover:text-accent'
+                  }`}
+                >
+                  {link.name}
+                  {active ? (
+                    <span className='absolute right-0 -bottom-0.5 left-0 h-px bg-accent' aria-hidden='true' />
+                  ) : null}
+                </Link>
+              );
+            })}
+            <a
+              href={PROJECT_ENQUIRY_MAILTO}
+              className='group inline-flex min-h-11 items-center gap-2 rounded-full border border-border-strong px-5 font-mono text-[10px] font-bold tracking-[0.18em] text-fg uppercase transition-colors hover:border-accent hover:text-accent'
             >
-              {link.name}
-            </Link>
-          ))}
-        </div>
+              Contact
+              <span aria-hidden='true' className='transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5'>
+                ↗
+              </span>
+            </a>
+          </div>
 
-        {/* Action - Simple and Sharp */}
-        <button className='px-5 py-2 bg-brand-primary text-midnight text-[10px] font-mono uppercase tracking-widest font-bold rounded-full hover:bg-white transition-all active:scale-95'>
-          Contact
-        </button>
+          {/* Mobile actions */}
+          <div className='flex items-center gap-2 md:hidden'>
+            <a
+              href={PROJECT_ENQUIRY_MAILTO}
+              className='inline-flex min-h-11 items-center rounded-full border border-border-strong px-4 font-mono text-[10px] font-bold tracking-[0.18em] text-fg uppercase transition-colors hover:border-accent hover:text-accent'
+            >
+              Contact
+            </a>
+            <button
+              ref={menuButtonRef}
+              type='button'
+              className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border-strong px-4 font-mono text-[10px] tracking-[0.2em] text-fg uppercase transition-colors hover:border-fg'
+              aria-expanded={menuOpen}
+              aria-controls='mobile-menu'
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? 'Close' : 'Menu'}
+            </button>
+          </div>
+        </div>
       </div>
+
+      {/* Mobile menu panel */}
+      {menuOpen ? (
+        <div
+          id='mobile-menu'
+          className='pointer-events-auto border-b border-border bg-bg/85 backdrop-blur-xl md:hidden'
+        >
+          <ul className='mx-auto w-full max-w-[1728px] px-[var(--page-gutter)] py-3'>
+            {navLinks.map((link) => (
+              <li key={link.name}>
+                <Link
+                  href={link.href}
+                  aria-current={isActive(link.href) ? 'page' : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex min-h-12 items-center rounded-card px-3 text-base font-medium transition-colors ${
+                    isActive(link.href) ? 'text-accent' : 'text-fg hover:bg-surface hover:text-accent'
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a
+                href={PROJECT_ENQUIRY_MAILTO}
+                onClick={() => setMenuOpen(false)}
+                className='flex min-h-12 items-center rounded-card px-3 text-base font-medium text-fg transition-colors hover:bg-surface hover:text-accent'
+              >
+                Contact ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+      ) : null}
     </nav>
   );
 }

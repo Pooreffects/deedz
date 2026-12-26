@@ -1,38 +1,39 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
-import localFont from 'next/font/local';
+import { Geist_Mono, Inter } from 'next/font/google';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import './globals.css';
 
+// DEEDZ typefaces: Inter for display/UI, Geist Mono for technical text.
+// (Owner decisions M4.1–M4.2: Geist Mono replaced IBM Plex Mono after rendered
+// comparisons at DEEDZ label sizes; Red Hat Mono tested M4.2, not adopted. See DESIGN.md §4.)
 const fontSans = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
   display: 'swap',
+  preload: true, // Inter renders all first-viewport text (body, headings, display)
 });
 
-const fontMono = JetBrains_Mono({
+const fontMono = Geist_Mono({
   subsets: ['latin'],
-  variable: '--font-mono',
+  // Weights actually used by font-mono utilities: 400/500 labels, 700 for
+  // font-bold mono (nav CTA, step numbers). Labels render at 500 via the
+  // .font-mono rule in globals.css — mono is not globally bolded.
+  weight: ['400', '500', '700'],
+  variable: '--font-geist-mono',
   display: 'swap',
-});
-
-const fontHeading = localFont({
-  src: '../../public/fonts/GeistVF.woff2',
-  variable: '--font-geist',
-  display: 'block', // 'block' is better for LCP as it hides fallback-to-custom layout shifts
-  weight: '100 900',
-  preload: true, // Critical
+  preload: false, // small technical labels; swap avoids competing with Inter for preload bandwidth
 });
 
 export const metadata: Metadata = {
-  title: 'DEEDZ | Product Architect',
-  description: 'High-performance digital systems and productized assets.',
-  metadataBase: new URL('https://deedz.tech'),
+  title: 'DEEDZ — Product engineering, built with intent',
+  description:
+    'Mohamed Benabdellah is a Full-stack Product Engineer behind DEEDZ — product engineering, built with intent: interfaces, workflows and integrations shaped around real user and business needs.',
+  // No metadataBase/canonical until the owner purchases a domain.
 };
 
 export const viewport: Viewport = {
-  themeColor: '#020617',
+  themeColor: '#0b0f10',
   width: 'device-width',
   initialScale: 1,
 };
@@ -45,10 +46,10 @@ export default function RootLayout({
   return (
     <html
       lang='en'
-      className={`dark scroll-smooth ${fontSans.variable} ${fontHeading.variable} ${fontMono.variable}`}
+      className={`dark scroll-smooth ${fontSans.variable} ${fontMono.variable}`}
       suppressHydrationWarning
     >
-      <body className='antialiased selection:bg-accent/20 selection:text-white bg-bg text-fg'>
+      <body className='antialiased bg-bg text-fg'>
         <div className='flex flex-col min-h-screen'>
           <Navbar />
           <main className='flex-1'>{children}</main>

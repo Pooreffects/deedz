@@ -1,94 +1,138 @@
-'use client';
-
 import Link from 'next/link';
+import { PROJECT_ENQUIRY_MAILTO } from '@/content/contact';
+
+const GITHUB_URL = 'https://github.com/Pooreffects/deedz';
+
+const footerLinks = [
+  { name: 'Services', href: '/services' },
+  { name: 'Process', href: '/#process' },
+  { name: 'Playground', href: '/playground' },
+  { name: 'About', href: '/about' },
+  { name: 'Contact', href: '/#contact' },
+];
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className='w-full px-6 pb-12 mt-32'>
-      <div className='max-w-7xl mx-auto'>
-        {/* REFINEMENT: 
-            Removed relative z-10 and backdrop-blur. 
-            Used a solid surface background for zero-lag scrolling.
-        */}
-        <div className='surface rounded-[40px] p-8 md:p-16 relative overflow-hidden'>
-          {/* Subtle Branding - Static is better for performance */}
-          <div className='absolute -bottom-6 -right-6 opacity-[0.03] select-none pointer-events-none hidden lg:block'>
-            <span className='text-[14rem] font-heading font-bold tracking-tighter leading-none'>
-              DEEDZ
-            </span>
-          </div>
+    <footer className='border-t border-border bg-bg'>
+      <div className='page-shell pt-20 pb-10 md:pt-28'>
+        {/* Closing invitation */}
+        <div className='max-w-3xl'>
+          <p className='flex items-center gap-3 font-mono text-label tracking-[0.18em] text-accent uppercase'>
+            <span className='inline-block h-px w-10 bg-accent' aria-hidden='true' />
+            Start a project
+          </p>
+          <h2 className='mt-6 text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.02] font-bold tracking-[-0.02em] text-fg'>
+            <a
+              href={PROJECT_ENQUIRY_MAILTO}
+              className='group inline-flex flex-wrap items-baseline gap-x-4 transition-colors duration-200 hover:text-accent'
+            >
+              Discuss a project.
+              <span
+                aria-hidden='true'
+                className='text-accent transition-transform duration-200 group-hover:translate-x-1.5'
+              >
+                →
+              </span>
+            </a>
+          </h2>
+          <p className='measure-reading mt-6 leading-copy text-fg-secondary'>
+            Tell me what you are building and where you have reached. You will
+            deal directly with me — no hand-offs, no sales funnel.
+          </p>
+        </div>
 
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-16'>
-            <div className='space-y-8'>
-              <Link href='/' className='flex items-center gap-2'>
-                <div className='h-4 w-4 bg-accent rounded-sm rotate-45' />
-                <span className='font-heading font-bold tracking-tighter text-xl uppercase'>
-                  DEEDZ
-                </span>
-              </Link>
-              <p className='max-w-xs text-brand-muted text-sm leading-relaxed'>
-                Engineering high-fidelity frontend systems and productized asset
-                foundries for high-impact startups.
-              </p>
-            </div>
-
-            <div className='grid grid-cols-2 gap-8 md:justify-items-end'>
-              <div className='space-y-6'>
-                <h4 className='text-[10px] font-mono uppercase tracking-[0.3em] text-accent/80'>
-                  Index
-                </h4>
-                <ul className='space-y-3'>
-                  {['Services', 'Products', 'About', 'Contact'].map((item) => (
-                    <li key={item}>
-                      <Link
-                        href={`#${item.toLowerCase()}`}
-                        className='text-xs text-brand-muted hover:text-brand-primary transition-colors'
-                      >
-                        {item}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className='space-y-6'>
-                <h4 className='text-[10px] font-mono uppercase tracking-[0.3em] text-accent/80'>
-                  Status
-                </h4>
-                <div className='space-y-3'>
-                  <div className='flex items-center gap-2 text-[9px] font-mono text-emerald-500'>
-                    <span className='h-1 w-1 rounded-full bg-emerald-500 animate-pulse' />
-                    LIVE_RELIABILITY_100%
-                  </div>
-                  <div className='text-[9px] font-mono text-brand-muted uppercase tracking-tighter'>
-                    Build_v1.0.42_Stable
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className='mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6'>
-            <p className='text-[9px] font-mono text-brand-muted tracking-[0.2em]'>
-              © {currentYear} DEEDZ FOUNDRY // ARCHITECTING THE FUTURE.
+        {/* Brand, navigation, contact */}
+        <div className='mt-16 grid gap-12 border-t border-border pt-12 md:mt-20 md:grid-cols-12'>
+          <div className='md:col-span-5'>
+            <Link href='/' className='flex items-center gap-2.5' aria-label='DEEDZ home'>
+              <span className='h-5 w-5 rotate-45 rounded-sm bg-brand' />
+              <span className='font-heading text-2xl font-bold tracking-tighter uppercase'>DEEDZ</span>
+            </Link>
+            <p className='mt-5 max-w-sm leading-copy text-fg-secondary'>
+              Product engineering, built with intent. I’m Mohamed Benabdellah, a
+              full-stack product engineer — DEEDZ is how I design, build and
+              improve reliable software products, independently and end to end.
             </p>
-            <div className='flex gap-8 text-[9px] font-mono text-brand-muted tracking-[0.2em]'>
-              <Link
-                href='/privacy'
-                className='hover:text-brand-primary transition-colors'
-              >
-                Privacy
-              </Link>
-              <Link
-                href='/terms'
-                className='hover:text-brand-primary transition-colors'
-              >
-                Terms
-              </Link>
-            </div>
+            <p className='mt-8 font-mono text-[11px] leading-relaxed tracking-[0.18em] text-fg-tertiary uppercase'>
+              One engineer · Direct accountability
+            </p>
           </div>
+
+          <nav aria-label='Footer' className='md:col-span-3'>
+            <h3 className='font-mono text-[11px] tracking-[0.24em] text-fg-tertiary uppercase'>
+              Navigate
+            </h3>
+            <ul className='mt-5 space-y-1'>
+              {footerLinks.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    href={link.href}
+                    className='inline-block py-1.5 text-base text-fg-secondary transition-colors hover:text-accent'
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className='md:col-span-4'>
+            <h3 className='font-mono text-[11px] tracking-[0.24em] text-fg-tertiary uppercase'>
+              Contact
+            </h3>
+            <ul className='mt-5 space-y-1'>
+              <li>
+                <a
+                  href={PROJECT_ENQUIRY_MAILTO}
+                  className='group inline-flex items-center gap-2 py-1.5 text-base font-medium text-fg-secondary transition-colors hover:text-accent'
+                >
+                  Discuss a project
+                  <span
+                    aria-hidden='true'
+                    className='text-sm transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5'
+                  >
+                    ↗
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={GITHUB_URL}
+                  target='_blank'
+                  rel='noreferrer'
+                  className='group inline-flex items-center gap-2 py-1.5 text-base text-fg-secondary transition-colors hover:text-accent'
+                >
+                  DEEDZ on GitHub
+                  <span aria-hidden='true' className='text-sm transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5'>
+                    ↗
+                  </span>
+                </a>
+              </li>
+            </ul>
+            <p className='mt-5 max-w-xs text-sm leading-relaxed text-fg-tertiary'>
+              Temporary contact address while DEEDZ’s branded domain email is
+              being set up.
+            </p>
+          </div>
+        </div>
+
+        {/* Signature wordmark */}
+        <div aria-hidden='true' className='mt-16 overflow-hidden select-none md:mt-20'>
+          <p className='text-center text-[clamp(4.5rem,18vw,16rem)] leading-[0.82] font-bold tracking-[-0.04em] text-fg'>
+            DEEDZ<span className='text-brand'>.</span>
+          </p>
+        </div>
+
+        {/* Legal line */}
+        <div className='mt-10 flex flex-col gap-3 border-t border-border pt-6 md:flex-row md:items-center md:justify-between'>
+          <p className='font-mono text-[11px] tracking-[0.16em] text-fg-secondary uppercase'>
+            © {currentYear} DEEDZ — Product engineering, built with intent
+          </p>
+          <p className='font-mono text-[11px] tracking-[0.16em] text-fg-tertiary uppercase'>
+            Independent practice · Founder-led
+          </p>
         </div>
       </div>
     </footer>
