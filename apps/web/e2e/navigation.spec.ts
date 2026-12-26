@@ -31,6 +31,8 @@ test.describe('navigation and contact', () => {
     test.skip(testInfo.project.name !== 'mobile', 'mobile navigation only');
 
     await page.goto('/');
+    // Let hydration attach handlers before clicking (see mobile-layout spec).
+    await page.waitForLoadState('networkidle');
     const menuButton = page.getByRole('button', { name: 'Open navigation menu' });
     await expect(menuButton).toBeVisible();
     await menuButton.click();

@@ -22,6 +22,10 @@ test.describe('mobile layout', () => {
 
     // Mobile navigation remains usable below the desktop breakpoint.
     await page.goto('/');
+    // Under heavy parallel load the click can land before hydration attaches
+    // handlers; let the page settle first (assertions below still verify the
+    // full open → navigate behaviour).
+    await page.waitForLoadState('networkidle');
     const menuButton = page.getByRole('button', { name: 'Open navigation menu' });
     await expect(menuButton).toBeVisible();
     await menuButton.click();
