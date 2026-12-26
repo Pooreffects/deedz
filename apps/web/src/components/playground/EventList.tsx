@@ -44,7 +44,7 @@ export function EventList({ run, selection, onSelectSpan, onSelectEvent }: Event
       <h3 className='font-mono text-[11px] tracking-[0.18em] text-fg-tertiary uppercase'>
         Event list: text alternative
       </h3>
-      <ul className='mt-4 grid gap-1.5 md:grid-cols-2'>
+      <ul className='mt-4 grid grid-cols-1 gap-1.5 md:grid-cols-2'>
         {entries.map((entry) => {
           const selected = selection?.kind === entry.kind && selection.id === entry.id;
           return (
