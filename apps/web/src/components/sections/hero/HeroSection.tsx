@@ -17,24 +17,31 @@ const headlineLines = [
 export function HeroSection() {
   const reduceMotion = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
-  // Hero-to-next-section depth: progress runs 0 (hero top at viewport top)
-  // to 1 (hero bottom leaving the viewport), then settles — no sticky
-  // narrative, no scroll-jacking. Transforms/opacity only (GPU-friendly):
-  // far layer lags (+y), the middle trail counter-moves (-y, fades out),
-  // foreground content stays near-stable (-16px, slight fade). The middle
-  // layer is desktop-only (`hidden lg:block` below) so tablet/mobile keep
-  // a simpler two-plane transition; reduced motion drops every layer to
-  // the static composition (style undefined).
+  // Hero-to-next-section depth — intent becomes structure: progress runs
+  // 0 (hero top at viewport top) to 1 (hero bottom leaving the viewport),
+  // then settles — no sticky narrative, no scroll-jacking. Far layer lags
+  // (+y, eases down in opacity); foreground stays near-stable (-12px,
+  // gentle fade). The middle trail is a solid signal that *draws itself*
+  // with scroll (pathLength 0.18→1 over progress 0→0.7): its beginning is
+  // visible at load, the curve changes direction twice, then resolves into
+  // a horizontal run just above the section divider — echoed by a short
+  // continuation rule at the top of Capabilities. The trail container
+  // counter-moves slightly (-24px) and never vanishes abruptly (opacity
+  // floors at 0.15 beyond the boundary). Desktop-only (`hidden lg:block`)
+  // so tablet/mobile keep a simpler two-plane transition; reduced motion
+  // drops every layer to the static composition (style undefined, trail
+  // fully drawn).
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const farY = useTransform(scrollYProgress, [0, 1], [0, 56]);
-  const farOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.35]);
-  const midY = useTransform(scrollYProgress, [0, 1], [0, -40]);
-  const midOpacity = useTransform(scrollYProgress, [0, 1], [0.6, 0]);
-  const fgY = useTransform(scrollYProgress, [0, 1], [0, -16]);
-  const fgOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.55]);
+  const farY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const farOpacity = useTransform(scrollYProgress, [0, 0.65, 1], [1, 0.65, 0.3]);
+  const midY = useTransform(scrollYProgress, [0, 1], [0, -24]);
+  const midOpacity = useTransform(scrollYProgress, [0, 1], [0.6, 0.15]);
+  const trailDraw = useTransform(scrollYProgress, [0, 0.7], [0.18, 1]);
+  const fgY = useTransform(scrollYProgress, [0, 1], [0, -12]);
+  const fgOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.7]);
 
   return (
     <section ref={heroRef} id='hero' className='relative overflow-hidden bg-bg'>
@@ -48,14 +55,16 @@ export function HeroSection() {
         <div className='noise-overlay' aria-hidden='true' />
       </motion.div>
 
-      {/* Middle layer: dashed trail leading the eye out of the hero's
-          bottom-right toward the next section. Desktop-only. The -64px
-          bleed past the hero edge (clipped by the section) exceeds the
-          -40px counter-move, so the trail always exits at the border. */}
+      {/* Middle layer: the signal trail. It enters from the left edge,
+          sags, rises, dives, then resolves horizontal just above the
+          section divider and exits the right edge — intent becoming
+          structure. Desktop-only. The -64px bleed past the hero edge
+          (clipped by the section) exceeds the -24px counter-move, so the
+          resolved run always reaches the border. */}
       <motion.div
         aria-hidden='true'
         data-parallax-layer='mid'
-        className='pointer-events-none absolute inset-x-0 -bottom-16 hidden h-[30vh] opacity-60 lg:block'
+        className='pointer-events-none absolute inset-x-0 -bottom-16 hidden h-[34vh] opacity-60 lg:block'
         style={reduceMotion ? undefined : { y: midY, opacity: midOpacity }}
       >
         <svg
@@ -64,13 +73,13 @@ export function HeroSection() {
           className='h-full w-full text-accent'
           aria-hidden='true'
         >
-          <path
-            d='M-20 70 C 300 130, 560 40, 840 120 S 1180 250, 1260 310'
+          <motion.path
+            d='M-20 96 C 260 150, 480 60, 720 118 C 940 172, 1060 196, 1200 200 L 1460 201'
             fill='none'
             stroke='currentColor'
-            strokeWidth='1.5'
-            strokeDasharray='5 10'
+            strokeWidth='1.75'
             strokeLinecap='round'
+            style={reduceMotion ? undefined : { pathLength: trailDraw }}
           />
         </svg>
       </motion.div>

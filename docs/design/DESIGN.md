@@ -12,7 +12,7 @@
 |---|---|---|
 | 1 | Identity | Editorial Product Engineering × Technical Craft × Intelligent Software. |
 | 2 | Palette | WEFLASH Studio's palette is the colour source of truth (see §3 for verified values). Shortscut is a secondary reference for composition only; its palette is excluded. |
-| 3 | Typography | **Inter + Geist Mono.** No Instrument Serif, no third typeface. (Amended by owner decision, M4.1–M4.2: IBM Plex Mono replaced by Geist Mono after rendered comparisons; Red Hat Mono tested in M4.2 and not adopted — wider/heavier at DEEDZ's 10–13px label sizes.) |
+| 3 | Typography | **Inter (primary) + Caveat (restrained cursive editorial accent); system monospace stack for technical metadata.** No third downloaded family. (Amended by owner decision, 2026-12-28: Geist Mono retired in favour of the system mono stack, and Caveat added as a selective statement accent after rendered comparison against Kalam. Earlier M4.1–M4.2 mono history is superseded.) |
 | 4 | Craftsmanship | WEFLASH-level visual quality with original DEEDZ graphics and purposeful motion. Borrow sophistication, not layout, wordmark, illustrations or proprietary assets. |
 | 5 | Design system | Compact semantic tokens via CSS variables; application-local reusable components; no separate UI package or Storybook until reuse justifies extraction. |
 | 6 | Storytelling | Expressive proposition, founder accountability, engineering narrative, tangible proof. |
@@ -99,9 +99,9 @@ Existing convention in `apps/web/src/app/globals.css` is retained: raw variables
 | `--fg` | `#f3f4f1` | CSS-verified |
 | `--fg-secondary` | `#ffffffb3` | CSS-verified (composite over `--bg` wherever used) |
 | `--fg-tertiary` | `#ffffff8c` | CSS-verified |
-| `--accent` | `#f18b6e` | Derived (DEEDZ, 2026-12 Signal/Vermilion direction): dark-theme signal coral. 7.94:1 on `--bg` (AA normal) |
-| `--accent-strong` | `#f18b6e` | Derived (DEEDZ): same value on dark |
-| `--accent-fg` | `#0b0f10` | Derived (`#0b0f10` on `#f18b6e` = 7.94:1) |
+| `--accent` | `#a6b9c9` | Derived (DEEDZ, 2026-12 Mineral Blue direction): silver blue for dark surfaces. 9.54:1 on `--bg` (AA normal) |
+| `--accent-strong` | `#c6d3de` | Derived (DEEDZ): mist blue, the dark hover/strong accent (12.64:1 on `--bg`) |
+| `--accent-fg` | `#0b0f10` | Derived (`#0b0f10` on `#a6b9c9` = 9.54:1) |
 | `--border` | `#ffffff1f` | CSS-verified |
 | `--border-strong` | `#ffffff59` | CSS-verified |
 | `--success` | `#4caf78` | CSS-verified (`--wf-green-bright`); **semantic only** — successful operations/completion, distinct from brand accent. Icon/text required, never colour alone |
@@ -119,9 +119,9 @@ Existing convention in `apps/web/src/app/globals.css` is retained: raw variables
 | `--fg` | `#232e30` | CSS-verified |
 | `--fg-secondary` / `--muted` | `#5b6262` | CSS-verified |
 | `--fg-tertiary` | `#232e309e` | CSS-verified |
-| `--accent` | `#ad3f29` | Derived (DEEDZ, 2026-12 Signal/Vermilion direction): light-theme deep signal. 5.23:1 on `--bg` (AA normal text) |
-| `--accent-strong` | `#ad3f29` | Derived (DEEDZ): same value; small accent text permitted on light |
-| `--accent-fg` | `#ffffff` | Derived (`#ffffff` on `#ad3f29` = 5.97:1) |
+| `--accent` | `#3f5c74` | Derived (DEEDZ, 2026-12 Mineral Blue direction): slate blue deepened one step from the palette's `#45647d` (which fails at 4.27:1 on an `accent/10`-over-`--surface` chip). 6.15:1 on `--bg`, 4.80:1 on that chip composite (AA normal) |
+| `--accent-strong` | `#30495f` | Derived (DEEDZ): deep blue-grey, the light hover/strong accent; focus indicators and emphasis labels (8.20:1 on `--bg`) |
+| `--accent-fg` | `#ffffff` | Derived (`#ffffff` on `#3f5c74` = 7.01:1) |
 | `--border` | `#232e3029` | CSS-verified |
 | `--border-strong` | `#232e3094` | CSS-verified |
 | `--success` | `#1a8750` | CSS-verified (`--wf-green`); **semantic only** (see dark row). 3.98:1 on light bg — fills/graphics + large/UI only, never normal-sized text |
@@ -131,19 +131,30 @@ Existing convention in `apps/web/src/app/globals.css` is retained: raw variables
 
 **Interactive states (Derived rules using verified colours):** primary button = `#ffffff` bg / `#0b0f10` text on dark, `#0b0f10` bg / `#f3f4f1` text on light; hover raises border to `--border-strong` or swaps to accent as in WEFLASH `.button.is-secondary:hover`; focus = 2px solid `--accent-strong` (light) / `--accent` (dark), 2px offset, always visible. Exact WEFLASH hover/focus values beyond the secondary-button rule were not verified — treat any additional state styling as Derived and record it when implemented.
 
-**Brand accent — Signal / Vermilion (owner direction, 2026-12-26; final direction, supersedes the burnt-terracotta migration of the same month, which remains in Git history at `a925774`).** DEEDZ’s brand/interactive accent is vermilion; the WEFLASH green family serves *only* as the semantic success colour. Theme-independent brand palette (raw `--brand*` variables in `:root`, mapped to `--color-brand*` in `globals.css`):
+**Brand accent — Mineral Blue (owner direction, 2026-12-28; supersedes the Chartreuse direction earlier the same day, which remains uncommitted working history).** DEEDZ’s brand/interactive accent is a restrained mineral blue family; the WEFLASH green family serves *only* as the semantic success colour. The neutral foundation (`--bg`/`--fg`/surfaces/borders in §3.1–§3.3) is unchanged: this direction replaces the accent family only. `--brand` is theme-resolved (raw variable in `:root`, overridden in `.light`, mapped to `--color-brand` in `globals.css`) so brand marks stay visible in both themes:
 
-| Token | Value | Intended use |
-|---|---|---|
-| `--brand-deep` | `#ad3f29` | Deep signal — dark supporting tone; also the light-theme interactive accent (5.23:1 on light `--bg`, 5.97:1 under white text) |
-| `--brand` | `#d85c3f` | Vermilion — primary brand colour. Brand marks and large fills only (logo diamond, wordmark full stop): 5.07:1 on dark bg, 3.33:1 on light bg — **never small text on light**; white on `--brand` is 3.80:1, also avoid for small text (dark text on `--brand` is 5.07:1) |
-| `--brand-coral` | `#f18b6e` | Signal coral — dark-theme interactive accent (7.94:1 on dark `--bg`) |
-| `--brand-soft` | `#f4b69f` | Soft coral supporting tone (11.04:1 on dark bg) |
-| `--brand-pale` | `#f6e7e0` | Pale blush — subtle light supporting surface |
+| Token | Dark value | Light value | Intended use |
+|---|---|---|---|
+| `--brand` | `#a6b9c9` (silver blue) | `#3f5c74` (slate blue, deepened) | Brand marks (lettermark, wordmark full stop). Theme-resolved so the mark keeps ≥3:1 graphical contrast on either canvas |
+| `--accent` | `#a6b9c9` | `#3f5c74` | Interactive emphasis: links, active navigation, selected states, diagram accents, Playground playhead/selection/retry affordances |
+| `--accent-strong` | `#c6d3de` (mist blue) | `#30495f` (deep blue-grey) | Hover/strong accent: focus indicator on light (`--focus`), emphasis labels, selected diagram strokes |
+| `--accent-fg` | `#0b0f10` | `#ffffff` | Foreground on filled accent controls (9.54:1 on dark silver blue; 7.01:1 white on light slate) |
 
-**Semantic colour rules (binding):** vermilion/signal (`--accent`/`--accent-strong`/`--brand*`) = brand identity, navigation, interactive emphasis, selected states, active indicators. Green (`--success` fills; `--success-fg` for success *text*, see token rows) = successful operations, completion, positive execution states — e.g. successful spans and the verified check in diagrams; a successful span must never be coloured with the brand accent. Red (`--error` only) = errors/failures. Everything else stays neutral (bg/fg/border/surface tokens unchanged by this migration). Status is never conveyed by colour alone (icon/glyph + text label required). Filled accent buttons use the theme `--accent` + `--accent-fg` pairing above — never white text on `--brand` at small sizes. The `--success-fg` accessibility correction (light `#105c3a`, dark `#4caf78`) is preserved unchanged by this migration.
+**Palette record.** Owner-supplied Mineral Blue palette: core `#6c879e`, silver blue `#a6b9c9`, slate blue `#45647d`, deep blue-grey `#30495f`, mist blue `#c6d3de`, pale blue-grey `#e4ebf0`. Only the four token roles above are implemented; core and pale tones are supporting palette values, not tokens, and are not used as surfaces or decoration. Measured adjustment: the palette's light slate `#45647d` passes plain light surfaces (5.46:1 on `--bg`, 4.86:1 on `--surface`) but fails as text on an `accent/10` chip composited over light `--surface` (4.27:1, the Inspector retry chip / selected event rows), so the light interactive accent is deepened one step to `#3f5c74` (4.80:1 on that composite, ≥5.47:1 on every plain light surface). All other recommended values are adopted unchanged. Silver/mist blues are dark-theme only (1.77:1 / 1.34:1 on light `--bg`: never text or marks there).
 
-**Dark-background creature scene:** the R3F accent (`ACCENT` in `CreatureScene.tsx`) is `#f18b6e`, matching dark `--accent`; the GLB and its embedded colours are untouched. Technology logos keep their own brand colours.
+**Semantic colour rules (binding):** Mineral Blue (`--accent`/`--accent-strong`/`--brand`) = brand identity, navigation, interactive emphasis, selected states, active indicators, retry affordances. Green (`--success` fills; `--success-fg` for success *text*, see token rows) = successful operations, completion, positive execution states: e.g. successful spans and the verified check in diagrams; a successful span must never be coloured with the brand accent. Red (`--error` only) = errors/failures. Everything else stays neutral (bg/fg/border/surface tokens unchanged by this migration). Status is never conveyed by colour alone (icon/glyph + text label required; Playground failure is `×` + hatch, retry is `↻` + dashed stroke, success is `✓`). Filled accent buttons use the theme `--accent` + `--accent-fg` pairing above. The `--success-fg` accessibility correction (light `#105c3a`, dark `#4caf78`) is preserved unchanged by this migration, and Mineral Blue emphasis must remain visually separable from it (desaturated blue-grey vs saturated green, plus glyph/label redundancy).
+
+**Creature scene:** the R3F accent in `CreatureScene.tsx` reads the active theme's `--accent` token at runtime (silver blue on dark, slate blue on light) so rings/frame/rim light stay legible on either canvas; the GLB and its embedded colours are untouched. Technology logos keep their own brand colours and are never recoloured.
+
+**Theme switch & persistence (implemented 2026-12-28).** One custom inline-SVG toggle (`ThemeToggle.tsx`, no icon dependency) sits in the navbar right cluster — beside Contact on desktop, before Contact/Menu on mobile (one instance serves both). The 24×24 icon shares one centre-and-spokes geometry across two states: **sun** (circle hub + rays) shown while the light theme is active, and **plug** (two prongs, body, cord occupying the sun's ray positions) shown while dark is active; the groups rotate/fade into each other over 300ms, collapsed to ~0ms under `prefers-reduced-motion`. It is a semantic `<button type="button">` with a dynamic accessible name ("Switch to light theme" / "Switch to dark theme" — always naming the destination), 44×44px target, and the global `:focus-visible` outline. Persistence: a `beforeInteractive` inline init script in `layout.tsx` runs before first paint (no flash, no hydration mismatch — `<html suppressHydrationWarning>` covers the class the script may set) and resolves, in order: the explicit `localStorage` choice under key `deedz-theme` → the OS `prefers-color-scheme` → dark. All storage access is try/catch-guarded (unavailable storage still switches theme for the session, it just cannot persist). `ThemeToggle` keeps the button honest after hydration: it syncs from the `<html>` classes, follows live OS changes only while no explicit choice is stored, honours cross-tab `storage` events, and writes the explicit choice on toggle. The script sets `<html data-theme>` plus mutually exclusive `dark`/`light` classes; section-scoped `.light` blocks (Process, Experience, Interests, OfferImprove) continue to force light tokens locally regardless of the global theme.
+
+**Header navigation underline (desktop, implemented 2026-12-28).** Desktop nav links carry an editorial underline instead of pill treatment: a 1px Mineral Blue line with a small terminal dot at its right end. Inactive links reveal it left-to-right on hover and on `:focus-visible` (300ms `ease-emphasis`, absolutely positioned so there is no layout shift); the active route (`aria-current="page"`) keeps it permanently at full width. Hover and keyboard focus therefore communicate the same affordance, the global `:focus-visible` outline still applies, and the reduced-motion rule collapses the reveal duration. The Contact CTA remains a distinct outlined pill; mobile navigation is unchanged (no hover-only behaviour).
+
+**Technology marquee sizing (About, implemented 2026-12-28).** Third-party logos render at 36px tall below `md` and 40px at `md` and up (up from 28px/32px, roughly +25–29%), preserving each SVG's aspect ratio and original brand colours, with no tiles, cards or recolouring. Marquee spacing (56px between marks in the desktop ribbon, existing wrap gaps on mobile/tablet), speed, hover/focus pause and reduced-motion behaviour are unchanged. Guidance for future logo additions: keep rendered height in the 36–40px band and hold inter-logo spacing at least equal to the logo height.
+
+**Identity mark (implemented 2026-12-28, R2.3).** The DEEDZ lettermark is an original stroke construction on a 64-unit grid: an E spine with top/middle/bottom bars crossed by a detached Z diagonal, inside a rounded-square frame. It replaced the rotated diamond in the navbar and footer lockups (`LogoMark.tsx`, rendered 28px navbar / 32px footer in `text-brand`, existing Inter wordmark unchanged beside it; the large footer wordmark keeps its `--brand` full stop). Two constructions were rendered and compared at lockup, standalone and 16/32/48px sizes in both themes: the framed version won on badge presence beside the wordmark and on silhouette at favicon sizes; a standalone unframed glyph was clearer alone at 16px but weaker in the lockup. The reference image informed only the rounded-square frame, thinner inset outline, bold continuous letterform and high-contrast tile treatment; no artwork was copied or traced. **Asset system:** `src/app/icon.svg` is the scalable favicon (dark `#0B0F10` rounded tile, silver-blue frame + inset outline, ivory `#F3F4F1` glyph); `src/app/apple-icon.png` is the same artwork rendered opaque full-bleed at 180×180 (iOS applies its own corner mask, so the tile artwork fills the canvas on the dark canvas colour); `src/app/favicon.ico` is a PNG-compressed multi-resolution ICO (16/32/48) rendered from the same SVG. **Simplification/safe-space rules:** keep the glyph centred with its bounding box inside the frame's inner 55% square; below ~32px the inset outline and tile radius naturally compress — do not add detail to compensate. The mark must remain recognisable in monochrome (silhouette carries it; colour is reinforcement only). **Founder identity is separate:** the About portrait is a personal asset and never the brand mark or favicon; any future social imagery may combine portrait + name + this mark, but the mark alone represents DEEDZ.
+
+**Branded 404 (implemented 2026-12-28, R2.3).** Root `src/app/not-found.tsx` (Server Component) renders inside the root layout, inheriting navbar, footer and the plug/sun theme switch: lettermark, `404 / NOT FOUND` eyebrow, Inter heading “Nothing here.”, one supporting sentence, and the primary pill link “Back to DEEDZ”. Next.js returns a real HTTP 404 for unmatched URLs handled here and injects `<meta name="robots" content="noindex">` automatically; no robots metadata is exported by the route (verified against the production build in `e2e/identity.spec.ts`).
 
 ### 3.4 Contrast requirements (computed)
 
@@ -154,25 +165,28 @@ Existing convention in `apps/web/src/app/globals.css` is retained: raw variables
 | `#ffffff` 55% on `#0b0f10` | 6.24:1 | AA normal text |
 | `#232e30` on `#f1f0eb` | 12.23:1 | AAA |
 | `#5b6262` on `#f1f0eb` | 5.46:1 | AA normal text |
-| `#1a8750` on `#f1f0eb` | 3.98:1 | **Large text / UI only — not body text** (now `--success` light; superseded as accent by terracotta rows below) |
-| `#ad3f29` on `#f1f0eb` | 5.23:1 | AA normal text (light `--accent`/`--accent-strong`, Signal/Vermilion) |
-| `#ffffff` on `#ad3f29` | 5.97:1 | AA normal text (light `--accent-fg` on filled accent) |
-| `#f18b6e` on `#0b0f10` | 7.94:1 | AA normal text (dark `--accent`, Signal/Vermilion) |
-| `#0b0f10` on `#f18b6e` | 7.94:1 | AA normal text (dark `--accent-fg` on filled accent) |
-| `#d85c3f` on `#f1f0eb` | 3.33:1 | **Large/graphics only** (`--brand` vermilion marks on light; never small text) |
-| `#d85c3f` on `#0b0f10` | 5.07:1 | AA normal text (vermilion on dark) |
+| `#1a8750` on `#f1f0eb` | 3.98:1 | **Large text / UI only — not body text** (now `--success` light, semantic only) |
+| `#3f5c74` on `#f1f0eb` / `#e5e3de` / `#fcfcfc` | 6.15:1 / 5.47:1 / 6.84:1 | AA normal text (light `--accent`/`--brand`, Mineral Blue) |
+| `#3f5c74` on `--accent/10` over `#e5e3de` (worst translucent composite) | 4.80:1 | AA normal text (Inspector retry chip, selected event rows) |
+| `#30495f` on `#f1f0eb` / `#e5e3de` | 8.20:1 / 7.30:1 | AA normal text + focus/UI ≥3:1 (light `--accent-strong`/`--focus`) |
+| `#ffffff` on `#3f5c74` | 7.01:1 | AA normal text (light `--accent-fg` on filled accent) |
+| `#a6b9c9` on `#0b0f10` / `#191919` / `#232e30` | 9.54:1 / 8.71:1 / 6.91:1 | AA normal text (dark `--accent`/`--brand`, Mineral Blue) |
+| `#0b0f10` on `#a6b9c9` | 9.54:1 | AA normal text (dark `--accent-fg` on filled accent) |
+| `#c6d3de` on `#0b0f10` | 12.64:1 | AA normal text (dark `--accent-strong`, mist blue) |
+| `#a6b9c9` on `--accent/10` over `#232e30` (worst dark composite) | 5.64:1 | AA normal text (dark retry chip on elevated) |
+| `#a6b9c9` / `#c6d3de` on `#f1f0eb` | 1.77:1 / 1.34:1 | **Forbidden on light** — silver/mist blues are dark-theme values only (see palette record) |
 | `#4caf78` on `#0b0f10` | 7.07:1 | AAA (now `--success` dark, semantic only) |
 | `#0b0f10` on `#4caf78` | 7.07:1 | AAA |
 | `#c22e2e` on `#f1f0eb` | 4.94:1 | AA normal text |
 | `#ef7b7b` on `#0b0f10` | 7.15:1 | AAA |
 
-Rule: all body/UI text pairs must meet WCAG 2.2 AA (≥4.5:1 normal, ≥3:1 large/UI). Since the Signal/Vermilion migration, light `--accent` (`#ad3f29`, 5.23:1) meets AA for normal text on light backgrounds, so the previous “large only” restriction no longer applies to it; `--brand` (`#d85c3f`) remains large/graphics only on light (3.33:1) though it reaches AA (5.07:1) on dark. `--success` fills on light (`#1a8750`, 3.98:1) stay large/UI + icon/text only; normal-sized success *text* on light uses `--success-fg` (`#105c3a`, ≥5.60:1 measured on tinted chip composites).
+Rule: all body/UI text pairs must meet WCAG 2.2 AA (≥4.5:1 normal, ≥3:1 large/UI), measured on composited backgrounds including translucent chips (`accent/10`, `success/10`) and glass surfaces. Under Mineral Blue the light/dark split is strict: silver/mist blues carry text only on dark (≥5.64:1 on every dark composite); on light, `--accent` (`#3f5c74`, ≥4.80:1 on every light composite incl. `accent/10` over `--surface`) and `--accent-strong` (`#30495f`, ≥7.30:1) carry text, and `--brand` resolves per theme so marks never use a light value on cream. `--success` fills on light (`#1a8750`, 3.98:1) stay large/UI + icon/text only; normal-sized success *text* on light uses `--success-fg` (`#105c3a`, ≥5.60:1 measured on tinted chip composites).
 
 ---
 
 ## 4. Typography
 
-**Implemented state (verified in `apps/web/src/app/layout.tsx`, M4.2):** Inter via `next/font/google` (`--font-inter`, preloaded) for all display/UI text; Geist Mono via `next/font/google` (`--font-geist-mono`, weights 400/500/700, latin, `display: swap`, not preloaded) for technical/metadata text, exposed to Tailwind as `--font-mono` in `globals.css`. Weight hierarchy: 500 is the default mono label weight (`.font-mono` rule), 700 only for meaningful emphasis (bold numerals, primary mono CTA), 400 retained where a lighter technical note is appropriate. The local `GeistVF.woff2` asset is the Geist *sans* variable font, not Geist Mono, and is unused by the mono stack. JetBrains Mono and IBM Plex Mono are no longer loaded.
+**Implemented state (verified in `apps/web/src/app/layout.tsx`, 2026-12-28):** Inter via `next/font/local` from the self-hosted latin variable WOFF2 in `src/app/fonts/` (`--font-inter`, weight 100–900, preloaded) for all display/UI/body text; Caveat via `next/font/local` from its self-hosted latin variable WOFF2 (`--font-caveat`, weight 400–700, `display: swap`, not preloaded) as the secondary branded face, exposed to Tailwind as `--font-script` in `globals.css`. Both files are the exact assets served by the Google Fonts css2 API, vendored with their SIL OFL notices in `src/app/fonts/`; there are no `next/font/google` imports and no build-time or runtime Google Fonts requests (self-hosting adopted 2026-12-28 after the Turbopack Google Fonts loader failed resolving Caveat's generated stylesheet URL); technical/metadata text uses the system monospace stack (`ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace`, exposed as `--font-mono`) with no downloaded mono family. Mono weight hierarchy is unchanged in intent: 500 requested for labels (`.font-mono` rule, rendered at whatever the platform stack provides), 700 only for meaningful emphasis (bold numerals, primary mono CTA). Geist Mono, JetBrains Mono and IBM Plex Mono are no longer loaded. **Caveat vs Kalam:** both were rendered in actual DEEDZ contexts (hero statement, mixed Inter heading, short phrases, both themes) before selection. Kalam's heavy marker weight dominated at display sizes and read childish; Caveat's lighter cursive reads as a handwritten editorial annotation and mixes naturally inside Inter headings at normal size. Caveat is therefore adopted, with strict placement limits below.
 
 | Role | Family | Weight | Antecedent in WEFLASH CSS (for scale reference) | DEEDZ specification |
 |---|---|---|---|---|
@@ -181,8 +195,11 @@ Rule: all body/UI text pairs must meet WCAG 2.2 AA (≥4.5:1 normal, ≥3:1 larg
 | Lead | Inter | 400–500 | `--ui-t-lead: max(1.25rem, 17.5px)` | 1.125–1.25rem, lh 1.5 |
 | Body | Inter | 400 | `max(1rem, 14px)`, lh 1.55 | 1rem (16px min), lh 1.55–1.65, measure ≤ 68ch |
 | UI / nav / buttons | Inter | 500–600 | button 15px/600 | 0.875–0.9375rem; buttons min-height 48px |
-| Labels / eyebrow | Inter or Geist Mono | 500 (mono default), 700 selective | — | 0.6875–0.75rem uppercase, tracking 0.12–0.18em |
-| Technical / trace | Geist Mono | 400–500, 700 selective | — | 0.75–0.875rem; timestamps, IDs, durations, inspector values, code-related text only — never body copy |
+| Labels / eyebrow | Inter or system mono | 500 (mono default), 700 selective | — | 0.6875–0.75rem uppercase, tracking 0.12–0.18em |
+| Technical / trace | System monospace stack | 400–500, 700 selective | — | 0.75–0.875rem; timestamps, IDs, durations, inspector values, code-related text only — never body copy |
+| Editorial accent | Caveat (`font-script`) | 600–700 | — | Selective only (see rules below); never UI, navigation, buttons, body, or technical text |
+
+**Cursive rules (binding):** Caveat is an editorial accent, not a text face. Permitted: a few intentional heading/statement words (implemented: hero "rely on.", Services heading "specification", About practice statement) and short editorial phrases where handwriting genuinely improves composition. Upsize ~1.1–1.35em relative to surrounding Inter (its x-height reads small) and reset letter-spacing to normal so joins are not broken. Forbidden: body paragraphs, navigation labels, buttons/form controls, technology names, timeline timestamps, event IDs, inspector values and any code-like information — all of that stays Inter or the system mono stack. Two downloaded families only (Inter + Caveat).
 
 WEFLASH sets its type in Poppins; DEEDZ does **not** adopt Poppins (decision 3). Scale/leading values above are adapted from the verified WEFLASH rhythm, not copied wholesale.
 
@@ -241,7 +258,7 @@ Section order: (1) typography-led hero with founder accountability visible in/ne
 
 ### 8.2 Services
 
-Structure per service: **client problem → capability → deliverables → engagement expectation** (including what DEEDZ needs from the client and the next step before Contact — the clarity pattern adapted from WEFLASH's process presentation). Organise phase/problem-first (D03 lesson); state engagement mode honestly (done-for-you vs done-with-you) only if true. No invented timelines, prices, packages or guarantees. Technical detail (stack, artefacts) in IBM Plex Mono supporting lines, not as the primary voice. CTA repeats into Contact; no booking-flow copying.
+Structure per service: **client problem → capability → deliverables → engagement expectation** (including what DEEDZ needs from the client and the next step before Contact — the clarity pattern adapted from WEFLASH's process presentation). Organise phase/problem-first (D03 lesson); state engagement mode honestly (done-for-you vs done-with-you) only if true. No invented timelines, prices, packages or guarantees. Technical detail (stack, artefacts) in system-monospace supporting lines, not as the primary voice. CTA repeats into Contact; no booking-flow copying.
 
 ### 8.3 About — React Three Fiber evaluation gate
 
@@ -255,12 +272,12 @@ Direct, credible, frictionless: email-first (visible address, copy affordance), 
 
 ### 8.5 Playground — Agent Trace Explorer
 
-A sophisticated technical instrument in the DEEDZ palette (dark-scheme tokens primary), higher density allowed, own information hierarchy; same Inter/IBM Plex Mono system (mono for all trace data). Per `DESIGN-BRIEF.md` §1 and the canonical SPEC:
+A sophisticated technical instrument in the DEEDZ palette (dark-scheme tokens primary), higher density allowed, own information hierarchy; same Inter + system-mono system (mono for all trace data; Caveat never used for trace data). Per `DESIGN-BRIEF.md` §1 and the canonical SPEC:
 
 - React + SVG chronological waterfall; D3 (`d3-scale`, `d3-shape`, `d3-array`) as computation only — no D3 DOM renderer, no force graph, V1.
 - Horizontal elapsed-time axis, agent/model/tool lanes, duration bars, timestamped event markers, parent–child connectors, distinct success/failure/retry states (icon/text + colour, never colour alone).
 - Event selection + hover, inspector, deterministic visual-only playback/stepping from local fixtures. No backend, live execution, auth, ingestion, streaming or observability infrastructure.
-- Accessibility: keyboard-operable controls, visible focus (`--accent` on dark), textual event-list alternative, reduced-motion playback (step without animation), status not by colour alone.
+- Accessibility: keyboard-operable controls, visible focus (`--accent` on dark / `--accent-strong` on light, via `--focus`), textual event-list alternative, reduced-motion playback (step without animation), status not by colour alone.
 - Responsive: desktop instrument layout; tablet compresses lanes; mobile stacks inspector below timeline (or bottom sheet) with horizontally scrollable timeline region and sticky lane labels; tap targets ≥44px; no hover-only interactions.
 
 ---
@@ -289,7 +306,7 @@ Hover-only affordances are prohibited: every hover state needs a focus/tap equiv
 **Foundations milestone changes (planned, not made by this document):**
 
 1. Replace `:root`/`.light` raw values with §3.3 tokens; extend `@theme` with `--color-surface`, `--color-elevated`, `--color-accent-strong`, `--color-border*`, `--color-success`, `--color-error`; delete orange accent references.
-2. `layout.tsx`: Inter via `next/font/google`; mono = Geist Mono via `next/font/google` (`--font-geist-mono`, 400/500/700 — owner decision M4.1, confirmed M4.2; the unused local `GeistVF.woff2` sans asset may be deleted by a later cleanup); headings use Inter/`--font-inter`; `themeColor` `#0b0f10`.
+2. `layout.tsx`: Inter and Caveat via `next/font/local` from self-hosted latin variable WOFF2 files in `src/app/fonts/` (with OFL notices; no `next/font/google`); technical mono = system stack in `globals.css` (no downloaded mono family, owner decision 2026-12-28 superseding M4.1–M4.2); headings use Inter/`--font-inter`; `themeColor` `#0b0f10`.
 3. Repair/replace undefined utility classes currently used in `Navbar.tsx`/`Footer.tsx` (`bg-brand-primary`, `text-brand-muted`, `glass`, etc.) with semantic tokens.
 4. Keep components application-local (`apps/web/src/components/...`). Extract a shared UI package or Storybook only when a second consumer or repeated cross-page duplication concretely justifies it.
 5. Update this document's §3/§10 whenever a Derived value is introduced during implementation.
@@ -303,7 +320,7 @@ Hover-only affordances are prohibited: every hover state needs a focus/tap equiv
 | `--warning`, `--info` semantic colours | **Unresolved** — absent from WEFLASH CSS; no values invented here | Playground build |
 | Exact WEFLASH hover/focus/active state colours beyond secondary-button rule | Unresolved | Foundations polish; use Derived rules meanwhile |
 | Footer haze/gradient treatment (source of lifted `#111516` cluster) | Unresolved mechanism; token decision made (use `#0b0f10`) | Footer implementation |
-| Mono family (Geist Mono vs Red Hat Mono) | **Resolved (M4.2): Geist Mono retained** — Red Hat Mono tested at DEEDZ's actual sizes and not adopted (wider/heavier at 10–13px; no clear refinement gain). IBM Plex Mono superseded (M4.1 owner decision) | — |
+| Mono family / secondary branded face | **Resolved (2026-12-28): system monospace stack for technical text; Caveat as the only other downloaded family, for selective editorial accents.** Geist Mono (M4.2) retired without a downloaded replacement; Caveat-vs-Kalam rendered comparison recorded in §4 | — |
 | Heading font usages repointed to Inter without layout regression | Verified at foundations milestone (`--font-heading` aliases Inter); local `GeistVF.woff2` sans asset unused | Foundations |
 | About R3F keep/remove | Open — gated by §8.3 criteria | About implementation |
 | Hero supporting copy wording | Proposed refinement (§8.1); final copy owner-editable | Home implementation |
@@ -313,8 +330,12 @@ Hover-only affordances are prohibited: every hover state needs a focus/tap equiv
 
 - [ ] §3.3 tokens present in `globals.css` for both themes; `--warning`/`--info` still explicitly pending.
 - [ ] Orange accent and undefined `brand-*` utilities removed from components.
-- [ ] Fonts: Inter + Geist Mono only (Geist Mono 400/500/700 via `next/font/google`); IBM Plex Mono and JetBrains Mono gone; no layout shift on heading swap.
-- [ ] Contrast rules (§3.4) applied; accent-on-light small-text restriction respected.
+- [ ] Fonts: Inter + Caveat only, self-hosted via `next/font/local` (no Google Fonts requests); technical text on the system mono stack; no third downloaded family; no layout shift on heading swap.
+- [ ] Contrast rules (§3.4) applied; silver/mist blues never used as text on light (theme-resolved `--accent`/`--brand`).
+- [ ] Desktop nav underline (§3.3): persistent on the active route, reveals on hover and `:focus-visible`, no layout shift, reduced-motion safe; mobile nav unchanged.
+- [ ] Technology marquee logos at 36px/40px rendered height with spacing ≥ logo height; brand colours and aspect ratios preserved (§3.3).
+- [ ] User-facing body copy free of em dash punctuation (structured separators such as numbered eyebrows and `·`/`:` label joins excepted); no invented claims.
+- [ ] Theme switch (§3.3): OS preference first visit, explicit choice persisted (`deedz-theme`), live OS changes honoured only with no stored choice, pre-paint init with no flash/hydration mismatch.
 - [ ] Home hero uses §8.1 copy direction with founder accountability + real proof artefact.
 - [ ] Services follow problem → capability → deliverables → engagement structure.
 - [ ] About decision (§8.3 gate) recorded before build; stale venture-lab copy retired either way.

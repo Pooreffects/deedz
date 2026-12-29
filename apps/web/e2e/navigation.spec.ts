@@ -27,6 +27,48 @@ test.describe('navigation and contact', () => {
     }
   });
 
+  test('desktop underline is persistent on the active route and reveals on hover and focus', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'desktop underline only');
+
+    const nav = mainNavigation(page);
+    await page.goto('/services');
+    await page.waitForLoadState('networkidle');
+
+    // Tailwind v4 scale-x-* uses the CSS `scale` property, not `transform`,
+    // so measure the rendered (post-scale) width against the layout width.
+    const scaleXOf = (link: ReturnType<typeof nav.getByRole>) =>
+      link
+        .locator('span[aria-hidden="true"]')
+        .first()
+        .evaluate((el) => {
+          const layoutWidth = (el as HTMLElement).offsetWidth;
+          return layoutWidth === 0 ? 0 : el.getBoundingClientRect().width / layoutWidth;
+        });
+
+    // Active route: underline shown at rest (scaleX 1), aria-current kept.
+    const services = nav.getByRole('link', { name: 'Services' });
+    await expect(services).toHaveAttribute('aria-current', 'page');
+    await expect.poll(() => scaleXOf(services)).toBeGreaterThan(0.99);
+
+    // Inactive link: underline hidden at rest, revealed by hover...
+    const playground = nav.getByRole('link', { name: 'Playground' });
+    await expect.poll(() => scaleXOf(playground)).toBe(0);
+    await playground.hover();
+    await expect.poll(() => scaleXOf(playground)).toBeGreaterThan(0.95);
+
+    // ...and by keyboard focus (same affordance, no hover-only behaviour).
+    await page.mouse.move(0, 0);
+    let focused = false;
+    for (let attempt = 0; attempt < 12 && !focused; attempt += 1) {
+      await page.keyboard.press('Tab');
+      focused = await playground.evaluate((el) => document.activeElement === el);
+    }
+    expect(focused, 'Playground link should be reachable by Tab').toBe(true);
+    await expect.poll(() => scaleXOf(playground)).toBeGreaterThan(0.95);
+  });
+
   test('mobile navigation opens, navigates and marks the active page', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'mobile', 'mobile navigation only');
 

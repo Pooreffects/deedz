@@ -26,7 +26,9 @@ export default defineConfig({
   },
   reporter: [['list'], ['html', { open: 'never' }]],
   retries: isCI ? 2 : 0,
-  workers: isCI ? 1 : undefined,
+  // Local runs default to 2 workers (10-way parallelism starves the single
+  // production server and flakes timeouts); CI runs serially at 1.
+  workers: isCI ? 1 : 2,
   forbidOnly: isCI,
   outputDir: 'test-results',
   projects: [
