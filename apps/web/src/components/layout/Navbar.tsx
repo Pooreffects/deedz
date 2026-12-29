@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { PROJECT_ENQUIRY_MAILTO } from '@/content/contact';
 import { LogoMark } from '@/components/brand/LogoMark';
+import { ThemeToggle } from './ThemeToggle';
 
 const navLinks = [
   { name: 'Services', href: '/services' },
@@ -82,6 +83,10 @@ export function Navbar() {
             </span>
           </Link>
 
+          {/* Right cluster: desktop links + Contact, the single theme switch
+              (beside Contact on desktop, before Contact on mobile), then the
+              mobile actions. One toggle instance serves both viewports. */}
+          <div className='flex items-center gap-2 md:gap-4'>
           {/* Desktop links with active-page hairline */}
           <div className='hidden items-center gap-9 md:flex'>
             {navLinks.map((link) => {
@@ -122,6 +127,8 @@ export function Navbar() {
             </a>
           </div>
 
+          <ThemeToggle />
+
           {/* Mobile actions */}
           <div className='flex items-center gap-2 md:hidden'>
             <a
@@ -141,6 +148,7 @@ export function Navbar() {
             >
               {menuOpen ? 'Close' : 'Menu'}
             </button>
+          </div>
           </div>
         </div>
       </div>
