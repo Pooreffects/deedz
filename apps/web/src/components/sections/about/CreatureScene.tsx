@@ -14,7 +14,16 @@ import { AboutModel } from './AboutModel';
 // Rendering is on-demand (frameloop="demand"): frames are requested only while
 // scroll progress is changing and the rig is still converging.
 
-const ACCENT = '#F18B6E'; // signal coral (matches dark --accent)
+// Scene accent follows the active theme's --accent token (silver blue on
+// dark, slate blue on light) so rings/frame stay legible on either canvas.
+// The GLB and its embedded colours are untouched.
+function readAccent(): string {
+  try {
+    return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#A6B9C9';
+  } catch {
+    return '#A6B9C9';
+  }
+}
 
 function segment(p: number, start: number, end: number) {
   return THREE.MathUtils.clamp((p - start) / (end - start), 0, 1);
@@ -23,7 +32,7 @@ function smooth(t: number) {
   return t * t * (3 - 2 * t);
 }
 
-function Rig({ progress }: { progress: MotionValue<number> }) {
+function Rig({ progress, accent }: { progress: MotionValue<number>; accent: string }) {
   const keyLight = useRef<THREE.DirectionalLight>(null);
   const rimLight = useRef<THREE.PointLight>(null);
   const fillLight = useRef<THREE.PointLight>(null);
@@ -37,28 +46,27 @@ function Rig({ progress }: { progress: MotionValue<number> }) {
   const ringMaterial = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
-        color: ACCENT,
+        color: accent,
         transparent: true,
         opacity: 0,
         depthWrite: false,
       }),
-    [],
+    [accent],
   );
   const frameMaterial = useMemo(
-    () =>
-      new THREE.LineBasicMaterial({ color: ACCENT, transparent: true, opacity: 0 }),
-    [],
+    () => new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0 }),
+    [accent],
   );
   const groundMaterial = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
-        color: ACCENT,
+        color: accent,
         transparent: true,
         opacity: 0,
         depthWrite: false,
         side: THREE.DoubleSide,
       }),
-    [],
+    [accent],
   );
 
   const edges = useMemo(
@@ -149,7 +157,7 @@ function Rig({ progress }: { progress: MotionValue<number> }) {
     <group ref={sceneGroupRef}>
       <ambientLight intensity={0.35} />
       <directionalLight ref={keyLight} position={[4, 6, 6]} intensity={2.4} />
-      <pointLight ref={rimLight} position={[-5, 2, -3]} color={ACCENT} intensity={0} distance={18} />
+      <pointLight ref={rimLight} position={[-5, 2, -3]} color={accent} intensity={0} distance={18} />
       <pointLight ref={fillLight} position={[0, -2, 6]} color="#f3f4f1" intensity={0} distance={20} />
 
       <Suspense fallback={null}>
@@ -184,6 +192,17 @@ export default function CreatureScene({ progress }: { progress: MotionValue<numb
   const [dprCap, setDprCap] = useState(() =>
     typeof window !== 'undefined' && window.innerWidth < 768 ? 1.25 : 1.5,
   );
+  const [accent, setAccent] = useState(readAccent);
+
+  // Follow runtime theme switches: the inline init script and ThemeToggle
+  // change classes on <html>, which restyles --accent.
+  useEffect(() => {
+    const update = () => setAccent(readAccent());
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <Canvas
@@ -194,7 +213,7 @@ export default function CreatureScene({ progress }: { progress: MotionValue<numb
       aria-hidden='true'
     >
       <PerformanceMonitor onDecline={() => setDprCap(1)} />
-      <Rig progress={progress} />
+      <Rig progress={progress} accent={accent} />
     </Canvas>
   );
 }

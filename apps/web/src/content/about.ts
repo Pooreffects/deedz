@@ -8,12 +8,12 @@ export const ABOUT_IDENTITY = {
   positioning:
     'I build product-focused software across the stack, shaping interfaces, application workflows and integrations around real user and business needs.',
   intro: [
-    'I’m Mohamed Benabdellah, a full-stack product engineer. My work sits across the stack — interfaces, application workflows and the integrations behind them — shaped around what users and businesses actually need, rather than around a single technology.',
+    'I’m Mohamed Benabdellah, a full-stack product engineer. My work sits across the stack: interfaces, application workflows and the integrations behind them, shaped around what users and businesses actually need, rather than around a single technology.',
     'I’ve contributed to enterprise and B2B products, a corporate intranet in mid-modernisation, and client-facing sites I’ve built independently. DEEDZ is where I do that work directly: one engineer, accountable end to end, from the first specification to verified software.',
   ],
   practice: {
     label: 'The Practice',
-    statement: 'DEEDZ — one engineer, end to end',
+    statement: 'DEEDZ: one engineer, end to end',
   },
 } as const;
 
@@ -26,7 +26,7 @@ export interface ExperienceEntry {
 }
 
 export const ABOUT_EXPERIENCE_INTRO =
-  'Four environments, one through-line: interfaces and integrations that hold up in production. What follows is what I contributed to — team outcomes described as mine only where the work was mine.';
+  'Four environments, one through-line: interfaces and integrations that hold up in production. What follows is what I contributed to. Team outcomes are described as mine only where the work was mine.';
 
 export const ABOUT_EXPERIENCE: ExperienceEntry[] = [
   {
@@ -70,7 +70,7 @@ export const ABOUT_EXPERIENCE: ExperienceEntry[] = [
 ];
 
 export const ABOUT_THINKING_INTRO =
-  'Good software starts before code: with understanding the people who will use it and the constraints it has to live within. Product thinking isn’t a separate phase for me — it changes technical decisions. What to build first. What to keep simple. Where the system boundary belongs. What “done” has to prove.';
+  'Good software starts before code: with understanding the people who will use it and the constraints it has to live within. Product thinking isn’t a separate phase for me. It changes technical decisions. What to build first. What to keep simple. Where the system boundary belongs. What “done” has to prove.';
 
 export interface ThinkingStep {
   title: string;
@@ -84,11 +84,11 @@ export const ABOUT_THINKING_STEPS: ThinkingStep[] = [
   },
   {
     title: 'Clarify requirements and constraints',
-    body: 'Budget, deadlines, legacy systems, team capacity — constraints are part of the design, not obstacles to it. Naming them early turns vague requests into decisions that can be engineered against.',
+    body: 'Budget, deadlines, legacy systems, team capacity: constraints are part of the design, not obstacles to it. Naming them early turns vague requests into decisions that can be engineered against.',
   },
   {
     title: 'Design interfaces and system boundaries',
-    body: 'I think in boundaries: what the interface promises, what the API guarantees, where state lives. Clear boundaries make products easier to change — and they make trade-offs visible before they become expensive.',
+    body: 'I think in boundaries: what the interface promises, what the API guarantees, where state lives. Clear boundaries make products easier to change, and they make trade-offs visible before they become expensive.',
   },
   {
     title: 'Build incrementally',
@@ -101,8 +101,8 @@ export const ABOUT_THINKING_STEPS: ThinkingStep[] = [
 ];
 
 export const ABOUT_METHOD = {
-  title: 'Specification-led, agent-assisted — verification decides',
-  body: 'Two methods shape how I work. Specification-led development: I write down intended behaviour before building, so “correct” is defined before it’s debated. And disciplined agentic engineering: AI coding agents assist with drafting and exploration, but specifications and tests — not the agent’s confidence — decide what ships. The methods support the engineering; they aren’t a substitute for it.',
+  title: 'Specification-led, agent-assisted: verification decides',
+  body: 'Two methods shape how I work. Specification-led development: I write down intended behaviour before building, so “correct” is defined before it’s debated. And disciplined agentic engineering: AI coding agents assist with drafting and exploration, but specifications and tests, not the agent’s confidence, decide what ships. The methods support the engineering; they aren’t a substitute for it.',
 } as const;
 
 export interface Interest {
@@ -113,7 +113,7 @@ export interface Interest {
 export const ABOUT_INTERESTS: Interest[] = [
   {
     title: 'Product thinking & interface architecture',
-    body: 'How product decisions become interface structure — and how good architecture keeps options open as a product grows.',
+    body: 'How product decisions become interface structure, and how good architecture keeps options open as a product grows.',
   },
   {
     title: 'Full-stack web applications',
@@ -121,7 +121,7 @@ export const ABOUT_INTERESTS: Interest[] = [
   },
   {
     title: 'Application modernisation',
-    body: 'Moving established systems forward — including legacy jQuery interfaces toward React — without breaking the workflows people depend on.',
+    body: 'Moving established systems forward, including legacy jQuery interfaces toward React, without breaking the workflows people depend on.',
   },
   {
     title: 'Design systems & reusable interfaces',
@@ -129,17 +129,17 @@ export const ABOUT_INTERESTS: Interest[] = [
   },
   {
     title: 'System integration & API-driven workflows',
-    body: 'Designing the seams between interfaces and backend services — NestJS BFFs, Go services, and the contracts between them.',
+    body: 'Designing the seams between interfaces and backend services: NestJS BFFs, Go services, and the contracts between them.',
   },
   {
-    title: 'Practical AI & agentic tooling — exploring',
+    title: 'Practical AI & agentic tooling, exploring',
     body: 'Where AI genuinely improves a product or a developer workflow, tested against real requirements rather than hype. An area I’m actively exploring, not one I claim as a specialism.',
   },
 ];
 
 export const ABOUT_EXPLORING = {
   intro:
-    'DEEDZ is the identity I build under: an independent practice, and a public record of how I work. This site is one of the things I’m building — specified, designed and engineered by me, in the open.',
+    'DEEDZ is the identity I build under: an independent practice, and a public record of how I work. This site is one of the things I’m building: specified, designed and engineered by me, in the open.',
   items: [
     {
       title: 'DEEDZ itself',
@@ -147,7 +147,7 @@ export const ABOUT_EXPLORING = {
     },
     {
       title: 'Specification-led development',
-      body: 'Treating specifications as engineering artefacts — written before code, checked against after — and refining that discipline on real work.',
+      body: 'Treating specifications as engineering artefacts, written before code and checked against it afterwards, and refining that discipline on real work.',
     },
     {
       title: 'Agentic engineering workflows',
@@ -155,7 +155,7 @@ export const ABOUT_EXPLORING = {
     },
     {
       title: 'Interactive technical storytelling',
-      body: 'Interfaces that explain systems, not just present them — including the cinematic creature scene on this page.',
+      body: 'Interfaces that explain systems, not just present them, including the cinematic creature scene on this page.',
     },
   ],
 } as const;
@@ -178,7 +178,7 @@ export const ABOUT_CREATURE_STATES: CreatureState[] = [
     id: 'understanding',
     label: 'Understanding',
     title: 'Then the relationships appear',
-    body: 'Signals and structure gather around it. Understanding a problem means seeing how the pieces relate — users, workflows, data, constraints — before drawing a single boundary.',
+    body: 'Signals and structure gather around it. Understanding a problem means seeing how the pieces relate (users, workflows, data, constraints) before drawing a single boundary.',
   },
   {
     id: 'engineering',

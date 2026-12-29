@@ -9,7 +9,7 @@ export function ExperienceSection() {
         <div className='grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16'>
           <div className='lg:col-span-5'>
             <SectionHeading
-              eyebrow='02 — Experience'
+              eyebrow='02 · Experience'
               title='Work that taught me how products actually get built.'
               intro={ABOUT_EXPERIENCE_INTRO}
             />
@@ -28,9 +28,10 @@ export function ExperienceSection() {
                   <ul className='mt-4 space-y-2.5'>
                     {entry.bullets.map((bullet) => (
                       <li key={bullet.slice(0, 40)} className='flex gap-3 leading-copy text-fg-secondary'>
-                        <span className='mt-0.5 shrink-0 text-accent-strong' aria-hidden='true'>
-                          —
-                        </span>
+                        <span
+                          className='mt-[13px] inline-block h-px w-5 shrink-0 bg-accent-strong'
+                          aria-hidden='true'
+                        />
                         <span className='measure-reading'>{bullet}</span>
                       </li>
                     ))}

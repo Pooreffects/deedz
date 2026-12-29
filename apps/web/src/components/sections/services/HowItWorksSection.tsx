@@ -9,7 +9,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 const steps = [
   {
     title: 'Specify',
-    body: 'Requirements and acceptance criteria are written down and agreed — the contract everything else is measured against.',
+    body: 'Requirements and acceptance criteria are written down and agreed: the contract everything else is measured against.',
   },
   {
     title: 'Architect',
@@ -34,7 +34,7 @@ export function HowItWorksSection() {
         <SectionHeading
           eyebrow='How DEEDZ works'
           title='Specification-led. Verified at every step.'
-          intro='Understanding the problem comes before building anything. The specification is the contract; engineering — human or AI-assisted — is accountable to it.'
+          intro='Understanding the problem comes before building anything. The specification is the contract. Engineering, human or AI-assisted, is accountable to it.'
         />
 
         <div className='relative mt-16 md:mt-20'>
@@ -83,7 +83,7 @@ export function HowItWorksSection() {
             <p className='measure-reading mt-4 leading-copy text-fg-secondary'>
               Requirements, architectural constraints and acceptance criteria are
               made explicit up front. That clarity is what makes estimates honest,
-              changes manageable, and “done” provable — rather than a matter of
+              changes manageable, and “done” provable, rather than a matter of
               opinion at delivery.
             </p>
           </Reveal>

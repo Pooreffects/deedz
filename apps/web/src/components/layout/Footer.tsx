@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { PROJECT_ENQUIRY_MAILTO } from '@/content/contact';
+import { LogoMark } from '@/components/brand/LogoMark';
 
 const GITHUB_URL = 'https://github.com/Pooreffects/deedz';
 
@@ -39,7 +40,7 @@ export function Footer() {
           </h2>
           <p className='measure-reading mt-6 leading-copy text-fg-secondary'>
             Tell me what you are building and where you have reached. You will
-            deal directly with me — no hand-offs, no sales funnel.
+            deal directly with me, with no hand-offs and no sales funnel.
           </p>
         </div>
 
@@ -47,12 +48,12 @@ export function Footer() {
         <div className='mt-16 grid gap-12 border-t border-border pt-12 md:mt-20 md:grid-cols-12'>
           <div className='md:col-span-5'>
             <Link href='/' className='flex items-center gap-2.5' aria-label='DEEDZ home'>
-              <span className='h-5 w-5 rotate-45 rounded-sm bg-brand' />
+              <LogoMark className='h-8 w-8 shrink-0 text-brand' />
               <span className='font-heading text-2xl font-bold tracking-tighter uppercase'>DEEDZ</span>
             </Link>
             <p className='mt-5 max-w-sm leading-copy text-fg-secondary'>
               Product engineering, built with intent. I’m Mohamed Benabdellah, a
-              full-stack product engineer — DEEDZ is how I design, build and
+              full-stack product engineer. DEEDZ is how I design, build and
               improve reliable software products, independently and end to end.
             </p>
             <p className='mt-8 font-mono text-[11px] leading-relaxed tracking-[0.18em] text-fg-tertiary uppercase'>
@@ -128,7 +129,7 @@ export function Footer() {
         {/* Legal line */}
         <div className='mt-10 flex flex-col gap-3 border-t border-border pt-6 md:flex-row md:items-center md:justify-between'>
           <p className='font-mono text-[11px] tracking-[0.16em] text-fg-secondary uppercase'>
-            © {currentYear} DEEDZ — Product engineering, built with intent
+            © {currentYear} DEEDZ · Product engineering, built with intent
           </p>
           <p className='font-mono text-[11px] tracking-[0.16em] text-fg-tertiary uppercase'>
             Independent practice · Founder-led

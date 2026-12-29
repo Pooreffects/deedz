@@ -15,7 +15,7 @@ export function ContactSection() {
           </h2>
           <p className='measure-reading mt-6 text-lead leading-copy text-fg-secondary'>
             Share what you are building, the problem it needs to solve, and where
-            you have reached. You will be dealing directly with me — no forms
+            you have reached. You will be dealing directly with me. No forms
             routed to a sales team.
           </p>
           <div className='mt-9 flex flex-wrap items-center gap-5'>

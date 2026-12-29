@@ -11,7 +11,7 @@ const LAYERS = [
   {
     label: 'SPECIFICATION',
     note: 'requirements agreed',
-    detail: 'Requirements, workflows and constraints written down and agreed — the contract everything else is measured against.',
+    detail: 'Requirements, workflows and constraints written down and agreed: the contract everything else is measured against.',
     y: 44,
   },
   {
@@ -29,7 +29,7 @@ const LAYERS = [
   {
     label: 'VERIFICATION',
     note: 'tested against the spec',
-    detail: 'Work tested against the agreed acceptance criteria — evidence, not assurances.',
+    detail: 'Work tested against the agreed acceptance criteria, with evidence rather than assurances.',
     y: 236,
   },
 ];
@@ -69,8 +69,8 @@ function ArchitectureDiagram() {
         <title id='arch-diagram-title'>From unstructured idea to structured system</title>
         <desc id='arch-diagram-desc'>
           Disconnected fragments on the left resolve, through a specification, into a structured
-          four-layer system on the right. Select a layer — Specification, Architecture,
-          Application or Verification — to read its role.
+          four-layer system on the right. Select a layer (Specification, Architecture,
+          Application or Verification) to read its role.
         </desc>
 
         <text x='28' y='32' fontSize='12' letterSpacing='2' fill='var(--fg-tertiary)' className='font-mono' aria-hidden='true'>
@@ -169,7 +169,7 @@ function ArchitectureDiagram() {
               role='button'
               tabIndex={0}
               aria-pressed={isSelected}
-              aria-label={`${layer.label} — ${layer.note}`}
+              aria-label={`${layer.label}: ${layer.note}`}
               onClick={() => setSelected(i)}
               onKeyDown={onKeyDown(i)}
               className='group cursor-pointer'
@@ -215,7 +215,7 @@ function ArchitectureDiagram() {
             <span className='font-mono text-[11px] tracking-[0.14em] text-accent uppercase'>
               {LAYERS[selected].label}
             </span>{' '}
-            — {LAYERS[selected].detail}
+            : {LAYERS[selected].detail}
           </>
         ) : (
           <span className='font-mono text-[11px] tracking-[0.14em] text-fg-tertiary uppercase'>
@@ -237,13 +237,13 @@ export function OfferBuildSection() {
               <p className='mb-7 flex items-baseline gap-3 font-mono text-label tracking-[0.18em] text-accent uppercase'>
                 <span className='inline-block h-px w-10 translate-y-[-3px] bg-accent' aria-hidden='true' />
                 <span className='text-base font-bold tracking-normal'>01</span>
-                <span aria-hidden='true'>—</span> New product engineering
+                <span aria-hidden='true'>·</span> New product engineering
               </p>
               <h2 className='max-w-[16ch] text-balance text-[clamp(1.9rem,5vw,4rem)] leading-[1.05] font-bold tracking-[-0.03em] text-fg'>
                 From first specification to software people rely on.
               </h2>
               <p className='measure-reading mt-6 leading-copy text-fg-secondary'>
-                You have a product to bring into the world - and no team to build
+                You have a product to bring into the world, but no team to build
                 it. I take the idea through definition, architecture and
                 full-stack build, so what ships matches what was agreed, checked
                 against the specification at every step.
@@ -291,7 +291,7 @@ export function OfferBuildSection() {
             <figure className='rounded-panel border border-border bg-surface p-5 md:p-10'>
               <ArchitectureDiagram />
               <figcaption className='mt-5 border-t border-border pt-4 font-mono text-[11px] leading-relaxed tracking-[0.12em] text-fg-tertiary uppercase'>
-                Conceptual diagram — how DEEDZ structures new product work
+                Conceptual diagram: how DEEDZ structures new product work
               </figcaption>
             </figure>
           </Reveal>

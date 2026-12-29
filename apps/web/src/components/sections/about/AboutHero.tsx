@@ -14,7 +14,7 @@ export function AboutHero() {
           <Reveal className='min-w-0 lg:col-span-7'>
             <p className='mb-6 flex items-center gap-3 font-mono text-label tracking-[0.18em] text-accent uppercase'>
               <span className='inline-block h-px w-10 bg-accent' aria-hidden='true' />
-              About — the engineer behind DEEDZ
+              About: the engineer behind DEEDZ
             </p>
             <h1 className='max-w-[16ch] text-balance text-[clamp(2.75rem,6.5vw,5rem)] leading-[1.02] font-bold tracking-[-0.02em] text-fg'>
               {ABOUT_IDENTITY.role}
@@ -30,7 +30,7 @@ export function AboutHero() {
               <div className='relative aspect-[2/3] w-full overflow-hidden rounded-card border border-border bg-surface'>
                 <Image
                   src='/images/about/portrait-black-white.jpg'
-                  alt='Black-and-white portrait of Mohamed Benabdellah — curly hair, beard and round glasses, looking up and to the side against a diagonal shadow'
+                  alt='Black-and-white portrait of Mohamed Benabdellah: curly hair, beard and round glasses, looking up and to the side against a diagonal shadow'
                   fill
                   priority
                   sizes='(max-width: 1023px) 440px, (max-width: 1440px) 38vw, 560px'
@@ -63,7 +63,7 @@ export function AboutHero() {
                 <span className='inline-block h-px w-8 bg-accent' aria-hidden='true' />
                 {ABOUT_IDENTITY.practice.label}
               </p>
-              <p className='mt-4 text-2xl font-semibold tracking-[-0.01em] text-fg md:text-[1.75rem]'>
+              <p className='mt-4 font-script text-[2.31rem] leading-[1.15] font-semibold text-fg md:text-[3.19rem]'>
                 {ABOUT_IDENTITY.practice.statement}
               </p>
             </div>

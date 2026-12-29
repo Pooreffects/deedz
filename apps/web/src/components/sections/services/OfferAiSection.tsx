@@ -14,28 +14,28 @@ const NODES = [
     label2: 'CONTEXT',
     x: 21,
     note: 'your data',
-    detail: 'Your data and workflow context, supplied deliberately — the model only sees what this step needs.',
+    detail: 'Your data and workflow context, supplied deliberately. The model only sees what this step needs.',
   },
   {
     label: 'ORCHESTRATION',
     label2: '',
     x: 161,
     note: 'the rules',
-    detail: 'The rules of the step: what to do, in what order, with which tools — explicit, not improvised.',
+    detail: 'The rules of the step: what to do, in what order, with which tools. Explicit, not improvised.',
   },
   {
     label: 'MODEL & TOOLS',
     label2: '',
     x: 301,
     note: 'controlled',
-    detail: 'The model calls tools and reasons over their results — an exchange that stays inside the rules you set.',
+    detail: 'The model calls tools and reasons over their results, in an exchange that stays inside the rules you set.',
   },
   {
     label: 'OUTPUT',
     label2: '',
     x: 441,
     note: 'draft or action',
-    detail: 'A draft, an answer or an action — treated as unverified until it passes validation.',
+    detail: 'A draft, an answer or an action, treated as unverified until it passes validation.',
   },
   {
     label: 'VALIDATION',
@@ -316,7 +316,7 @@ function AiWorkflowDiagram() {
             <span className='font-mono text-[11px] tracking-[0.14em] text-accent uppercase'>
               {NODES[selected].label} {NODES[selected].label2}
             </span>{' '}
-            — {NODES[selected].detail}
+            : {NODES[selected].detail}
           </>
         ) : (
           <span className='font-mono text-[11px] tracking-[0.14em] text-fg-tertiary uppercase'>
@@ -335,23 +335,23 @@ export function OfferAiSection() {
         <div className='grid gap-10 lg:grid-cols-12 lg:gap-16'>
           <div className='lg:col-span-7'>
             <SectionHeading
-              eyebrow='03 — Practical AI capabilities'
+              eyebrow='03 · Practical AI capabilities'
               title='AI, integrated like engineering.'
-              intro='AI features often shine in demos and stall in products. I integrate models and tools into real workflows with defined inputs, failure handling and a validation step - the same discipline as any other system.'
+              intro='AI features often shine in demos and stall in products. I integrate models and tools into real workflows with defined inputs, failure handling and a validation step: the same discipline as any other system.'
             />
           </div>
           <div className='lg:col-span-5'>
             <Reveal delay={0.08}>
               <p className='leading-copy text-fg-secondary'>
                 <span className='font-semibold text-fg'>For:</span> founders and teams
-                who want AI inside their product or operations — assistants,
-                document workflows, agent-assisted processes — without betting
+                who want AI inside their product or operations (assistants,
+                document workflows, agent-assisted processes) without betting
                 the product on a chatbot demo.
               </p>
               <dl className='mt-8 space-y-5'>
                 {[
                   ['Connect', 'Your models, tools and data, wired into the workflow where they help.'],
-                  ['Constrain', 'Explicit inputs, outputs and failure behaviour — no open-ended improvisation.'],
+                  ['Constrain', 'Explicit inputs, outputs and failure behaviour, with no open-ended improvisation.'],
                   ['Verify', 'Outputs checked before they ship; revision built into the loop.'],
                 ].map(([term, def]) => (
                   <div key={term} className='flex gap-4'>
@@ -384,7 +384,7 @@ export function OfferAiSection() {
           <figure className='mt-16 rounded-panel border border-border bg-surface p-5 md:mt-24 md:p-10'>
             <AiWorkflowDiagram />
             <figcaption className='mt-5 border-t border-border pt-4 font-mono text-[11px] leading-relaxed tracking-[0.12em] text-fg-tertiary uppercase'>
-              Conceptual diagram — a validated AI workflow, not a live system
+              Conceptual diagram: a validated AI workflow, not a live system
             </figcaption>
           </figure>
         </Reveal>

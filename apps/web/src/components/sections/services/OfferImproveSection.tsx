@@ -11,19 +11,19 @@ const LAYERS = [
   {
     label: 'INTERFACE',
     note: 'what users see and touch',
-    detail: 'What users see and touch — assessed for clarity and consistency before anything behind it changes.',
+    detail: 'What users see and touch, assessed for clarity and consistency before anything behind it changes.',
     y: 36,
   },
   {
     label: 'APPLICATION LOGIC',
     note: 'workflows and rules',
-    detail: 'Workflows and business rules — where most change risk actually lives, and where verification pays off.',
+    detail: 'Workflows and business rules, where most change risk actually lives, and where verification pays off.',
     y: 124,
   },
   {
     label: 'SERVICES & DATA',
     note: 'systems of record',
-    detail: 'Systems of record and core services — changed carefully, with each boundary verified.',
+    detail: 'Systems of record and core services, changed carefully, with each boundary verified.',
     y: 212,
   },
   {
@@ -60,8 +60,8 @@ function StackDiagram() {
       >
         <title id='stack-diagram-title'>Full-stack system layers</title>
         <desc id='stack-diagram-desc'>
-          Four connected layers — interface, application logic, services and data, external
-          systems — with data flowing down between them and each boundary verified. Select a
+          Four connected layers (interface, application logic, services and data, external
+          systems), with data flowing down between them and each boundary verified. Select a
           layer to read its role.
         </desc>
 
@@ -74,7 +74,7 @@ function StackDiagram() {
               role='button'
               tabIndex={0}
               aria-pressed={isSelected}
-              aria-label={`${layer.label} — ${layer.note}`}
+              aria-label={`${layer.label}: ${layer.note}`}
               onClick={() => setSelected(i)}
               onKeyDown={onKeyDown(i)}
               className='group cursor-pointer'
@@ -190,7 +190,7 @@ function StackDiagram() {
             <span className='font-mono text-[11px] tracking-[0.14em] text-accent-strong uppercase'>
               {LAYERS[selected].label}
             </span>{' '}
-            — {LAYERS[selected].detail}
+            : {LAYERS[selected].detail}
           </>
         ) : (
           <span className='font-mono text-[11px] tracking-[0.14em] text-fg-tertiary uppercase'>
@@ -211,7 +211,7 @@ export function OfferImproveSection() {
             <figure className='rounded-panel border border-border bg-surface p-5 md:p-10'>
               <StackDiagram />
               <figcaption className='mt-5 border-t border-border pt-4 font-mono text-[11px] leading-relaxed tracking-[0.12em] text-fg-tertiary uppercase'>
-                Conceptual diagram — layers DEEDZ assesses and improves
+                Conceptual diagram: layers DEEDZ assesses and improves
               </figcaption>
             </figure>
           </Reveal>
@@ -221,19 +221,19 @@ export function OfferImproveSection() {
               <p className='mb-7 flex items-baseline gap-3 font-mono text-label tracking-[0.18em] text-accent-strong uppercase'>
                 <span className='inline-block h-px w-10 translate-y-[-3px] bg-accent-strong' aria-hidden='true' />
                 <span className='text-base font-bold tracking-normal'>02</span>
-                <span aria-hidden='true'>—</span> Improving existing products
+                <span aria-hidden='true'>·</span> Improving existing products
               </p>
               <h2 className='max-w-[16ch] text-balance text-[clamp(1.9rem,5vw,4rem)] leading-[1.05] font-bold tracking-[-0.03em] text-fg'>
                 Better software, without the rewrite gamble.
               </h2>
               <p className='measure-reading mt-6 leading-copy text-fg-secondary'>
-                Your product works - but every change feels risky, slow, or both.
+                Your product works, but every change feels risky, slow, or both.
                 I first assess how the system actually fits together, then
                 improves it in verified steps: no big-bang rewrites, no surprises.
               </p>
               <p className='mt-5 leading-copy text-fg-secondary'>
                 <span className='font-semibold text-fg'>For:</span> teams whose
-                product is successful enough to matter — and constrained enough to
+                product is successful enough to matter, and constrained enough to
                 hurt.
               </p>
             </Reveal>

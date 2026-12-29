@@ -9,8 +9,16 @@ import * as THREE from 'three';
 // camera, lighting and environment in CreatureScene — never from the model.
 const MODEL_HEIGHT = 2.8;
 
+// The GLB requires KHR_draco_mesh_compression, so a Draco decoder is mandatory.
+// Pass the path explicitly: in Drei's useGLTF a string second argument becomes
+// the DRACOLoader decoder path, whereas `true`/omitted falls back to Drei's
+// default CDN decoder (https://www.gstatic.com/draco/versioned/decoders/1.5.5/).
+// Serving the decoder from /draco/ (public/draco/) removes that external
+// runtime dependency. Source: @react-three/drei core/Gltf.js (extensions()).
+const DRACO_DECODER_PATH = '/draco/';
+
 export function AboutModel() {
-  const { scene } = useGLTF('/models/model.glb');
+  const { scene } = useGLTF('/models/model.glb', DRACO_DECODER_PATH);
   const outerRef = useRef<THREE.Group>(null);
   const innerRef = useRef<THREE.Group>(null);
 
@@ -47,4 +55,4 @@ export function AboutModel() {
   );
 }
 
-useGLTF.preload('/models/model.glb');
+useGLTF.preload('/models/model.glb', DRACO_DECODER_PATH);
