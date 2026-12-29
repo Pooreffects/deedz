@@ -3,7 +3,7 @@ import { Reveal } from './Reveal';
 const steps = [
   {
     title: 'Specify',
-    body: 'Requirements, workflows and constraints are written down before build begins — including what “done” means and how it will be checked.',
+    body: 'Requirements, workflows and constraints are written down before build begins, including what “done” means and how it will be checked.',
   },
   {
     title: 'Architect',
@@ -11,7 +11,7 @@ const steps = [
   },
   {
     title: 'Build',
-    body: 'Full-stack implementation in small, reviewable steps — interfaces, application logic and AI capabilities built as one system.',
+    body: 'Full-stack implementation in small, reviewable steps: interfaces, application logic and AI capabilities built as one system.',
   },
   {
     title: 'Verify',
@@ -36,7 +36,7 @@ export function ProcessSection() {
           <p className='measure-reading mt-6 text-lead leading-copy text-fg-secondary'>
             Specification-driven development is how I deliver: the specification is
             the contract, and my implementation is accountable to it. AI-assisted and
-            agentic engineering follow the same rule — outputs are reviewed and
+            agentic engineering follow the same rule. Outputs are reviewed and
             verified like any other engineering work.
           </p>
         </Reveal>

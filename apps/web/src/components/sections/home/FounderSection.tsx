@@ -12,7 +12,7 @@ const facts = [
   },
   {
     label: 'Built on a modern, explicit stack',
-    body: 'Next.js, TypeScript and a Turborepo monorepo — the same foundations this site and the Playground are being built on.',
+    body: 'Next.js, TypeScript and a Turborepo monorepo, the same foundations this site and the Playground are being built on.',
   },
 ];
 
@@ -25,7 +25,7 @@ export function FounderSection() {
             <SectionHeading
               eyebrow='Who is accountable'
               title='One accountable engineer.'
-              intro='DEEDZ is intentionally small. That is not a limitation to apologise for — it is the operating model: narrow focus, direct communication, and work backed by evidence rather than headcount.'
+              intro='DEEDZ is intentionally small. That is not a limitation to apologise for. It is the operating model: narrow focus, direct communication, and work backed by evidence rather than headcount.'
             />
           </div>
 

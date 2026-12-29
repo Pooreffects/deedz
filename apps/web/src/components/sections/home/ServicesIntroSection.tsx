@@ -11,12 +11,12 @@ const offers = [
   },
   {
     title: 'Improving existing products',
-    body: 'Extend, restructure and improve what already exists — with the technical assessment first, so changes are deliberate rather than hopeful.',
+    body: 'Extend, restructure and improve what already exists, starting with a technical assessment, so changes are deliberate rather than hopeful.',
     detail: 'Assessment · Improvement plan · Implementation',
   },
   {
     title: 'Practical AI capabilities',
-    body: 'AI integrated into real product workflows where it earns its place — connected to your models, tools and data, verified like any other system.',
+    body: 'AI integrated into real product workflows where it earns its place: connected to your models, tools and data, and verified like any other system.',
     detail: 'AI integration · Agent workflows · Verification',
   },
 ];
@@ -28,7 +28,7 @@ export function ServicesIntroSection() {
         <SectionHeading
           eyebrow='Services'
           title='Engagements, in brief.'
-          intro='Three ways to work with DEEDZ. Each starts with a specification, not a sales deck — you’ll know what will be built, what it depends on, and how it will be verified.'
+          intro='Three ways to work with DEEDZ. Each starts with a specification. You’ll know what will be built, what it depends on, and how it will be verified.'
         />
 
         <div className='mt-16 md:mt-20'>

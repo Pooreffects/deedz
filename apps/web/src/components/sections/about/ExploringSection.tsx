@@ -9,7 +9,7 @@ export function ExploringSection() {
         <div className='grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16'>
           <div className='lg:col-span-5'>
             <SectionHeading
-              eyebrow='05 — What I’m building and exploring'
+              eyebrow='05 · What I’m building and exploring'
               title='DEEDZ is where the work happens.'
               intro={ABOUT_EXPLORING.intro}
             />

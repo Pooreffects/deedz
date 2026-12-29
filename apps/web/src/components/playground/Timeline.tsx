@@ -58,7 +58,7 @@ export function Timeline({ run, currentOffset, dimFuture, selection, onSelectSpa
     const st = spanState(span);
     if (st === 'failure') return 'var(--error)';
     // Success (including a successful retry) stays semantic green; the retry
-    // is distinguished by its terracotta dashed stroke + ↻ label, not colour.
+    // is distinguished by its Mineral Blue dashed stroke + ↻ label, not colour.
     return 'color-mix(in srgb, var(--success) 72%, var(--fg))';
   };
 
@@ -160,13 +160,13 @@ export function Timeline({ run, currentOffset, dimFuture, selection, onSelectSpa
           {ticks.map((t) => (
             <g key={t}>
               <line x1={x(t)} y1={AXIS_H} x2={x(t)} y2={height} stroke="var(--border)" strokeWidth="1" />
-              <text x={x(t)} y={AXIS_H - 10} textAnchor="middle" fontSize="10" fill="var(--fg-tertiary)" style={{ fontFamily: 'var(--font-geist-mono), monospace' }}>
+              <text x={x(t)} y={AXIS_H - 10} textAnchor="middle" fontSize="10" fill="var(--fg-tertiary)" style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' }}>
                 {t}
               </text>
             </g>
           ))}
           <line x1="0" y1={AXIS_H} x2={PLOT_W} y2={AXIS_H} stroke="var(--border-strong)" strokeWidth="1" />
-          <text x={PAD_X} y={AXIS_H - 20} fontSize="9" fill="var(--fg-tertiary)" style={{ fontFamily: 'var(--font-geist-mono), monospace', letterSpacing: '0.16em' }}>
+          <text x={PAD_X} y={AXIS_H - 20} fontSize="9" fill="var(--fg-tertiary)" style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace', letterSpacing: '0.16em' }}>
             ELAPSED TICKS
           </text>
 

@@ -8,9 +8,9 @@ import { ExploringSection } from '@/components/sections/about/ExploringSection';
 import { ContactSection } from '@/components/sections/home/ContactSection';
 
 export const metadata: Metadata = {
-  title: 'About — DEEDZ',
+  title: 'About | DEEDZ',
   description:
-    'Mohamed Benabdellah is a Full-stack Product Engineer: product-focused software across the stack — interfaces, workflows and integrations shaped around real user and business needs. DEEDZ is his independent practice.',
+    'Mohamed Benabdellah is a Full-stack Product Engineer: product-focused software across the stack, from interfaces and workflows to the integrations behind them, shaped around real user and business needs. DEEDZ is his independent practice.',
 };
 
 export default function AboutPage() {

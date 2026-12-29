@@ -12,7 +12,7 @@ export function CreatureSection() {
     <section aria-label='A visual metaphor in three states: curiosity, understanding, engineering' className='border-t border-border bg-bg'>
       <div className='page-shell py-24 md:py-36'>
         <SectionHeading
-          eyebrow='Interlude — curiosity to structure'
+          eyebrow='Interlude: curiosity to structure'
           title='The creature is a metaphor, not a mascot.'
           intro='The creature isn’t me, and it isn’t a mascot. It’s DEEDZ’s visual metaphor for the way I approach engineering: curiosity first, understanding next, then the discipline to turn what I’ve learned into structure.'
         />

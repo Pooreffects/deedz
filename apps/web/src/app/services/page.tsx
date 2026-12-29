@@ -8,9 +8,9 @@ import { OfferImproveSection } from '@/components/sections/services/OfferImprove
 import { ServicesHero } from '@/components/sections/services/ServicesHero';
 
 export const metadata: Metadata = {
-  title: 'Services — DEEDZ',
+  title: 'Services | DEEDZ',
   description:
-    'Build new products, improve existing ones, or integrate practical AI with Mohamed Benabdellah (DEEDZ) — delivered against clear specifications and verified at every step.',
+    'Build new products, improve existing ones, or integrate practical AI with Mohamed Benabdellah (DEEDZ), delivered against clear specifications and verified at every step.',
 };
 
 export default function ServicesPage() {

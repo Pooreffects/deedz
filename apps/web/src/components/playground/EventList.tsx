@@ -32,7 +32,7 @@ export function EventList({ run, selection, onSelectSpan, onSelectEvent }: Event
       const span = spansById.get(event.spanId);
       list.push({
         sortT: event.timestamp, order: i * 2 + 1, kind: 'event', id: event.id, time: event.timestamp,
-        lane: span?.lane ?? '—', title: `${event.kind} event`,
+        lane: span?.lane ?? 'unknown', title: `${event.kind} event`,
         detail: event.message ?? `on ${span?.name ?? event.spanId}`,
       });
     });

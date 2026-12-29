@@ -73,12 +73,16 @@ export function ServicesHero() {
               Services
             </p>
             <h1 className='max-w-[13ch] text-balance text-[clamp(2.75rem,7vw,5.25rem)] leading-[1.02] font-bold tracking-[-0.02em] text-fg'>
-              Product engineering, from specification to verified software.
+              Product engineering, from{' '}
+              <span className='font-script text-[1.375em] font-semibold tracking-normal whitespace-nowrap text-accent'>
+                specification
+              </span>{' '}
+              to verified software.
             </h1>
             <p className='measure-reading mt-8 text-lead leading-copy text-fg-secondary'>
-              I design, build and improve digital products. Three ways to engage
-              me — each grounded in a clear specification, so you know what will
-              be built, what it depends on, and how it will be checked.
+              I design, build and improve digital products. Three ways to work
+              with me, each grounded in a clear specification, so you know what
+              will be built, what it depends on, and how it will be checked.
             </p>
             <div className='mt-10 flex flex-wrap items-center gap-4'>
               <a

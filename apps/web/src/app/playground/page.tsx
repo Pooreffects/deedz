@@ -3,7 +3,7 @@ import { TraceExplorer } from '@/components/playground/TraceExplorer';
 import { Reveal } from '@/components/sections/home/Reveal';
 
 export const metadata: Metadata = {
-  title: 'Playground — DEEDZ',
+  title: 'Playground | DEEDZ',
   description:
     'The Agent Trace Explorer: a deterministic, viewer-only instrument for inspecting recorded agent execution: timelines, lanes, failures and retries. Recorded fixtures only; nothing executes.',
 };
@@ -15,7 +15,7 @@ export default function PlaygroundPage() {
         <Reveal>
           <p className='mb-6 flex items-center gap-3 font-mono text-label tracking-[0.18em] text-accent uppercase'>
             <span className='inline-block h-px w-10 bg-accent' aria-hidden='true' />
-            Playground — Agent Trace Explorer
+            Playground: Agent Trace Explorer
           </p>
           <h1 className='max-w-[14ch] text-balance text-[clamp(2.75rem,6.5vw,5rem)] leading-[1.02] font-bold tracking-[-0.02em] text-fg'>
             Proof, not promises.

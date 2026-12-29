@@ -94,7 +94,7 @@ export const FIXTURE_FAILURE_RECOVERY: TraceRun = {
     name: 'tool invocation (retry)', operation: 'tool.execute', status: 'success', lane: 'tool',
     startOffset: 4, endOffset: 6,
     retryOf: 's3',
-    inputPreview: 'tool call: lookup() — retry attempt',
+    inputPreview: 'tool call: lookup() (retry attempt)',
     outputPreview: 'tool returned a result',
     },
     {
@@ -118,7 +118,7 @@ export const FIXTURE_FAILURE_RECOVERY: TraceRun = {
     { id: 'e3', spanId: 's2', timestamp: 3, kind: 'end', message: 'Model invocation finished; tool call issued.' },
     { id: 'e4', spanId: 's3', timestamp: 3, kind: 'start', message: 'Tool execution started.' },
     { id: 'e5', spanId: 's3', timestamp: 4, kind: 'error', message: 'Tool timed out before returning a result.' },
-    { id: 'e6', spanId: 's4', timestamp: 4, kind: 'start', message: 'Retry started — second attempt of the same tool call.' },
+    { id: 'e6', spanId: 's4', timestamp: 4, kind: 'start', message: 'Retry started: second attempt of the same tool call.' },
     { id: 'e7', spanId: 's4', timestamp: 6, kind: 'end', message: 'Retry succeeded; tool returned a result.' },
     { id: 'e8', spanId: 's5', timestamp: 7, kind: 'end', message: 'Tool result recorded.' },
     { id: 'e9', spanId: 's6', timestamp: 8, kind: 'end', message: 'Final response recorded. Run recovered.' },

@@ -7,9 +7,9 @@ export function InterestsSection() {
     <section className='light border-t border-border bg-bg text-fg'>
       <div className='page-shell py-24 md:py-36'>
         <SectionHeading
-          eyebrow='04 — Engineering interests'
+          eyebrow='04 · Engineering interests'
           title='The work I keep coming back to.'
-          intro='These are the areas my experience sits in — and the ones I’m continuing to develop. I’ve kept the claims to what the work supports.'
+          intro='These are the areas my experience sits in, and the ones I’m continuing to develop. I’ve kept the claims to what the work supports.'
         />
         <ul className='mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-panel border border-border bg-border md:mt-20 md:grid-cols-2 lg:grid-cols-3'>
           {ABOUT_INTERESTS.map((interest, i) => (

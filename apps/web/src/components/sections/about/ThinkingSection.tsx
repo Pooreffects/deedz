@@ -9,7 +9,7 @@ export function ThinkingSection() {
         <div className='grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16'>
           <div className='lg:col-span-5'>
             <SectionHeading
-              eyebrow='03 — How I think about engineering'
+              eyebrow='03 · How I think about engineering'
               title='Understand first. Then build what the problem actually needs.'
               intro={ABOUT_THINKING_INTRO}
             />

@@ -64,7 +64,7 @@ function StateBlock({
       aria-label={`${state.label}: ${state.title}`}
     >
       <p className='font-mono text-[11px] tracking-[0.18em] text-accent uppercase'>
-        0{index + 1} / 0{total} — {state.label}
+        0{index + 1} / 0{total} · {state.label}
       </p>
       <h3 className='mt-3 text-2xl leading-tight font-bold text-fg md:text-3xl'>{state.title}</h3>
       <p className='mt-3 max-w-md leading-copy text-fg-secondary'>{state.body}</p>
@@ -221,7 +221,7 @@ export function CreatureExperience() {
     >
       <div className='page-shell pt-24 md:pt-36'>
         <SectionHeading
-          eyebrow='Interlude — curiosity to structure'
+          eyebrow='Interlude: curiosity to structure'
           title='The creature is a metaphor, not a mascot.'
           intro='The creature isn’t me, and it isn’t a mascot. It’s DEEDZ’s visual metaphor for the way I approach engineering: curiosity first, understanding next, then the discipline to turn what I’ve learned into structure. Scroll through the stages to see that process take shape.'
         />
