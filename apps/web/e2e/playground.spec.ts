@@ -70,9 +70,11 @@ test.describe('agent trace explorer', () => {
     await expect.poll(() => readPlayback(page)).toEqual({ offset: 0, event: 1 });
 
     await page.getByRole('button', { name: 'Play recorded trace' }).click();
-    await expect.poll(() => readPlayback(page), { timeout: 10_000 }).toEqual(
-      expect.objectContaining({ offset: expect.any(Number) }),
-    );
+    await expect
+      .poll(async () => (await readPlayback(page))?.offset ?? 0, {
+        timeout: 10_000,
+      })
+      .toBeGreaterThan(0);
     const advanced = await readPlayback(page);
     expect(advanced?.offset ?? 0, 'playback should have moved past tick 0').toBeGreaterThan(0);
 
