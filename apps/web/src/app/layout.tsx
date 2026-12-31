@@ -3,6 +3,7 @@ import Script from 'next/script';
 import localFont from 'next/font/local';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { HOME_DESCRIPTION, SITE_URL, personJsonLd, websiteJsonLd } from '@/content/site';
 import './globals.css';
 
 // Pre-paint theme init (runs before first render/hydration via
@@ -45,10 +46,17 @@ const fontScript = localFont({
 });
 
 export const metadata: Metadata = {
+  // Every absolute URL (canonical, OG, JSON-LD, sitemap, robots) derives
+  // from this origin — see src/content/site.ts (SITE_URL env, build-time).
+  metadataBase: new URL(SITE_URL),
   title: 'DEEDZ: Product engineering, built with intent',
-  description:
-    'Mohamed Benabdellah is a Full-stack Product Engineer. DEEDZ is product engineering, built with intent: interfaces, workflows and integrations shaped around real user and business needs.',
-  // No metadataBase/canonical until the owner purchases a domain.
+  description: HOME_DESCRIPTION,
+};
+
+// Entity graph: the person behind DEEDZ and the DEEDZ website itself.
+const entityJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [personJsonLd, websiteJsonLd],
 };
 
 export const viewport: Viewport = {
@@ -78,6 +86,10 @@ export default function RootLayout({
           <main className='flex-1'>{children}</main>
           <Footer />
         </div>
+        <script
+          type='application/ld+json'
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(entityJsonLd) }}
+        />
       </body>
     </html>
   );
