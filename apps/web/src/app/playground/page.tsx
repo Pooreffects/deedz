@@ -1,16 +1,29 @@
 import type { Metadata } from 'next';
+import { PLAYGROUND_DESCRIPTION, pageMetadata, webPageJsonLd } from '@/content/site';
 import { TraceExplorer } from '@/components/playground/TraceExplorer';
 import { Reveal } from '@/components/sections/home/Reveal';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Playground | DEEDZ',
-  description:
-    'The Agent Trace Explorer: a deterministic, viewer-only instrument for inspecting recorded agent execution: timelines, lanes, failures and retries. Recorded fixtures only; nothing executes.',
-};
+  description: PLAYGROUND_DESCRIPTION,
+  path: '/playground',
+});
 
 export default function PlaygroundPage() {
   return (
     <section className='bg-bg'>
+      <script
+        type='application/ld+json'
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            webPageJsonLd({
+              path: '/playground',
+              title: 'Playground | DEEDZ',
+              description: PLAYGROUND_DESCRIPTION,
+            }),
+          ),
+        }}
+      />
       <div className='page-shell pt-36 pb-24 md:pt-44 md:pb-32'>
         <Reveal variant='eyebrow' className='mb-6'>
           <p className='flex items-center gap-3 font-mono text-label tracking-[0.18em] text-accent uppercase'>
