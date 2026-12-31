@@ -217,16 +217,20 @@ export function OfferImproveSection() {
           </Reveal>
 
           <div className='order-1 lg:order-2 lg:col-span-5'>
-            <Reveal>
-              <p className='mb-7 flex items-baseline gap-3 font-mono text-label tracking-[0.18em] text-accent-strong uppercase'>
+            <Reveal variant='eyebrow' className='mb-7'>
+              <p className='flex items-baseline gap-3 font-mono text-label tracking-[0.18em] text-accent-strong uppercase'>
                 <span className='inline-block h-px w-10 translate-y-[-3px] bg-accent-strong' aria-hidden='true' />
                 <span className='text-base font-bold tracking-normal'>02</span>
                 <span aria-hidden='true'>·</span> Improving existing products
               </p>
+            </Reveal>
+            <Reveal variant='heading' delay={0.07}>
               <h2 className='max-w-[16ch] text-balance text-[clamp(1.9rem,5vw,4rem)] leading-[1.05] font-bold tracking-[-0.03em] text-fg'>
                 Better software, without the rewrite gamble.
               </h2>
-              <p className='measure-reading mt-6 leading-copy text-fg-secondary'>
+            </Reveal>
+            <Reveal variant='support' delay={0.14} className='mt-6'>
+              <p className='measure-reading leading-copy text-fg-secondary'>
                 Your product works, but every change feels risky, slow, or both.
                 I first assess how the system actually fits together, then
                 improves it in verified steps: no big-bang rewrites, no surprises.

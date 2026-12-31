@@ -12,15 +12,19 @@ export default function PlaygroundPage() {
   return (
     <section className='bg-bg'>
       <div className='page-shell pt-36 pb-24 md:pt-44 md:pb-32'>
-        <Reveal>
-          <p className='mb-6 flex items-center gap-3 font-mono text-label tracking-[0.18em] text-accent uppercase'>
+        <Reveal variant='eyebrow' className='mb-6'>
+          <p className='flex items-center gap-3 font-mono text-label tracking-[0.18em] text-accent uppercase'>
             <span className='inline-block h-px w-10 bg-accent' aria-hidden='true' />
             Playground: Agent Trace Explorer
           </p>
+        </Reveal>
+        <Reveal variant='heading' delay={0.07}>
           <h1 className='max-w-[14ch] text-balance text-[clamp(2.75rem,6.5vw,5rem)] leading-[1.02] font-bold tracking-[-0.02em] text-fg'>
             Proof, not promises.
           </h1>
-          <p className='measure-reading mt-8 text-lead leading-copy text-fg-secondary'>
+        </Reveal>
+        <Reveal variant='support' delay={0.14} className='mt-8'>
+          <p className='measure-reading text-lead leading-copy text-fg-secondary'>
             A recorded execution you can take apart: spans on their lanes, events on the
             timeline, failures and retries you can step through frame by frame. Replay is
             deterministic and local, the same discipline I bring to client work, made

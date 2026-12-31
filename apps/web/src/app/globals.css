@@ -328,6 +328,39 @@
       transform: translateX(-50%);
     }
   }
+
+  /* Home hero orbital ambient loop (OrbitalRings inner wrapper, separate
+     from the Framer entrance transform on the outer element): a slow,
+     seamless 21s ease-in-out drift of ~4px vertical and ~1deg rock,
+     transform-only, starting after the ~950ms entrance settles. */
+  .orbital-ambient {
+    animation: orbital-ambient 21s ease-in-out 1s infinite;
+  }
+
+  @keyframes orbital-ambient {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-4px) rotate(1deg);
+    }
+  }
+
+  /* Satellite hover response (pointer-capable devices only): hovering the
+     hero subtly enlarges just the satellite markers. Touch devices never
+     see this rule; the ambient glide runs regardless. */
+  .orbital-satellite-hover {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 450ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #hero:hover .orbital-satellite-hover {
+      transform: scale(1.18);
+    }
+  }
 }
 
 /* Reduced motion (DESIGN.md §6): CSS-driven motion stops; content stays visible */
@@ -356,5 +389,18 @@
 
   .animate-marquee {
     animation: none;
+  }
+
+  .orbital-ambient {
+    animation: none;
+    transform: none;
+  }
+
+  .orbital-satellite-hover {
+    transition: none;
+  }
+
+  #hero:hover .orbital-satellite-hover {
+    transform: none;
   }
 }
