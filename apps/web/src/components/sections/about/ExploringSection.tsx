@@ -10,7 +10,7 @@ export function ExploringSection() {
           <div className='lg:col-span-5'>
             <SectionHeading
               eyebrow='05 · What I’m building and exploring'
-              title='DEEDZ is where the work happens.'
+              title='The work, without the curtain.'
               intro={ABOUT_EXPLORING.intro}
             />
           </div>
@@ -18,8 +18,12 @@ export function ExploringSection() {
             {ABOUT_EXPLORING.items.map((item, i) => (
               <Reveal key={item.title} as='li' delay={i * 0.05}>
                 <article className='border-t border-border py-8 first:border-t-0 first:pt-0 lg:first:pt-8'>
-                  <h3 className='text-lg font-semibold text-fg md:text-xl'>{item.title}</h3>
-                  <p className='measure-reading mt-2 leading-copy text-fg-secondary'>{item.body}</p>
+                  <h3 className='text-lg font-semibold text-fg md:text-xl'>
+                    {item.title}
+                  </h3>
+                  <p className='measure-reading mt-2 leading-copy text-fg-secondary'>
+                    {item.body}
+                  </p>
                 </article>
               </Reveal>
             ))}

@@ -1,4 +1,5 @@
 import { PROJECT_ENQUIRY_MAILTO } from '@/content/contact';
+import { Reveal } from '@/components/sections/home/Reveal';
 
 function SpecMotif() {
   return (
@@ -68,22 +69,28 @@ export function ServicesHero() {
       <div className='page-shell relative z-10 pt-36 pb-24 md:pt-44 md:pb-32'>
         <div className='grid items-center gap-12 lg:grid-cols-12 lg:gap-16'>
           <div className='min-w-0 lg:col-span-7'>
-            <p className='mb-6 flex items-center gap-3 font-mono text-label tracking-[0.18em] text-accent uppercase'>
-              <span className='inline-block h-px w-10 bg-accent' aria-hidden='true' />
-              Services
-            </p>
-            <h1 className='max-w-[13ch] text-balance text-[clamp(2.75rem,7vw,5.25rem)] leading-[1.02] font-bold tracking-[-0.02em] text-fg'>
-              Product engineering, from{' '}
-              <span className='font-script text-[1.375em] font-semibold tracking-normal whitespace-nowrap text-accent'>
-                specification
-              </span>{' '}
-              to verified software.
-            </h1>
-            <p className='measure-reading mt-8 text-lead leading-copy text-fg-secondary'>
-              I design, build and improve digital products. Three ways to work
-              with me, each grounded in a clear specification, so you know what
-              will be built, what it depends on, and how it will be checked.
-            </p>
+            <Reveal variant='eyebrow' className='mb-6'>
+              <p className='flex items-center gap-3 font-mono text-label tracking-[0.18em] text-accent uppercase'>
+                <span className='inline-block h-px w-10 bg-accent' aria-hidden='true' />
+                Services
+              </p>
+            </Reveal>
+            <Reveal variant='heading' delay={0.07}>
+              <h1 className='max-w-[13ch] text-balance text-[clamp(2.75rem,7vw,5.25rem)] leading-[1.02] font-bold tracking-[-0.02em] text-fg'>
+                Product engineering, from{' '}
+                <span className='font-script text-[1.375em] font-semibold tracking-normal whitespace-nowrap text-accent'>
+                  specification
+                </span>{' '}
+                to verified software.
+              </h1>
+            </Reveal>
+            <Reveal variant='support' delay={0.14} className='mt-8'>
+              <p className='measure-reading text-lead leading-copy text-fg-secondary'>
+                I design, build and improve digital products. Three ways to work
+                with me, each grounded in a clear specification, so you know what
+                will be built, what it depends on, and how it will be checked.
+              </p>
+            </Reveal>
             <div className='mt-10 flex flex-wrap items-center gap-4'>
               <a
                 href={PROJECT_ENQUIRY_MAILTO}

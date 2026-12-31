@@ -233,16 +233,20 @@ export function OfferBuildSection() {
       <div className='page-shell py-28 md:py-44'>
         <div className='grid gap-12 lg:grid-cols-12 lg:gap-16'>
           <div className='lg:col-span-5'>
-            <Reveal>
-              <p className='mb-7 flex items-baseline gap-3 font-mono text-label tracking-[0.18em] text-accent uppercase'>
+            <Reveal variant='eyebrow' className='mb-7'>
+              <p className='flex items-baseline gap-3 font-mono text-label tracking-[0.18em] text-accent uppercase'>
                 <span className='inline-block h-px w-10 translate-y-[-3px] bg-accent' aria-hidden='true' />
                 <span className='text-base font-bold tracking-normal'>01</span>
                 <span aria-hidden='true'>·</span> New product engineering
               </p>
+            </Reveal>
+            <Reveal variant='heading' delay={0.07}>
               <h2 className='max-w-[16ch] text-balance text-[clamp(1.9rem,5vw,4rem)] leading-[1.05] font-bold tracking-[-0.03em] text-fg'>
                 From first specification to software people rely on.
               </h2>
-              <p className='measure-reading mt-6 leading-copy text-fg-secondary'>
+            </Reveal>
+            <Reveal variant='support' delay={0.14} className='mt-6'>
+              <p className='measure-reading leading-copy text-fg-secondary'>
                 You have a product to bring into the world, but no team to build
                 it. I take the idea through definition, architecture and
                 full-stack build, so what ships matches what was agreed, checked

@@ -28,19 +28,23 @@ export function ServicesIntroSection() {
         <SectionHeading
           eyebrow='Services'
           title='Engagements, in brief.'
-          intro='Three ways to work with DEEDZ. Each starts with a specification. You’ll know what will be built, what it depends on, and how it will be verified.'
+          intro='Three ways to work with DEEDZ, one shared principle: clarity before code.'
         />
 
         <div className='mt-16 md:mt-20'>
           {offers.map((offer, i) => (
             <Reveal key={offer.title} delay={i * 0.05}>
               <article className='grid gap-3 border-t border-border py-8 md:grid-cols-12 md:gap-8 md:py-10'>
-                <p className='font-mono text-tech text-accent md:col-span-1'>0{i + 1}</p>
+                <p className='font-mono text-tech text-accent md:col-span-1'>
+                  0{i + 1}
+                </p>
                 <h3 className='text-xl leading-snug font-semibold text-fg md:col-span-4 md:text-2xl'>
                   {offer.title}
                 </h3>
                 <div className='md:col-span-7'>
-                  <p className='measure-reading leading-copy text-fg-secondary'>{offer.body}</p>
+                  <p className='measure-reading leading-copy text-fg-secondary'>
+                    {offer.body}
+                  </p>
                   <p className='mt-4 font-mono text-[11px] tracking-[0.14em] text-fg-tertiary uppercase'>
                     {offer.detail}
                   </p>
@@ -57,7 +61,10 @@ export function ServicesIntroSection() {
               className='group inline-flex items-center gap-2 font-semibold text-accent'
             >
               Discuss a project
-              <span aria-hidden='true' className='transition-transform duration-200 group-hover:translate-x-1'>
+              <span
+                aria-hidden='true'
+                className='transition-transform duration-200 group-hover:translate-x-1'
+              >
                 →
               </span>
             </a>
@@ -66,7 +73,10 @@ export function ServicesIntroSection() {
               className='group inline-flex items-center gap-2 font-semibold text-fg-secondary transition-colors hover:text-fg'
             >
               Explore services
-              <span aria-hidden='true' className='transition-transform duration-200 group-hover:translate-x-1'>
+              <span
+                aria-hidden='true'
+                className='transition-transform duration-200 group-hover:translate-x-1'
+              >
                 →
               </span>
             </Link>

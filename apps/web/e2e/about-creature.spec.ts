@@ -59,11 +59,49 @@ test.describe('about creature network independence', () => {
     });
 
     await expect(creature.locator('canvas')).toBeVisible({ timeout: 20_000 });
+    // Exactly one creature experience (and therefore one Canvas) on the page.
+    await expect(page.locator('canvas')).toHaveCount(1);
     await localDecoder;
     await model;
 
     expect(externalRequests, 'creature must not request off-origin resources').toEqual([]);
     expect(blockedCount, 'no off-origin request should have been attempted').toBe(0);
+    expectNoPageErrors(errors);
+  });
+
+  test('fullstack introduction precedes the creature interlude; tech heading and logos enlarged', async ({
+    page,
+  }) => {
+    const errors = collectPageErrors(page);
+    await page.goto('/about');
+
+    // Section order: fullstack introduction + portrait first, creature
+    // interlude second — meet the person before the metaphor.
+    const order = await page.evaluate(() => {
+      const texts = [...document.querySelectorAll('h1, h2')].map((h) => h.textContent ?? '');
+      return {
+        creature: texts.findIndex((t) => t.includes('creature is a metaphor')),
+        fullstack: texts.findIndex((t) => t.includes('Full-stack Product Engineer')),
+      };
+    });
+    expect(order.fullstack).toBeGreaterThanOrEqual(0);
+    expect(order.creature).toBeGreaterThan(order.fullstack);
+
+    // The tech band is an aria-labelled logo list (no visible heading).
+    // Scroll via evaluate: the desktop ribbon never stabilises, so
+    // scrollIntoViewIfNeeded's stability wait would time out.
+    const techList = page.getByRole('list', { name: /Tools .* put to work/ }).first();
+    await techList.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await expect(techList).toBeVisible();
+
+    // Logos render at the enlarged height (42px mobile static wrap, 48px desktop ribbon).
+    const logoHeight = await page.evaluate(() => {
+      const imgs = [...document.querySelectorAll<HTMLImageElement>('img[src*="/tech/"]')]
+        .filter((img) => img.offsetParent !== null || img.getClientRects().length > 0);
+      const heights = imgs.map((img) => img.getBoundingClientRect().height).filter((h) => h > 0);
+      return heights.length ? Math.min(...heights) : 0;
+    });
+    expect(logoHeight).toBeGreaterThanOrEqual(42);
     expectNoPageErrors(errors);
   });
 });

@@ -39,8 +39,8 @@ function LogoImg({ tech, className }: { tech: Technology; className: string }) {
       <img
         src={tech.src}
         alt=''
-        width={40}
-        height={40}
+        width={48}
+        height={48}
         loading='lazy'
         className={tech.darkSrc ? `${className} [.light_&]:hidden` : className}
       />
@@ -48,8 +48,8 @@ function LogoImg({ tech, className }: { tech: Technology; className: string }) {
         <img
           src={tech.darkSrc}
           alt=''
-          width={40}
-          height={40}
+          width={48}
+          height={48}
           loading='lazy'
           className={`hidden [.light_&]:block ${className}`}
         />
@@ -62,14 +62,14 @@ function LogoTrack({ ariaHidden = false }: { ariaHidden?: boolean }) {
   return (
     <ul
       aria-hidden={ariaHidden || undefined}
-      aria-label={ariaHidden ? undefined : 'Technologies Mohamed has worked with'}
+      aria-label={ariaHidden ? undefined : 'Tools I’ve put to work'}
       className='flex items-center'
     >
       {TECHNOLOGIES.map((tech) => (
-        <li key={tech.name} className='flex items-center gap-14 pr-14'>
+        <li key={tech.name} className='flex items-center gap-16 pr-16'>
           <LogoImg
             tech={tech}
-            className='h-9 w-auto shrink-0 opacity-75 transition-opacity duration-200 hover:opacity-100 md:h-10'
+            className='h-10.5 w-auto shrink-0 opacity-75 transition-opacity duration-200 hover:opacity-100 lg:h-12'
           />
           <span className='sr-only'>{tech.name}</span>
         </li>
@@ -82,19 +82,16 @@ export function TechMarquee() {
   return (
     <div className='relative z-10 border-t border-border'>
       {/* Caption on the page gutter; the ribbon below breaks out full-bleed */}
-      <div className='mx-auto w-full max-w-[1728px] px-[var(--page-gutter)] pt-9 md:pt-11'>
-        <p className='font-mono text-[11px] tracking-[0.22em] text-fg-tertiary uppercase'>
-          Technologies I’ve worked with
-        </p>
+      <div className='mx-auto w-full max-w-432 px-(--page-gutter) pt-10 md:pt-12'>
 
         {/* Mobile/tablet: static arrangement within the gutter, no motion */}
         <ul
-          aria-label='Technologies Mohamed has worked with'
-          className='mt-6 flex flex-wrap items-center gap-x-8 gap-y-5 pb-9 md:pb-11 lg:hidden'
+          aria-label='Tools I’ve put to work'
+          className='mt-7 flex flex-wrap items-center gap-x-10 gap-y-6 pb-10 md:pb-12 lg:hidden'
         >
           {TECHNOLOGIES.map((tech) => (
             <li key={tech.name}>
-              <LogoImg tech={tech} className='h-9 w-auto shrink-0 opacity-75 md:h-10' />
+              <LogoImg tech={tech} className='h-[42px] w-auto shrink-0 opacity-75 md:h-12' />
               <span className='sr-only'>{tech.name}</span>
             </li>
           ))}
@@ -103,7 +100,7 @@ export function TechMarquee() {
 
       {/* Desktop: slow full-bleed ribbon, pauses on hover/focus;
           reduced motion stops it (globals.css) and leaves a static start. */}
-      <div className='marquee-hover mt-7 hidden w-full overflow-hidden pb-10 lg:block [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]'>
+      <div className='marquee-hover mt-9 hidden w-full overflow-hidden pb-12 lg:block [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]'>
         <div className='animate-marquee flex w-max items-center'>
           <LogoTrack />
           <LogoTrack ariaHidden />
