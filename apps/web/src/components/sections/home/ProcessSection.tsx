@@ -23,29 +23,42 @@ export function ProcessSection() {
   return (
     <section id='process' className='light bg-bg text-fg'>
       <div className='page-shell py-24 md:py-36'>
-        <Reveal>
-          <p className='mb-6 flex items-center gap-3 font-mono text-label tracking-[0.18em] text-accent-strong uppercase'>
-            <span className='inline-block h-px w-10 bg-accent-strong' aria-hidden='true' />
+        <Reveal variant='eyebrow' className='mb-6'>
+          <p className='flex items-center gap-3 font-mono text-label tracking-[0.18em] text-accent-strong uppercase'>
+            <span
+              className='inline-block h-px w-10 bg-accent-strong'
+              aria-hidden='true'
+            />
             How DEEDZ works
           </p>
+        </Reveal>
+        <Reveal variant='heading' delay={0.07}>
           <h2 className='text-h2 leading-heading font-bold tracking-[-0.02em] text-fg'>
             Specification-led.
             <br />
             Verified at every step.
           </h2>
-          <p className='measure-reading mt-6 text-lead leading-copy text-fg-secondary'>
-            Specification-driven development is how I deliver: the specification is
-            the contract, and my implementation is accountable to it. AI-assisted and
-            agentic engineering follow the same rule. Outputs are reviewed and
-            verified like any other engineering work.
+        </Reveal>
+        <Reveal variant='support' delay={0.14} className='mt-6'>
+          <p className='measure-reading text-lead leading-copy text-fg-secondary'>
+            The same discipline applies to AI-assisted and agentic engineering:
+            outputs must be traceable, reviewable, and verified before
+            they&apos;re trusted.
           </p>
         </Reveal>
 
         <ol className='mt-16 grid gap-px overflow-hidden rounded-panel border border-border bg-border md:mt-20 md:grid-cols-2 xl:grid-cols-4'>
           {steps.map((step, i) => (
-            <Reveal key={step.title} as='li' delay={i * 0.06} className='flex flex-col bg-elevated p-8'>
+            <Reveal
+              key={step.title}
+              as='li'
+              delay={i * 0.06}
+              className='flex flex-col bg-elevated p-8'
+            >
               <p className='font-mono text-tech text-accent-strong'>0{i + 1}</p>
-              <h3 className='mt-5 text-xl font-semibold text-fg'>{step.title}</h3>
+              <h3 className='mt-5 text-xl font-semibold text-fg'>
+                {step.title}
+              </h3>
               <p className='mt-3 leading-copy text-fg-secondary'>{step.body}</p>
             </Reveal>
           ))}
@@ -53,9 +66,19 @@ export function ProcessSection() {
 
         <Reveal delay={0.1}>
           <p className='mt-10 font-mono text-[11px] tracking-[0.16em] text-fg-tertiary uppercase'>
-            Specify <span className='text-accent-strong' aria-hidden='true'>→</span> Architect{' '}
-            <span className='text-accent-strong' aria-hidden='true'>→</span> Build{' '}
-            <span className='text-accent-strong' aria-hidden='true'>→</span> Verify
+            Specify{' '}
+            <span className='text-accent-strong' aria-hidden='true'>
+              →
+            </span>{' '}
+            Architect{' '}
+            <span className='text-accent-strong' aria-hidden='true'>
+              →
+            </span>{' '}
+            Build{' '}
+            <span className='text-accent-strong' aria-hidden='true'>
+              →
+            </span>{' '}
+            Verify
           </p>
         </Reveal>
       </div>

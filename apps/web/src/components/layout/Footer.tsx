@@ -17,35 +17,11 @@ export function Footer() {
 
   return (
     <footer className='border-t border-border bg-bg'>
-      <div className='page-shell pt-20 pb-10 md:pt-28'>
-        {/* Closing invitation */}
-        <div className='max-w-3xl'>
-          <p className='flex items-center gap-3 font-mono text-label tracking-[0.18em] text-accent uppercase'>
-            <span className='inline-block h-px w-10 bg-accent' aria-hidden='true' />
-            Start a project
-          </p>
-          <h2 className='mt-6 text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.02] font-bold tracking-[-0.02em] text-fg'>
-            <a
-              href={PROJECT_ENQUIRY_MAILTO}
-              className='group inline-flex flex-wrap items-baseline gap-x-4 transition-colors duration-200 hover:text-accent'
-            >
-              Discuss a project.
-              <span
-                aria-hidden='true'
-                className='text-accent transition-transform duration-200 group-hover:translate-x-1.5'
-              >
-                →
-              </span>
-            </a>
-          </h2>
-          <p className='measure-reading mt-6 leading-copy text-fg-secondary'>
-            Tell me what you are building and where you have reached. You will
-            deal directly with me, with no hand-offs and no sales funnel.
-          </p>
-        </div>
-
-        {/* Brand, navigation, contact */}
-        <div className='mt-16 grid gap-12 border-t border-border pt-12 md:mt-20 md:grid-cols-12'>
+      <div className='page-shell pt-14 pb-10 md:pt-16'>
+        {/* Brand, navigation, contact. The prominent conversion moment
+            lives in the Contact section; the footer stays navigational
+            with a simple Contact link (no competing pitch). */}
+        <div className='grid gap-12 md:grid-cols-12'>
           <div className='md:col-span-5'>
             <Link href='/' className='flex items-center gap-2.5' aria-label='DEEDZ home'>
               <LogoMark className='h-8 w-8 shrink-0 text-brand' />
@@ -53,11 +29,7 @@ export function Footer() {
             </Link>
             <p className='mt-5 max-w-sm leading-copy text-fg-secondary'>
               Product engineering, built with intent. I’m Mohamed Benabdellah, a
-              full-stack product engineer. DEEDZ is how I design, build and
-              improve reliable software products, independently and end to end.
-            </p>
-            <p className='mt-8 font-mono text-[11px] leading-relaxed tracking-[0.18em] text-fg-tertiary uppercase'>
-              One engineer · Direct accountability
+              full-stack product engineer.
             </p>
           </div>
 
@@ -89,7 +61,7 @@ export function Footer() {
                   href={PROJECT_ENQUIRY_MAILTO}
                   className='group inline-flex items-center gap-2 py-1.5 text-base font-medium text-fg-secondary transition-colors hover:text-accent'
                 >
-                  Discuss a project
+                  Contact
                   <span
                     aria-hidden='true'
                     className='text-sm transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5'

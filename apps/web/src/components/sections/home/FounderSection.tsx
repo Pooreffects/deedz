@@ -25,7 +25,7 @@ export function FounderSection() {
             <SectionHeading
               eyebrow='Who is accountable'
               title='One accountable engineer.'
-              intro='DEEDZ is intentionally small. That is not a limitation to apologise for. It is the operating model: narrow focus, direct communication, and work backed by evidence rather than headcount.'
+              intro='Small by design. Direct by default. No layers, no inflated teams, just engineering grounded in evidence.'
             />
           </div>
 
@@ -34,10 +34,14 @@ export function FounderSection() {
               <Reveal key={fact.label} delay={i * 0.05}>
                 <article className='border-t border-border py-7 first:border-t-0 first:pt-0 lg:first:pt-7'>
                   <h3 className='flex items-baseline gap-4 text-lg font-semibold text-fg md:text-xl'>
-                    <span className='font-mono text-tech text-accent'>0{i + 1}</span>
+                    <span className='font-mono text-tech text-accent'>
+                      0{i + 1}
+                    </span>
                     {fact.label}
                   </h3>
-                  <p className='measure-reading mt-3 leading-copy text-fg-secondary'>{fact.body}</p>
+                  <p className='measure-reading mt-3 leading-copy text-fg-secondary'>
+                    {fact.body}
+                  </p>
                 </article>
               </Reveal>
             ))}
