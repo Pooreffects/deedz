@@ -27,5 +27,9 @@ test.describe('about with reduced motion', () => {
 
     // ...without relying on the animated WebGL canvas.
     await expect(creature.locator('canvas')).toHaveCount(0);
+
+    // The portrait-led opening (introduction first, creature second) is canvas-free.
+    await expect(page.getByAltText(/Black-and-white portrait of Mohamed/)).toBeVisible();
+    await expect(page.locator('canvas')).toHaveCount(0);
   });
 });

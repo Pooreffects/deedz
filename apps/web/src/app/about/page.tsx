@@ -16,10 +16,12 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      {/* Identity first: who the visitor is meeting (fullstack introduction,
+          portrait, technology marquee) before the creature interlude. */}
       <AboutHero />
+      <CreatureExperience />
       <ExperienceSection />
       <ThinkingSection />
-      <CreatureExperience />
       <InterestsSection />
       <ExploringSection />
       <ContactSection />

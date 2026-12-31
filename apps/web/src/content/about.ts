@@ -8,8 +8,7 @@ export const ABOUT_IDENTITY = {
   positioning:
     'I build product-focused software across the stack, shaping interfaces, application workflows and integrations around real user and business needs.',
   intro: [
-    'I’m Mohamed Benabdellah, a full-stack product engineer. My work sits across the stack: interfaces, application workflows and the integrations behind them, shaped around what users and businesses actually need, rather than around a single technology.',
-    'I’ve contributed to enterprise and B2B products, a corporate intranet in mid-modernisation, and client-facing sites I’ve built independently. DEEDZ is where I do that work directly: one engineer, accountable end to end, from the first specification to verified software.',
+    'I’ve contributed to enterprise and B2B products, worked on corporate intranet modernisation, and independently built client-facing websites. Through DEEDZ, I bring that experience into direct engagements, taking ownership from the first specification to tested delivery.',
   ],
   practice: {
     label: 'The Practice',
@@ -26,7 +25,7 @@ export interface ExperienceEntry {
 }
 
 export const ABOUT_EXPERIENCE_INTRO =
-  'Four environments, one through-line: interfaces and integrations that hold up in production. What follows is what I contributed to. Team outcomes are described as mine only where the work was mine.';
+  'Different teams, products, and constraints. The common thread is engineering software that works beyond the demo. Here’s where I’ve contributed, what I owned, and where the outcomes were shared.';
 
 export const ABOUT_EXPERIENCE: ExperienceEntry[] = [
   {
@@ -70,7 +69,7 @@ export const ABOUT_EXPERIENCE: ExperienceEntry[] = [
 ];
 
 export const ABOUT_THINKING_INTRO =
-  'Good software starts before code: with understanding the people who will use it and the constraints it has to live within. Product thinking isn’t a separate phase for me. It changes technical decisions. What to build first. What to keep simple. Where the system boundary belongs. What “done” has to prove.';
+  'Good engineering starts with understanding the problem, the people experiencing it, and the constraints around it. That understanding shapes what gets built, what stays simple, and where technology actually adds value. The goal isn’t to build more software. It’s to build the right software.';
 
 export interface ThinkingStep {
   title: string;
@@ -101,8 +100,8 @@ export const ABOUT_THINKING_STEPS: ThinkingStep[] = [
 ];
 
 export const ABOUT_METHOD = {
-  title: 'Specification-led, agent-assisted: verification decides',
-  body: 'Two methods shape how I work. Specification-led development: I write down intended behaviour before building, so “correct” is defined before it’s debated. And disciplined agentic engineering: AI coding agents assist with drafting and exploration, but specifications and tests, not the agent’s confidence, decide what ships. The methods support the engineering; they aren’t a substitute for it.',
+  title: 'AI accelerates the work. Engineering owns the outcome.',
+  body: 'Clear specifications establish what needs to be built and what success looks like. AI agents help move implementation forward, but generated output isn’t automatically good software. Every result remains subject to review, testing, and verification.',
 } as const;
 
 export interface Interest {
@@ -139,7 +138,7 @@ export const ABOUT_INTERESTS: Interest[] = [
 
 export const ABOUT_EXPLORING = {
   intro:
-    'DEEDZ is the identity I build under: an independent practice, and a public record of how I work. This site is one of the things I’m building: specified, designed and engineered by me, in the open.',
+    'An independent product engineering practice built around solving problems and delivering software. This site reflects that approach: specified, designed, and engineered by me, with the work itself serving as evidence.',
   items: [
     {
       title: 'DEEDZ itself',
