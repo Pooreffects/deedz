@@ -8,13 +8,14 @@ export default defineConfig({
   testDir: './e2e',
   // The production build is a prerequisite: build before running the suite,
   // locally (`pnpm build`) and in CI (the Build step runs before this step).
+  // The app is a static export (`output: 'export'`), so the suite runs
+  // against a small built-ins-only static server over `out/` rather than
+  // `next start`. It honours the PORT environment variable.
   webServer: {
-    // The existing production `start` script in package.json (`next start`);
-    // it honours the PORT environment variable.
-    command: 'pnpm start',
+    command: 'node e2e/static-server.mjs',
     env: { PORT: port },
     url: baseURL,
-    // Safe to reuse a developer's already-running production server locally;
+    // Safe to reuse a developer's already-running static server locally;
     // never reuse a stale server in CI.
     reuseExistingServer: !isCI,
     timeout: 120_000,
