@@ -26,29 +26,34 @@ export function usePrefersReducedMotion() {
   );
 }
 
-export type RevealVariant = 'default' | 'eyebrow' | 'heading' | 'support' | 'accent';
+export type RevealVariant = 'default' | 'eyebrow' | 'heading' | 'support' | 'accent' | 'visual';
 
 // Editorial typography motion language (one shared system, four routes):
 // eyebrow — short directional settle that establishes the section;
 // heading — grouped upward reveal (12–18px, natural ease-out);
 // support — gentler settle staggered after the heading;
 // accent — Caveat phrases get a distinct, slightly delayed reveal;
+// visual — figures/diagrams/panels rise with a whisper of scale;
 // default — existing block/card reveals, tightened to the same timing.
 // Content renders visible until this component has mounted (`armed`):
 // SSR, pre-hydration and no-JS all show the complete text; only then is
 // an off-screen element hidden pending its once-only intersection.
 const VARIANTS: Record<
   RevealVariant,
-  { hidden: { opacity: number; x: number; y: number; rotate: number }; duration: number }
+  {
+    hidden: { opacity: number; x: number; y: number; rotate: number; scale: number };
+    duration: number;
+  }
 > = {
-  eyebrow: { hidden: { opacity: 0, x: -12, y: 0, rotate: 0 }, duration: 0.45 },
-  heading: { hidden: { opacity: 0, x: 0, y: 16, rotate: 0 }, duration: 0.6 },
-  support: { hidden: { opacity: 0, x: 0, y: 10, rotate: 0 }, duration: 0.55 },
-  accent: { hidden: { opacity: 0, x: 8, y: 8, rotate: -1 }, duration: 0.65 },
-  default: { hidden: { opacity: 0, x: 0, y: 16, rotate: 0 }, duration: 0.55 },
+  eyebrow: { hidden: { opacity: 0, x: -12, y: 0, rotate: 0, scale: 1 }, duration: 0.45 },
+  heading: { hidden: { opacity: 0, x: 0, y: 16, rotate: 0, scale: 1 }, duration: 0.6 },
+  support: { hidden: { opacity: 0, x: 0, y: 10, rotate: 0, scale: 1 }, duration: 0.55 },
+  accent: { hidden: { opacity: 0, x: 8, y: 8, rotate: -1, scale: 1 }, duration: 0.65 },
+  visual: { hidden: { opacity: 0, x: 0, y: 22, rotate: 0, scale: 0.985 }, duration: 0.65 },
+  default: { hidden: { opacity: 0, x: 0, y: 16, rotate: 0, scale: 1 }, duration: 0.55 },
 };
 
-const VISIBLE = { opacity: 1, x: 0, y: 0, rotate: 0 } as const;
+const VISIBLE = { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 } as const;
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function Reveal({

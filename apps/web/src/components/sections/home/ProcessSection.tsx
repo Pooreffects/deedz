@@ -23,6 +23,8 @@ export function ProcessSection() {
   return (
     <section id='process' className='light bg-bg text-fg'>
       <div className='page-shell py-24 md:py-36'>
+       <div className='grid items-center gap-12 lg:grid-cols-12 lg:gap-16'>
+        <div className='lg:col-span-6'>
         <Reveal variant='eyebrow' className='mb-6'>
           <p className='flex items-center gap-3 font-mono text-label tracking-[0.18em] text-accent-strong uppercase'>
             <span
@@ -46,6 +48,30 @@ export function ProcessSection() {
             they&apos;re trusted.
           </p>
         </Reveal>
+        </div>
+        <Reveal variant='visual' delay={0.12} className='lg:col-span-6'>
+          <div className='ill-lift mx-auto w-full max-w-[440px] lg:max-w-[560px]'>
+            <picture>
+              <source
+                type='image/webp'
+                srcSet='/illustrations/process-illu-680.webp 680w, /illustrations/process-illu-1120.webp 1120w'
+                sizes='(min-width:1024px) 560px, 440px'
+              />
+              <img
+                src='/illustrations/process-illu.svg'
+                alt=''
+                aria-hidden='true'
+                width={2918}
+                height={2432}
+                loading='lazy'
+                decoding='async'
+                draggable={false}
+                className='h-auto w-full'
+              />
+            </picture>
+          </div>
+        </Reveal>
+       </div>
 
         <ol className='mt-16 grid gap-px overflow-hidden rounded-panel border border-border bg-border md:mt-20 md:grid-cols-2 xl:grid-cols-4'>
           {steps.map((step, i) => (

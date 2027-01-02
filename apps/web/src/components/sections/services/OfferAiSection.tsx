@@ -380,7 +380,7 @@ export function OfferAiSection() {
           </div>
         </div>
 
-        <Reveal delay={0.1}>
+        <Reveal variant='visual' delay={0.1}>
           <figure className='mt-16 rounded-panel border border-border bg-surface p-5 md:mt-24 md:p-10'>
             <AiWorkflowDiagram />
             <figcaption className='mt-5 border-t border-border pt-4 font-mono text-[11px] leading-relaxed tracking-[0.12em] text-fg-tertiary uppercase'>

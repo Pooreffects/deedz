@@ -168,7 +168,7 @@ export function TraceExplorer() {
                 type='button'
                 onClick={() => selectFixture(fixture.id)}
                 aria-pressed={active}
-                className={`inline-flex min-h-12 items-center gap-3 rounded-full border px-5 text-sm font-medium transition-colors ${
+                className={`inline-flex min-h-12 items-center gap-3 rounded-full border px-5 text-sm font-medium transition duration-200 active:scale-[0.97] ${
                   active
                     ? 'border-accent bg-accent/10 text-fg'
                     : 'border-border-strong text-fg-secondary hover:border-fg hover:text-fg'

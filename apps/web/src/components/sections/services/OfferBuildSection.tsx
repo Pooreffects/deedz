@@ -291,7 +291,7 @@ export function OfferBuildSection() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.1} className='lg:col-span-7'>
+          <Reveal variant='visual' delay={0.1} className='lg:col-span-7'>
             <figure className='rounded-panel border border-border bg-surface p-5 md:p-10'>
               <ArchitectureDiagram />
               <figcaption className='mt-5 border-t border-border pt-4 font-mono text-[11px] leading-relaxed tracking-[0.12em] text-fg-tertiary uppercase'>

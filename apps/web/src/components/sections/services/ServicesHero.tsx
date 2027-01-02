@@ -94,7 +94,7 @@ export function ServicesHero() {
             <div className='mt-10 flex flex-wrap items-center gap-4'>
               <a
                 href={PROJECT_ENQUIRY_MAILTO}
-                className='inline-flex min-h-12 items-center rounded-pill bg-accent px-7 font-semibold text-accent-fg transition-colors duration-200 hover:bg-fg'
+                className='inline-flex min-h-12 items-center rounded-pill bg-accent px-7 font-semibold text-accent-fg transition duration-200 hover:bg-fg active:scale-[0.97]'
               >
                 Discuss a project
               </a>
@@ -108,12 +108,14 @@ export function ServicesHero() {
 
           </div>
 
-          <figure className='min-w-0 rounded-panel border border-border bg-surface p-6 md:p-8 lg:col-span-5'>
-            <SpecMotif />
-            <figcaption className='mt-5 border-t border-border pt-4 font-mono text-[11px] leading-relaxed tracking-[0.12em] text-fg-tertiary uppercase'>
-              Specification → build → verified
-            </figcaption>
-          </figure>
+          <Reveal variant='visual' delay={0.1} className='min-w-0 lg:col-span-5'>
+            <figure className='h-full rounded-panel border border-border bg-surface p-6 md:p-8'>
+              <SpecMotif />
+              <figcaption className='mt-5 border-t border-border pt-4 font-mono text-[11px] leading-relaxed tracking-[0.12em] text-fg-tertiary uppercase'>
+                Specification → build → verified
+              </figcaption>
+            </figure>
+          </Reveal>
         </div>
       </div>
     </section>
