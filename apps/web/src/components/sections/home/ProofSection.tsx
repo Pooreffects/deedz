@@ -107,7 +107,7 @@ export function ProofSection() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.08} className='lg:col-span-7'>
+          <Reveal variant='visual' delay={0.08} className='lg:col-span-7'>
             <figure className='rounded-panel border border-border bg-bg p-5 md:p-8'>
               <TracePreview />
               <figcaption className='mt-5 border-t border-border pt-4 font-mono text-[11px] leading-relaxed tracking-[0.12em] text-fg-tertiary uppercase'>

@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PlaygroundPage() {
   return (
-    <section className='bg-bg'>
+    <section data-cursor-scope='' className='bg-bg'>
       <script
         type='application/ld+json'
         dangerouslySetInnerHTML={{
@@ -45,7 +45,7 @@ export default function PlaygroundPage() {
           </p>
         </Reveal>
 
-        <Reveal delay={0.1} className='mt-14 md:mt-20'>
+        <Reveal variant='visual' delay={0.1} className='mt-14 md:mt-20'>
           <TraceExplorer />
         </Reveal>
       </div>

@@ -62,7 +62,7 @@ export function Navbar() {
   const solid = scrolled || menuOpen;
 
   return (
-    <nav className='pointer-events-none fixed inset-x-0 top-0 z-50'>
+    <nav data-cursor-scope='' className='pointer-events-none fixed inset-x-0 top-0 z-50'>
       <div
         className={`pointer-events-auto border-b transition-all duration-300 ${
           solid ? 'border-border bg-bg/70 backdrop-blur-xl' : 'border-transparent bg-transparent'
@@ -72,7 +72,9 @@ export function Navbar() {
           {/* Brand lockup: wordmark + professional descriptor */}
           <Link href='/' className='group flex min-w-0 items-center gap-3' aria-label='DEEDZ home'>
             <LogoMark className='h-7 w-7 shrink-0 text-brand' />
-            <span className='font-heading text-lg font-bold tracking-tight text-fg'>DEEDZ</span>
+            <span className='font-heading text-lg font-bold tracking-tight text-fg transition-colors duration-200 group-hover:text-accent'>
+              DEEDZ
+            </span>
             <span className='ml-2 hidden border-l border-border pl-4 lg:block'>
               <span className='block font-mono text-[10px] leading-tight tracking-[0.18em] text-fg-secondary uppercase'>
                 Mohamed Benabdellah
@@ -96,7 +98,7 @@ export function Navbar() {
                   key={link.name}
                   href={link.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`group relative py-2 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors ${
+                  className={`group relative py-2 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200 ${
                     active ? 'text-fg' : 'text-fg-secondary hover:text-accent'
                   }`}
                 >
@@ -118,7 +120,7 @@ export function Navbar() {
             })}
             <a
               href={PROJECT_ENQUIRY_MAILTO}
-              className='group inline-flex min-h-11 items-center gap-2 rounded-full border border-border-strong px-5 font-mono text-[10px] font-bold tracking-[0.18em] text-fg uppercase transition-colors hover:border-accent hover:text-accent'
+              className='group inline-flex min-h-11 items-center gap-2 rounded-full border border-border-strong px-5 font-mono text-[10px] font-bold tracking-[0.18em] text-fg uppercase transition duration-200 hover:border-accent hover:text-accent active:scale-[0.97]'
             >
               Contact
               <span aria-hidden='true' className='transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5'>
@@ -133,14 +135,14 @@ export function Navbar() {
           <div className='flex items-center gap-2 md:hidden'>
             <a
               href={PROJECT_ENQUIRY_MAILTO}
-              className='inline-flex min-h-11 items-center rounded-full border border-border-strong px-4 font-mono text-[10px] font-bold tracking-[0.18em] text-fg uppercase transition-colors hover:border-accent hover:text-accent'
+              className='inline-flex min-h-11 items-center rounded-full border border-border-strong px-4 font-mono text-[10px] font-bold tracking-[0.18em] text-fg uppercase transition duration-200 hover:border-accent hover:text-accent active:scale-[0.97]'
             >
               Contact
             </a>
             <button
               ref={menuButtonRef}
               type='button'
-              className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border-strong px-4 font-mono text-[10px] tracking-[0.2em] text-fg uppercase transition-colors hover:border-fg'
+              className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border-strong px-4 font-mono text-[10px] tracking-[0.2em] text-fg uppercase transition duration-200 hover:border-fg active:scale-[0.97]'
               aria-expanded={menuOpen}
               aria-controls='mobile-menu'
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}

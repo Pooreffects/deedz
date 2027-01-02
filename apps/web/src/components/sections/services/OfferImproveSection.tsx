@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useInView } from 'framer-motion';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { PROJECT_ENQUIRY_MAILTO } from '@/content/contact';
 import { Reveal, usePrefersReducedMotion } from '../home/Reveal';
@@ -202,12 +202,20 @@ function StackDiagram() {
   );
 }
 
+const STAGES = [
+  ['Assess', 'How the interface, logic, data and integrations really fit together.'],
+  ['Plan', 'A prioritised improvement plan against explicit acceptance criteria.'],
+  ['Improve', 'Extension and restructuring, implemented and verified step by step.'],
+] as const;
+
 export function OfferImproveSection() {
+  const [journeyOpen, setJourneyOpen] = useState(false);
+  const reduceMotion = usePrefersReducedMotion();
   return (
     <section id='improve' className='light bg-bg text-fg'>
       <div className='page-shell py-28 md:py-44'>
         <div className='grid items-center gap-12 lg:grid-cols-12 lg:gap-16'>
-          <Reveal className='order-2 lg:order-1 lg:col-span-7'>
+          <Reveal variant='visual' className='order-2 lg:order-1 lg:col-span-7'>
             <figure className='rounded-panel border border-border bg-surface p-5 md:p-10'>
               <StackDiagram />
               <figcaption className='mt-5 border-t border-border pt-4 font-mono text-[11px] leading-relaxed tracking-[0.12em] text-fg-tertiary uppercase'>
@@ -242,13 +250,102 @@ export function OfferImproveSection() {
               </p>
             </Reveal>
 
+            <div className='mt-8'>
+              <button
+                type='button'
+                aria-expanded={journeyOpen}
+                aria-controls='improve-journey'
+                onClick={() => setJourneyOpen((open) => !open)}
+                className='group inline-flex min-h-11 items-center gap-2 rounded-full border border-accent-strong px-5 font-semibold text-accent-strong transition duration-200 hover:bg-accent-strong hover:text-accent-fg active:scale-[0.97]'
+              >
+                {journeyOpen ? 'Hide the improvement journey' : 'See the improvement journey'}
+                <span
+                  aria-hidden='true'
+                  className={`transition-transform duration-300 ${journeyOpen ? 'rotate-180' : ''}`}
+                >
+                  <svg width='14' height='14' viewBox='0 0 24 24' fill='none' aria-hidden='true'>
+                    <path
+                      d='M5 9l7 7 7-7'
+                      stroke='currentColor'
+                      strokeWidth='2'
+                      strokeLinecap='round'
+                      strokeLinejoin='round'
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <AnimatePresence initial={false}>
+              {journeyOpen && (
+                <motion.div
+                  key='journey'
+                  id='improve-journey'
+                  role='region'
+                  aria-label='Improvement journey: assess, prioritise, improve'
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.55, ease: EASE }}
+                  className='overflow-hidden'
+                >
+                  <div className='relative mt-8'>
+                    <svg
+                      className='absolute top-3 right-[16%] left-[16%] hidden h-6 w-[68%] md:block'
+                      viewBox='0 0 600 24'
+                      preserveAspectRatio='none'
+                      aria-hidden='true'
+                    >
+                      <motion.line
+                        x1='0'
+                        y1='12'
+                        x2='600'
+                        y2='12'
+                        stroke='var(--accent-strong)'
+                        strokeWidth='2'
+                        strokeDasharray='5 5'
+                        initial={reduceMotion ? false : { pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: reduceMotion ? 0 : 1, ease: 'easeInOut' }}
+                      />
+                    </svg>
+                    <div
+                      className='absolute top-6 bottom-6 left-[27px] w-px bg-accent-strong/40 md:hidden'
+                      aria-hidden='true'
+                    />
+                    <ol className='relative grid gap-4 md:grid-cols-3'>
+                      {STAGES.map(([term, def], i) => (
+                        <motion.li
+                          key={term}
+                          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            duration: reduceMotion ? 0 : 0.45,
+                            delay: reduceMotion ? 0 : 0.15 + i * 0.14,
+                            ease: EASE,
+                          }}
+                          className='relative rounded-panel border border-border bg-surface p-5'
+                        >
+                          <span
+                            className='absolute -top-2 left-5 h-4 w-4 rounded-full border-2 border-accent-strong bg-bg'
+                            aria-hidden='true'
+                          />
+                          <p className='font-mono text-[11px] tracking-[0.18em] text-accent-strong uppercase'>
+                            0{i + 1} · {term}
+                          </p>
+                          <p className='mt-3 leading-copy text-fg-secondary'>{def}</p>
+                        </motion.li>
+                      ))}
+                    </ol>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {!journeyOpen && (
             <Reveal delay={0.08}>
               <dl className='mt-10 space-y-5'>
-                {[
-                  ['Assess', 'How the interface, logic, data and integrations really fit together.'],
-                  ['Plan', 'A prioritised improvement plan against explicit acceptance criteria.'],
-                  ['Improve', 'Extension and restructuring, implemented and verified step by step.'],
-                ].map(([term, def]) => (
+                {STAGES.map(([term, def]) => (
                   <div key={term} className='flex gap-4'>
                     <dt className='w-24 shrink-0 font-mono text-[11px] tracking-[0.14em] text-accent-strong uppercase'>
                       {term}
@@ -257,6 +354,9 @@ export function OfferImproveSection() {
                   </div>
                 ))}
               </dl>
+            </Reveal>
+            )}
+            <Reveal delay={0.08}>
               <p className='mt-8 border-t border-border pt-5 font-mono text-[11px] leading-relaxed tracking-[0.14em] text-fg-tertiary uppercase'>
                 Assessment · Improvement plan · Implementation
               </p>

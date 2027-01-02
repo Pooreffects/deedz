@@ -55,7 +55,7 @@ export function EngagementSection() {
           <p className='mt-8'>
             <a
               href={PROJECT_ENQUIRY_MAILTO}
-              className='inline-flex min-h-12 items-center rounded-pill bg-accent px-7 font-semibold text-accent-fg transition-colors duration-200 hover:bg-fg'
+              className='inline-flex min-h-12 items-center rounded-pill bg-accent px-7 font-semibold text-accent-fg transition duration-200 hover:bg-fg active:scale-[0.97]'
             >
               Start the conversation
             </a>

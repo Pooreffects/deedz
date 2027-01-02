@@ -33,7 +33,7 @@ export function AboutHero() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.1} className='min-w-0 lg:col-span-5 lg:row-span-2'>
+          <Reveal variant='visual' delay={0.1} className='min-w-0 lg:col-span-5 lg:row-span-2'>
             {/* Source is 414px wide: cap display below lg so it never upscales soft */}
             <figure className='mx-auto w-full max-w-[440px] lg:max-w-none'>
               <div className='relative aspect-[2/3] w-full overflow-hidden rounded-card border border-border bg-surface'>

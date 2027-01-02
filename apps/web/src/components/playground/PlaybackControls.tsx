@@ -13,7 +13,7 @@ interface PlaybackControlsProps {
 }
 
 const btn =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border-strong px-4 font-mono text-[11px] font-bold tracking-[0.14em] text-fg uppercase transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border-strong disabled:hover:text-fg';
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border-strong px-4 font-mono text-[11px] font-bold tracking-[0.14em] text-fg uppercase transition duration-200 hover:border-accent hover:text-accent active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border-strong disabled:hover:text-fg disabled:active:scale-100';
 
 export function PlaybackControls({
   isPlaying,
@@ -39,9 +39,10 @@ export function PlaybackControls({
         </button>
         <button
           type='button'
+          data-cursor='cta'
           onClick={onPlayPause}
           disabled={atEnd && !isPlaying}
-          className='inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-6 font-mono text-[11px] font-bold tracking-[0.14em] text-accent-fg uppercase transition-colors hover:bg-fg disabled:cursor-not-allowed disabled:opacity-40'
+          className='inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-6 font-mono text-[11px] font-bold tracking-[0.14em] text-accent-fg uppercase transition duration-200 hover:bg-fg active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100'
           aria-label={isPlaying ? 'Pause playback' : 'Play recorded trace'}
           aria-pressed={isPlaying}
         >

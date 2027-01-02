@@ -92,7 +92,7 @@ export function ThemeToggle() {
       type='button'
       onClick={handleToggle}
       aria-label={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
-      className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border-strong text-fg transition-colors duration-200 hover:border-accent hover:text-accent'
+      className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border-strong text-fg transition duration-200 hover:border-accent hover:text-accent active:scale-95'
     >
       <svg
         width='20'

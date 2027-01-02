@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { PROJECT_ENQUIRY_MAILTO } from '@/content/contact';
 import { Reveal } from '@/components/sections/home/Reveal';
-import { OrbitalRings } from './OrbitalRings';
+import { HeroBackground } from './HeroBackground';
 
 const headlineLines = [
   'Turn complex',
@@ -12,8 +12,8 @@ const headlineLines = [
 
 export function HeroSection() {
   return (
-    <section id='hero' className='relative overflow-hidden bg-bg'>
-      <OrbitalRings />
+    <section id='hero' data-cursor-scope='' className='relative overflow-hidden bg-bg'>
+      <HeroBackground />
 
       <div className='page-shell relative z-10 flex min-h-dvh flex-col justify-center pt-32 pb-16 md:pt-36'>
         {/* Hero typography entrance (once, complements the orbital system
@@ -75,13 +75,15 @@ export function HeroSection() {
           <div className='mt-9 flex flex-wrap items-center gap-4'>
             <a
               href={PROJECT_ENQUIRY_MAILTO}
-              className='inline-flex min-h-12 items-center rounded-pill bg-accent px-7 font-semibold text-accent-fg transition-colors duration-200 hover:bg-fg'
+              data-cursor='cta'
+              className='inline-flex min-h-12 items-center rounded-pill bg-accent px-7 font-semibold text-accent-fg transition duration-200 hover:bg-fg active:scale-[0.97]'
             >
               Discuss a project
             </a>
             <Link
               href='/playground'
-              className='inline-flex min-h-12 items-center rounded-pill border border-border-strong px-7 font-semibold text-fg transition-colors duration-200 hover:border-fg'
+              data-cursor='cta'
+              className='inline-flex min-h-12 items-center rounded-pill border border-border-strong px-7 font-semibold text-fg transition duration-200 hover:border-fg active:scale-[0.97]'
             >
               Explore the Playground
             </Link>

@@ -3,6 +3,7 @@ import Script from 'next/script';
 import localFont from 'next/font/local';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { Cursor } from '@/components/layout/Cursor';
 import { HOME_DESCRIPTION, SITE_URL, personJsonLd, websiteJsonLd } from '@/content/site';
 import './globals.css';
 
@@ -86,6 +87,7 @@ export default function RootLayout({
           <main className='flex-1'>{children}</main>
           <Footer />
         </div>
+        <Cursor />
         <script
           type='application/ld+json'
           dangerouslySetInnerHTML={{ __html: JSON.stringify(entityJsonLd) }}
